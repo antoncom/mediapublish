@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Trebuchet MS, PT Sans, Arial, sans-serif">
+  <rect width="960" height="520" fill="#f4f6fa"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" fill="#0d2b80" font-weight="bold">Как новая точка доступа попадает в мониторинг Wimark One</text>
+  <!-- AP box -->
+  <rect x="30" y="70" width="400" height="330" rx="10" fill="#fff" stroke="#0d2b80" stroke-width="2"/>
+  <text x="230" y="100" text-anchor="middle" font-size="17" fill="#0d2b80" font-weight="bold">Точка доступа</text>
+  <text x="230" y="122" text-anchor="middle" font-size="13" fill="#5a6b8c">QTECH, Yuncore, Zbtlink · ath79, ramips mt7621, ipq807x</text>
+  <rect x="55" y="140" width="350" height="40" rx="6" fill="#0d2b80"/>
+  <text x="230" y="166" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Wimark Firmware</text>
+  <g font-size="14" fill="#333">
+    <rect x="55" y="192" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="214">CPE-агент: регистрация, настройки, статистика</text>
+    <rect x="55" y="232" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="254">hostapd / wpad: патчи ubus, учёт клиентов</text>
+    <rect x="55" y="272" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="294">поиск контроллера: DHCP option 43, DNS</text>
+    <rect x="55" y="312" width="350" height="34" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/><text x="70" y="334" fill="#0d2b80" font-weight="bold">OpenWrt 19.07 → 21.02 → 22.03</text>
+  </g>
+  <text x="230" y="380" text-anchor="middle" font-size="12.5" fill="#c0392b">моя часть: перенос прошивки на новые версии и устройства</text>
+  <!-- arrow -->
+  <path d="M440 235 H520" stroke="#0d2b80" stroke-width="3" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#0d2b80"/></marker></defs>
+  <text x="480" y="222" text-anchor="middle" font-size="12" fill="#5a6b8c">регистрация</text>
+  <text x="480" y="256" text-anchor="middle" font-size="12" fill="#5a6b8c">при первом</text>
+  <text x="480" y="270" text-anchor="middle" font-size="12" fill="#5a6b8c">подключении</text>
+  <!-- platform -->
+  <rect x="530" y="70" width="400" height="330" rx="10" fill="#fff" stroke="#0d2b80" stroke-width="2"/>
+  <text x="730" y="100" text-anchor="middle" font-size="17" fill="#0d2b80" font-weight="bold">Платформа Wimark One · NMS</text>
+  <text x="730" y="122" text-anchor="middle" font-size="13" fill="#5a6b8c">мониторинг и управление сетью оператора</text>
+  <g font-size="14" fill="#333">
+    <circle cx="565" cy="155" r="8" fill="#27ae60"/><text x="582" y="160">ТД подключена и готова к работе</text>
+    <circle cx="565" cy="185" r="8" fill="#9aa3b2"/><text x="582" y="190">ТД не на связи — данные сохраняются</text>
+    <circle cx="565" cy="215" r="8" fill="#2e86de"/><text x="582" y="220">идёт обновление ПО</text>
+  </g>
+  <g font-size="13.5" fill="#0d2b80">
+    <rect x="555" y="242" width="170" height="32" rx="5" fill="#eef2fa"/><text x="640" y="263" text-anchor="middle">Статистика</text>
+    <rect x="735" y="242" width="170" height="32" rx="5" fill="#eef2fa"/><text x="820" y="263" text-anchor="middle">Монитор · события</text>
+    <rect x="555" y="282" width="170" height="32" rx="5" fill="#eef2fa"/><text x="640" y="303" text-anchor="middle">Клиенты Wi-Fi</text>
+    <rect x="735" y="282" width="170" height="32" rx="5" fill="#eef2fa"/><text x="820" y="303" text-anchor="middle">RRM · сети Wi-Fi</text>
+    <rect x="555" y="322" width="350" height="32" rx="5" fill="#eef2fa"/><text x="730" y="343" text-anchor="middle">обновление ПО точек: по одной и группой</text>
+  </g>
+  <text x="480" y="440" text-anchor="middle" font-size="14" fill="#333">Платформа мультивендорная: связь с любой точкой даёт прошивка Wimark на OpenWrt.</text>
+  <text x="480" y="462" text-anchor="middle" font-size="14" fill="#333">Новая модель или новая версия OpenWrt — значит, прошивку нужно перенести и проверить на стенде.</text>
+  <text x="480" y="500" text-anchor="middle" font-size="12" fill="#5a6b8c">По публичной документации Wimark One (docs.wimark.com) и материалам работ 2022–2023 гг.</text>
+</svg>

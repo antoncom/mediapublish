@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Trebuchet MS, PT Sans, Arial, sans-serif">
+  <rect width="960" height="400" fill="#f4f6fa"/>
+  <text x="480" y="36" text-anchor="middle" font-size="21" fill="#0d2b80" font-weight="bold">Год работы: версии OpenWrt и устройства</text>
+  <line x1="50" y1="110" x2="910" y2="110" stroke="#0d2b80" stroke-width="3"/>
+  <g font-size="13" fill="#5a6b8c" text-anchor="middle">
+    <text x="70" y="90">фев 2022</text><text x="330" y="90">сен 2022</text><text x="600" y="90">ноя 2022</text><text x="860" y="90">янв 2023</text>
+  </g>
+  <g fill="#0d2b80"><circle cx="70" cy="110" r="8"/><circle cx="330" cy="110" r="8"/><circle cx="600" cy="110" r="8"/><circle cx="860" cy="110" r="8"/></g>
+  <g font-size="14" fill="#333">
+    <rect x="30" y="140" width="250" height="220" rx="8" fill="#fff" stroke="#c5cfe3"/>
+    <text x="45" y="166" fill="#0d2b80" font-weight="bold" font-size="15">19.07 → 21.02</text>
+    <text x="45" y="190">вход в проект, быстрая</text><text x="45" y="208">сборка через ImageBuilder</text>
+    <text x="45" y="232">новая ветка с историей</text><text x="45" y="250">официального OpenWrt</text>
+    <text x="45" y="274">перенос патчей Wimark,</text><text x="45" y="292">hostapd ubus, LuCI-тема</text>
+    <text x="45" y="320" fill="#5a6b8c">Yuncore XD4200 (ath79)</text><text x="45" y="340" fill="#5a6b8c">стенд, прошивка по TFTP</text>
+    <rect x="290" y="140" width="250" height="220" rx="8" fill="#fff" stroke="#c5cfe3"/>
+    <text x="305" y="166" fill="#0d2b80" font-weight="bold" font-size="15">21.02 → 22.03</text>
+    <text x="305" y="190">hostapd и wpad: учёт</text><text x="305" y="208">клиентов через ubus,</text><text x="305" y="226">отладка логов libubus</text>
+    <text x="305" y="250">запуск на точках Wi-Fi 6,</text><text x="305" y="268">восстановление «кирпича»</text>
+    <text x="305" y="320" fill="#5a6b8c">Yuncore AX820 (mt7621),</text><text x="305" y="340" fill="#5a6b8c">AX880, Zbtlink WE3526</text>
+    <rect x="550" y="140" width="190" height="220" rx="8" fill="#fff" stroke="#c5cfe3"/>
+    <text x="565" y="166" fill="#0d2b80" font-weight="bold" font-size="15">новые модели</text>
+    <text x="565" y="190">прошивка 22.03</text><text x="565" y="208">для точки QWP-88</text>
+    <text x="565" y="320" fill="#5a6b8c">QTECH QWP-88</text>
+    <rect x="750" y="140" width="180" height="220" rx="8" fill="#fff" stroke="#c5cfe3"/>
+    <text x="765" y="166" fill="#0d2b80" font-weight="bold" font-size="15">DHCP option 43</text>
+    <text x="765" y="190">стенд и прошивка:</text><text x="765" y="208">точка сама находит</text><text x="765" y="226">контроллер по ответу</text><text x="765" y="244">DHCP-сервера</text>
+    <text x="765" y="320" fill="#5a6b8c">QTECH QWP-82</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" font-family="Trebuchet MS, PT Sans, Arial, sans-serif">
+  <rect width="860" height="430" fill="#f4f6fa"/>
+  <!-- линия связи -->
+  <path d="M150 92 Q430 18 710 92" fill="none" stroke="#0d2b80" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="430" y="40" text-anchor="middle" font-size="16" fill="#0d2b80">5 ГГц · до 15 км · PtP / PtMP</text>
+  <!-- мачта слева -->
+  <g fill="none" stroke="#5a6b8c" stroke-width="2">
+    <line x1="110" y1="70" x2="110" y2="180"/><line x1="90" y1="180" x2="130" y2="180"/>
+    <line x1="210" y1="70" x2="210" y2="180" transform="translate(540 0)"/><line x1="730" y1="180" x2="770" y2="180"/>
+  </g>
+  <rect x="116" y="66" width="18" height="44" rx="4" fill="#0d2b80"/><path d="M134 62 q22 26 0 52" fill="none" stroke="#0d2b80" stroke-width="3"/>
+  <rect x="726" y="66" width="18" height="44" rx="4" fill="#0d2b80"/><path d="M726 62 q-22 26 0 52" fill="none" stroke="#0d2b80" stroke-width="3"/>
+  <text x="110" y="200" text-anchor="middle" font-size="13" fill="#333">точка доступа (AP)</text>
+  <text x="750" y="200" text-anchor="middle" font-size="13" fill="#333">мост (Bridge)</text>
+  <!-- прошивка -->
+  <rect x="280" y="80" width="300" height="96" rx="6" fill="#0d2b80"/>
+  <text x="430" y="108" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Своя прошивка на OpenWrt</text>
+  <text x="430" y="130" text-anchor="middle" font-size="12.5" fill="#dfe5f2">веб-интерфейс на русском, мастер настройки,</text>
+  <text x="430" y="148" text-anchor="middle" font-size="12.5" fill="#dfe5f2">скрытая сеть, админ-сеть на 15 минут,</text>
+  <text x="430" y="166" text-anchor="middle" font-size="12.5" fill="#dfe5f2">мониторинг ЦП/ОЗУ и трафика</text>
+  <!-- декомпозиция -->
+  <text x="430" y="236" text-anchor="middle" font-size="14" fill="#0d2b80">Общее ТЗ → 6 разделов → подзадачи с трудоёмкостью</text>
+  <g font-size="12.5" text-anchor="middle">
+    <g transform="translate(22 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/>
+      <text x="64" y="24" fill="#0d2b80" font-weight="bold">1 · Изыскания</text><text x="64" y="44" fill="#333">сборка, режимы,</text><text x="64" y="60" fill="#333">мощность · 132 ч</text></g>
+    <g transform="translate(160 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/>
+      <text x="64" y="24" fill="#0d2b80" font-weight="bold">2 · Демо</text><text x="64" y="44" fill="#333">LuCI из коробки</text><text x="64" y="60" fill="#333">на русском · 15 ч</text></g>
+    <g transform="translate(298 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#7a8699" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="64" y="24" fill="#5a6b8c" font-weight="bold">3 · UI/UX</text><text x="64" y="44" fill="#333">по решению</text><text x="64" y="60" fill="#333">заказчика · 90 ч</text></g>
+    <g transform="translate(436 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#7a8699" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="64" y="24" fill="#5a6b8c" font-weight="bold">4 · Front-End</text><text x="64" y="44" fill="#333">мастер, PtP/PtMP,</text><text x="64" y="60" fill="#333">статус · 90 ч</text></g>
+    <g transform="translate(574 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/>
+      <text x="64" y="24" fill="#0d2b80" font-weight="bold">5 · Back-End</text><text x="64" y="44" fill="#333">PtP, PtMP,</text><text x="64" y="60" fill="#333">админ-сеть · 90 ч</text></g>
+    <g transform="translate(712 252)"><rect width="128" height="76" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/>
+      <text x="64" y="24" fill="#0d2b80" font-weight="bold">6 · Документы</text><text x="64" y="44" fill="#333">сборка и</text><text x="64" y="60" fill="#333">прошивка · 60 ч</text></g>
+  </g>
+  <path d="M22 346 h266" stroke="#c0392b" stroke-width="3"/>
+  <text x="155" y="368" text-anchor="middle" font-size="13" fill="#c0392b">этап 1 по договору: 147 нормо-часов</text>
+  <text x="430" y="408" text-anchor="middle" font-size="12" fill="#5a6b8c">пунктир — разделы, которые выполняются только по решению заказчика</text>
+</svg>

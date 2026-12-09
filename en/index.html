@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MediaPublish — portfolio</title>
+<link href="https://mediapublish.ru/" hreflang="ru" rel="alternate"/>
+<link href="https://mediapublish.ru/en/" hreflang="en" rel="alternate"/>
+<meta content="MediaPublish is a small studio: print and design, web development, embedded systems, AI assistants. Making the complex clear." name="description"/>
+<style>
+  :root {
+    --blue: #0d2b80;          /* заголовки работ */
+    --brand: #0a0a9e;         /* фирменный синий логотипа */
+    --rule: #b4bfd4;          /* разделительные линии */
+    --text: #111;
+    --muted: #333;
+    --ph: #b3b3b3;            /* серые заглушки */
+    --col-left: 290px;        /* левая колонка с картинками */
+    --gap: 40px;
+    /* Фон «стол» и тень «листа» — как на teamtime-bpm */
+    --desk: #b8bec7;
+    --paper-shadow: 0 1px 1px rgba(20,26,38,.28), 0 2px 4px rgba(20,26,38,.22), 0 6px 10px -4px rgba(20,26,38,.30);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); background: var(--desk);
+    font: 14px/1.5 "Trebuchet MS", "PT Sans", Arial, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+
+  .sheet { max-width: 1000px; margin: 0 auto 56px; background: #fff; box-shadow: var(--paper-shadow); }
+  .page { max-width: 720px; margin: 0 auto; padding: 60px 0 80px; }
+
+  /* ---------- Шапка ---------- */
+  .brand { display: inline-block; text-decoration: none; }
+  .brand img { width: 270px; }
+  .page > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .lang { display: flex; gap: 4px; font-size: 13px; font-weight: bold; letter-spacing: .04em; margin-top: 8px; }
+  .lang a, .lang span { padding: 3px 8px; border-radius: 4px; text-decoration: none; }
+  .lang a { color: var(--brand); border: 1px solid #c9cfe0; }
+  .lang a:hover { background: #eef1f8; }
+  .lang span { color: #fff; background: var(--brand); border: 1px solid var(--brand); }
+
+  /* ---------- Вводный текст ---------- */
+  .intro { margin-top: 36px; }
+  .intro p { margin: 0 0 20px; }
+  .intro ul { margin: 0 0 20px; padding-left: 38px; }
+  .intro li { margin: 2px 0; }
+
+
+  /* ---------- Прямые ссылки на работы ---------- */
+  .permalink { margin-left: .4em; padding: 0 .2em; font-weight: normal; color: #9aa6bd; text-decoration: none; }
+  .permalink:hover, .permalink:focus-visible { color: var(--blue); }
+  .is-target { animation: mp-target 2.2s ease-out; border-radius: 4px; }
+  @keyframes mp-target { 0%, 30% { box-shadow: 0 0 0 10px rgba(13,43,128,.10); background: rgba(13,43,128,.05); }
+                         100% { box-shadow: 0 0 0 10px rgba(13,43,128,0); background: transparent; } }
+  .focus-bar { margin: 28px 0 0; padding: 10px 14px; border-left: 3px solid var(--blue);
+               background: #f3f5fa; font-size: 14px; }
+  .focus-bar a { color: var(--blue); font-weight: bold; }
+  body.is-focus .intro, body.is-focus [data-focus-hidden] { display: none !important; }
+
+  /* ---------- Разделы ---------- */
+  .section { margin-top: 56px; }
+  .section__title { font-size: 19px; font-weight: bold; margin: 0 0 14px; }
+  .section__lead { margin: 0 0 18px; }
+  .rule { border: 0; height: 4px; background: var(--rule); margin: 0; }
+
+  /* ---------- «Что мы делаем»: две авторские работы ---------- */
+  .featured { display: grid; grid-template-columns: var(--col-left) 1fr; gap: var(--gap); margin-top: 22px; }
+  .featured__pic {
+    height: 220px; display: grid; place-items: center; overflow: hidden;
+    box-shadow: 3px 3px 8px rgba(0,0,0,.25);
+  }
+  .featured__pic--framed { border: 1px solid #888; background: #fff; }
+  .featured__pic--framed { padding: 6px; }
+  .featured__pic--framed img { max-height: 100%; width: auto; object-fit: contain; }
+  .featured__pic--cover img { width: 100%; height: 100%; object-fit: cover; }
+  .featured h3 { color: var(--blue); font-size: 14px; margin: 12px 0 14px; }
+  .featured .meta { font-size: 12px; line-height: 1.5; margin: 0; }
+  .featured .meta ul { margin: 2px 0 0; padding-left: 38px; }
+  .featured__item--right-aligned { text-align: right; }
+  .featured .links { list-style: none; padding: 0; margin: 12px 0 0; font-size: 12px; line-height: 1.8; }
+  .featured .links a { color: var(--blue); }
+  .featured .meta a { color: var(--blue); }
+
+  /* ---------- Embedded: большая картинка + две миниатюры ---------- */
+  /* Заголовок справа стоит над картинкой; верх картинки = первая строка подписи,
+     низ картинки = низ миниатюр */
+  .work {
+    display: grid; grid-template-columns: var(--col-left) 1fr; column-gap: var(--gap);
+    grid-template-areas: ". title" "main body";
+    padding: 40px 0 50px; border-top: 4px solid var(--rule);
+  }
+  .work__text { display: contents; }
+  .work__main { grid-area: main; }
+  .work__title { grid-area: title; }
+  .work__body { grid-area: body; display: flex; flex-direction: column; justify-content: space-between; }
+  .work:first-of-type { border-top: 0; }
+  .work__main { position: relative; min-height: 145px; overflow: hidden; box-shadow: 3px 3px 8px rgba(0,0,0,.2); }
+  .work__main img { position: absolute; inset: 0; }
+  .work__main img { width: 100%; height: 100%; object-fit: cover; }
+  .work__title { color: var(--blue); font-size: 20px; margin: 0 0 12px; line-height: 1.3; }
+  .work__meta { font-size: 12px; margin: 0; line-height: 1.5; }
+  .work__meta + .work__meta { margin-top: 8px; }
+  .work__thumbs { display: flex; gap: 14px; margin-top: 16px; }
+  .work__thumbs > * {
+    width: 137px; aspect-ratio: 16 / 9; border: 1px solid #222; overflow: hidden; position: relative;
+    background: #fff; display: block; padding: 0;
+  }
+  .work__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .work__thumbs img.contain { object-fit: contain; }
+  .work__thumbs .dark { background: #1e1e1e; }
+  .work__thumbs .ph { border: 0; }
+
+  /* Кликабельные превью (открывают модальное окно) */
+  [data-modal-open] { cursor: pointer; }
+  [data-modal-open] img { transition: transform .25s; }
+  [data-modal-open]:hover img { transform: scale(1.04); }
+
+  /* Плашка-подпись на картинке */
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0; background: rgba(90,0,0,.92); color: #fff;
+    font-weight: bold; text-transform: uppercase; text-align: center; letter-spacing: .02em;
+  }
+  .band--lg { font-size: 12px; padding: 5px 4px; white-space: nowrap; }
+  .band--sm { font-size: 10px; line-height: 1.15; padding: 3px 2px; }
+
+  /* Значок «видео» */
+  .play-badge {
+    position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; border: 3px solid #1aa0ff; display: grid; place-items: center;
+  }
+  .play-badge::before {
+    content: ""; width: 20px; height: 14px; border-radius: 4px; background: #1aa0ff;
+  }
+  .play-badge::after {
+    content: ""; position: absolute; border-style: solid; border-width: 4px 0 4px 7px;
+    border-color: transparent transparent transparent #fff; margin-left: 2px;
+  }
+
+  .play-badge--sm { top: 5px; right: 5px; width: 26px; height: 26px; border-width: 2px; }
+  .play-badge--sm::before { width: 13px; height: 9px; border-radius: 3px; }
+  .play-badge--sm::after { border-width: 3px 0 3px 5px; margin-left: 1px; }
+
+  /* Иконка в белой плашке (Batlink) */
+  .work__main .icon-tag {
+    height: auto; right: auto; bottom: auto;
+    position: absolute; top: 14px; left: 14px; width: 64px; padding: 8px 10px;
+    background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  }
+
+  /* Серые заглушки */
+  .ph { background: var(--ph); }
+  .work__main.ph { box-shadow: none; }
+  .work__main img.contain { object-fit: contain; }
+  .work__main--light { background: #f4f6fa !important; }
+  .work__thumbs a:has(img.contain[src$=".svg"]), .work__thumbs a:has(img[src*="radiomost-process"]) { background: #fff; }
+
+  /* ---------- Ранние работы: 2 + 3 заглушки ---------- */
+  .early { display: grid; grid-template-columns: var(--col-left) 1fr; gap: var(--gap); padding: 32px 0 0; }
+  .early:first-of-type { padding-top: 70px; }
+  .early__pics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 15px; align-content: start; }
+  .early__pics > * { aspect-ratio: 137 / 72; grid-column: span 3; }
+  .early__pics > :nth-child(n+3) { grid-column: span 2; aspect-ratio: 85 / 45; }
+  .early__body { border-bottom: 4px solid var(--rule); padding-bottom: 14px; display: flex; flex-direction: column; }
+  .early__title { color: var(--muted); font-size: 18px; margin: 0 0 12px; letter-spacing: .01em; }
+  .early__text { font-size: 12px; margin: 0; }
+  .early__text + .early__text { margin-top: 6px; }
+  .early__text:last-child { flex: 1; }
+  .early__pics > a:not(.more-link) { position: relative; overflow: hidden; display: block; background: #fff; box-shadow: 0 0 0 1px #bbb; }
+  .early__pics > a[hidden] { display: none; }
+  /* Ранние (архивные) работы: миниатюры чёрно-белые, цветные при наведении на карточку.
+     Только для устройств с мышью — на телефоне остаются цветными. */
+  @media (hover: hover) {
+    .early__pics > a:not(.more-link) { filter: grayscale(1); opacity: .85; transition: filter .35s, opacity .35s; }
+    body.is-focus .early__pics > a:not(.more-link) { filter: none; opacity: 1; }
+    .early:hover .early__pics > a, .early__pics > a:focus-visible { filter: none; opacity: 1; }
+  }
+  .early__pics img { width: 100%; height: 100%; object-fit: cover; }
+  .more-badge {
+    position: absolute; right: 3px; bottom: 3px; background: rgba(13,43,128,.85); color: #fff;
+    font-size: 11px; font-weight: bold; padding: 1px 5px; border-radius: 3px;
+  }
+
+  /* Ссылка «Подробнее» под миниатюрами */
+  .early__pics > .more-link {
+    grid-column: 1 / -1; aspect-ratio: auto; justify-self: start; margin-top: 2px;
+    font-size: 13px; color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor;
+  }
+  .early__pics > .more-link:hover { color: #1f4fd1; }
+
+  .more-link--work { display: inline-block; justify-self: start; width: fit-content; margin-top: 14px; font-size: 13px; color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .more-link--work:hover { color: #1f4fd1; }
+  .story table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0 8px; }
+  .story th, .story td { border: 1px solid #d3d9e5; padding: 5px 8px; vertical-align: top; text-align: left; }
+  .story th { background: #eef1f7; color: var(--blue); font-weight: normal; }
+  .story td.num, .story th.num { text-align: right; white-space: nowrap; width: 1%; }
+  .story tr.sec td { background: #f6f7fb; font-weight: bold; }
+  .story tfoot td { font-weight: bold; }
+
+  /* ---------- Окно-подстраница «Подробнее» ---------- */
+  .mp-panel--story { overflow-y: auto; display: none; }
+  .mp-panel--story.is-active { display: block; }
+  .story-wrap { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 36px; justify-content: center; padding: 0 24px; }
+  .story-wrap .story { margin: 0; }
+  .story__toc { position: sticky; top: 24px; align-self: start; margin-top: 26px; padding: 14px 0 14px 16px; border-left: 4px solid var(--rule); font-size: 13px; }
+  .story__toc b { display: block; color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; font-weight: normal; }
+  .story__toc a { display: block; padding: 4px 0; color: #555; text-decoration: none; line-height: 1.3; }
+  .story__toc a:hover { color: var(--blue); }
+  .story__toc a.is-active { color: var(--blue); font-weight: bold; }
+  @media (max-width: 980px) { .story-wrap { display: block; padding: 0; } .story__toc { display: none; } }
+  .story { max-width: 760px; margin: 0 auto; padding: 26px 28px 60px; font-size: 14px; line-height: 1.6; }
+  .story__lead { font-size: 16px; color: #333; margin: 0 0 8px; }
+  .story__meta { font-size: 12px; color: #666; margin: 0 0 26px; padding-bottom: 16px; border-bottom: 4px solid var(--rule); }
+  .story h3 { color: var(--blue); font-size: 18px; margin: 34px 0 10px; }
+  .story h3 small { display: block; font-size: 12px; color: #888; font-weight: normal; margin-top: 2px; }
+  .story p { margin: 0 0 12px; }
+  .story ul { margin: 0 0 12px; padding-left: 22px; }
+  .story li { margin: 4px 0; }
+  .story ul.story__quotes { list-style: none; padding-left: 0; }
+  .story__quotes li { border-left: 3px solid #f5b800; padding: 4px 0 4px 14px; margin: 10px 0; font-style: italic; }
+  .story__quotes small { display: block; font-style: normal; color: #6b7280; margin-top: 2px; }
+  .story figure { margin: 18px 0 22px; }
+  .story figure a { display: block; cursor: zoom-in; border: 1px solid #ccc; background: #fff; }
+  .story figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+  .story figcaption { font-size: 12px; color: #666; margin-top: 6px; }
+  .story__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 8px; }
+  .story__grid a { aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid #ccc; cursor: zoom-in; }
+  .story__grid img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .story__slides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 8px; }
+  .story__slides a { border: 1px solid #ccc; cursor: zoom-in; display: block; }
+  .story__slides a { aspect-ratio: 1195 / 560; overflow: hidden; }
+  .story__slides img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 760px) { .story__slides { grid-template-columns: 1fr; } }
+  .story__grid--wide { grid-template-columns: repeat(3, 1fr); }
+  .story__grid--wide a { aspect-ratio: 2 / 1; }
+  .story__grid--wide img { object-position: center; }
+  .story code { font-size: 12px; background: #f2f4f8; padding: 1px 4px; border-radius: 3px; }
+  .story__note { background: #f2f4f8; border-left: 4px solid var(--rule); padding: 10px 14px; font-size: 13px; color: #444; }
+  @media (max-width: 760px) { .story__grid { grid-template-columns: repeat(2, 1fr); } .story { padding: 18px 16px 40px; } }
+
+  /* ---------- Контакты ---------- */
+  .contacts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
+  .contacts b { display: inline-block; width: 90px; font-weight: normal; color: #666; }
+
+  /* ---------- Модальное окно ---------- */
+  .mp-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
+  .mp-modal.is-open { display: block; }
+  .mp-modal__backdrop { position: absolute; inset: 0; background: rgba(10,20,50,.7); }
+  .mp-modal__box {
+    position: absolute; inset: 4vh 4vw; max-width: 1200px; margin: 0 auto; background: #fff;
+    display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  .mp-modal__head { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 2px solid var(--rule); }
+  .mp-modal__title { color: var(--blue); font-size: 16px; margin: 0; flex: 1; }
+  .mp-modal__close { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #555; }
+  .mp-modal__close:hover { color: var(--blue); }
+  .mp-tabs { display: flex; gap: 4px; padding: 10px 16px 0; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+  .mp-tab {
+    border: 1px solid #ddd; border-bottom: 0; background: #f4f6fb; padding: 7px 14px; margin-bottom: -1px;
+    font: inherit; font-size: 13px; cursor: pointer; color: #333;
+  }
+  .mp-tab[aria-selected="true"] { background: #fff; color: var(--blue); font-weight: bold; }
+  .mp-panels { flex: 1; position: relative; min-height: 0; }
+  .mp-panel { position: absolute; inset: 0; display: none; flex-direction: column; }
+  .mp-panel.is-active { display: flex; }
+  .mp-panel__note { font-size: 12px; padding: 8px 16px; color: #555; display: flex; justify-content: space-between; gap: 12px; }
+  .mp-panel__note a { white-space: nowrap; }
+  .mp-panel video { flex: 1; min-height: 0; width: 100%; background: #111; }
+  .mp-panel iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-top: 1px solid #eee; }
+
+  /* ---------- Просмотр фото (лайтбокс) ---------- */
+  [data-gallery] { cursor: zoom-in; }
+  [data-gallery]:hover img { transform: scale(1.04); }
+  [data-gallery] img { transition: transform .25s; }
+  .lb { position: fixed; inset: 0; z-index: 1100; display: none; background: rgba(8,12,24,.92); }
+  .lb.is-open { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lb__img { max-width: 92vw; max-height: 82vh; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+  .lb__cap { color: #e6e9f2; font-size: 13px; margin-top: 12px; text-align: center; max-width: 90vw; }
+  .lb__btn {
+    position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
+    width: 48px; height: 48px; border-radius: 50%; font-size: 26px; line-height: 1;
+  }
+  .lb__btn:hover { background: rgba(255,255,255,.25); }
+  .lb__close { top: 16px; right: 16px; }
+  .lb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .lb__count { position: fixed; top: 28px; left: 24px; color: #aab; font-size: 13px; }
+  .lb__btn { position: fixed; z-index: 2; }
+  .lb__img.is-zoomable { cursor: zoom-in; }
+  .lb__hint { display: block; color: #8f9ab3; font-size: 12px; margin-top: 4px; }
+  /* Режим увеличения: картинка в полный размер, окно прокручивается */
+  .lb.is-zoom { display: block; overflow: auto; }
+  .lb.is-zoom .lb__img { max-width: none; max-height: none; display: block; margin: 72px auto 16px; cursor: zoom-out; }
+  .lb.is-zoom .lb__cap { margin: 0 auto 40px; }
+
+  /* ---------- Мобильная версия ---------- */
+  @media (max-width: 760px) {
+    .page { padding: 32px 18px 60px; }
+    .sheet { margin-bottom: 0; }
+    .featured, .early { grid-template-columns: 1fr; gap: 18px; }
+    .work { grid-template-columns: 1fr; grid-template-areas: "main" "title" "body"; }
+    .work__title { margin-top: 18px; }
+    .work__main { aspect-ratio: 2 / 1; min-height: 0; }
+    .featured__item--right-aligned { text-align: left; }
+    .mp-modal__box { inset: 0; }
+    .work__thumbs { gap: 10px; }
+    .work__thumbs > * { width: auto; flex: 1 1 0; min-width: 0; }
+    .work { min-width: 0; } .work > * , .work__body { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="page">
+<!-- ===== ШАПКА ===== -->
+<header>
+<a aria-label="MediaPublish — to the home page" class="brand" href="./">
+<img alt="MediaPublish — success in constancy!" src="../img/logo-en.png"/>
+</a>
+<nav aria-label="Language / Язык" class="lang"><a data-lang-link="" href="../" hreflang="ru" lang="ru">RU</a><span lang="en">EN</span></nav>
+</header>
+<!-- ===== ВВОДНЫЙ ТЕКСТ ===== -->
+<section class="intro">
+<p><b>MediaPublish</b> is a small studio that has been working for more than twenty years.<br/>
+       Technologies have changed over that time, but the task has not.</p>
+<ul>
+<li><b>Print and design</b> — before the internet boom</li>
+<li><b>Web design and software development</b> — in the internet era</li>
+<li><b>Embedded systems and their interfaces</b> — in the IoT and IIoT era</li>
+<li><b>AI assistants</b> — since 2026</li>
+</ul>
+<p>The more complex the IT world becomes, the more important it is that people find it simple to use. We keep learning this and keep working on it.</p>
+<p><b>Making the complex clear</b> — this applies not only to visual content, but also to the architecture and design of the software we build.</p>
+</section>
+<!-- ===== ЧТО МЫ ДЕЛАЕМ ===== -->
+<section class="section" id="now">
+<h2 class="section__title">What we do</h2>
+<p class="section__lead">The quickest way to understand what we do now is to look at two of our own works:</p>
+<hr class="rule"/>
+<div class="featured">
+<div class="featured__item featured__item--right-aligned" id="router">
+<div class="featured__pic featured__pic--framed">
+<img alt="LTE/4G router with antennas" src="../img/router.jpg"/>
+</div>
+<h3>Firmware for a wireless router</h3>
+<p class="meta">Original firmware for an LTE/4G router<br/>based on Linux / OpenWrt<br/>
+          for Rostov Electronic Plant LLC<br/>
+<a href="https://antoncom.github.io/rosze/certificate_2025664780_en.pdf" rel="noopener" target="_blank">Rospatent software registration certificate<br/>No. 2025664780 of 05.06.2025</a></p>
+<ul class="links">
+<li><a href="https://antoncom.github.io/rosze/firmware-overview-en.html" rel="noopener" target="_blank">Firmware overview ↗</a></li>
+<li><a href="https://antoncom.github.io/rosze/rollback-en.html" rel="noopener" target="_blank">Rollback and safe update ↗</a></li>
+</ul>
+</div>
+<div class="featured__item" id="teamtime">
+<a class="featured__pic featured__pic--cover" href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">
+<img alt="TeamTime — BPM for small business" src="../img/teamtime.jpg"/>
+</a>
+<h3>A management system for a remote R&amp;D team</h3>
+<div class="meta">In use:
+          <ul>
+<li>MediaPublish — since 2012</li>
+<li>Software development department in microelectronics — since 2022</li>
+</ul>
+</div>
+<ul class="links">
+<li><a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM presentation ↗</a></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- ===== EMBEDDED ===== -->
+<section class="section" id="embedded">
+<h2 class="section__title">Earlier work in embedded systems:</h2>
+<hr class="rule"/>
+<div class="works">
+<article class="work" id="radiomost">
+<a class="work__main work__main--light" data-caption="VM-01 radio bridge: what was required and how the general specification was broken down into sections and subtasks" data-gallery="radiomost" href="../img/radiomost-main-en.svg">
+<img alt="Project diagram: radio bridge, firmware, six work sections" class="contain" src="../img/radiomost-cover-en.svg"/>
+</a>
+<div class="work__text">
+<h3 class="work__title">VM-01/02 radio bridge: specification, schedule, price</h3>
+<div class="work__body">
+<div>
+<p class="work__meta">Network equipment manufacturer, Russia · 2025</p>
+<p class="work__meta">A 5 GHz radio bridge for links of up to 15 km. The customer needed its own OpenWrt firmware: a web interface in Russian, access point, bridge, repeater and router modes, PtP/PtMP.</p>
+<p class="work__meta">Our part: breaking the overall specification down into sections and subtasks with effort estimates, a project workflow in TeamTime BPM with approval points, an R&amp;D contract with appendices (specification, equipment, list and cost of the stage), and an acceptance procedure during which the customer prepares its own support team.</p>
+<p class="work__meta">The project did not start: the customer's plans changed.</p>
+</div>
+<div class="work__thumbs">
+<a data-caption="Project workflow in TeamTime BPM: contractor stages and customer approval points" data-gallery="radiomost" href="../img/radiomost-process-en.svg">
+<img alt="Project workflow in TeamTime BPM" class="contain" src="../img/radiomost-process-en.svg"/>
+</a>
+<a data-caption="Stage acceptance: code and instructions, reproducible build, test report, acceptance certificate" data-gallery="radiomost" href="../img/radiomost-accept-en.svg">
+<img alt="Diagram of stage acceptance" class="contain" src="../img/radiomost-accept-en.svg"/>
+</a>
+</div>
+<a class="more-link more-link--work" data-modal-open="radiomost-story" href="#">Task, solution, progress →</a>
+</div>
+</div>
+</article>
+<article class="work" id="wimark">
+<a class="work__main work__main--light" data-caption="How a new access point gets into Wimark One monitoring: OpenWrt firmware, registration, statuses and statistics in the NMS" data-gallery="wimark" href="../img/wimark-main-en.svg">
+<img alt="Diagram: an access point with Wimark Firmware on OpenWrt connects to Wimark One monitoring" class="contain" src="../img/wimark-cover-en.svg"/>
+</a>
+<div class="work__text">
+<h3 class="work__title">Wimark: Wi-Fi access point firmware for a monitoring platform</h3>
+<div class="work__body">
+<div>
+<p class="work__meta">WiMark Systems LLC, Skolkovo resident, Moscow · February 2022 — January 2023, remote</p>
+<p class="work__meta">Wimark One is a Russian carrier-grade platform for managing and monitoring Wi-Fi networks. It is multi-vendor: an access point of any make is linked to the platform by Wimark's own OpenWrt firmware with a CPE agent.</p>
+<p class="work__meta">My part: porting this firmware to new OpenWrt versions (19.07 → 21.02 → 22.03) and new access point models so that they show up in monitoring — hostapd and ubus patches, builds, bench testing, controller auto-discovery via DHCP option 43.</p>
+</div>
+<div class="work__thumbs">
+<a data-caption="A year of work: OpenWrt versions, tasks and devices" data-gallery="wimark" href="../img/wimark-timeline-en.svg">
+<img alt="Timeline of work by OpenWrt version" class="contain" src="../img/wimark-timeline-en.svg"/>
+</a>
+<a data-caption="Test bench, February 2022: access point, standby router, multimeter, console" data-gallery="wimark" href="../img/wimark-stand.jpg">
+<img alt="Test bench with an access point" src="../img/wimark-stand.jpg"/>
+</a>
+<a data-caption="Wimark One, “Access points” section: QTECH access points, including the QWP-82, connected to the platform (public Wimark documentation)" data-gallery="wimark" href="../img/wimark-nms-aps.jpg">
+<img alt="List of access points in Wimark One" src="../img/wimark-nms-aps.jpg" style="object-position: left top"/>
+</a>
+<a data-caption="Access points: status, IP, 2.4/5 GHz radios, connection time (public Wimark documentation)" data-gallery="wimark" hidden="" href="../img/wimark-nms-aps-2.jpg" style="display:none"></a>
+<a data-caption="Access point statistics: incoming and outgoing traffic over a day (public Wimark documentation)" data-gallery="wimark" hidden="" href="../img/wimark-nms-traffic.jpg" style="display:none"></a>
+<a data-caption="The “Status” section: recommendations, AP errors, server load (public Wimark documentation)" data-gallery="wimark" hidden="" href="../img/wimark-nms-state.jpg" style="display:none"></a>
+<a data-caption="Bench: flashing and first start of the access point" data-gallery="wimark" hidden="" href="../img/wimark-stand-2.jpg" style="display:none"></a>
+</div>
+<a class="more-link more-link--work" data-modal-open="wimark-story" href="#">Task, solution, progress →</a>
+</div>
+</div>
+</article>
+<article class="work" id="baseball">
+<a class="work__main" data-caption="FireBall — the pitching simulator launcher" data-gallery="baseball" href="../img/baseball-fireball.jpg">
+<img alt="FireBall pitching simulator: barrel and drives" src="../img/baseball-main.jpg"/>
+</a>
+<div class="work__text">
+<h3 class="work__title">Baseball pitching simulator</h3>
+<div class="work__body">
+<div>
+<p class="work__meta">Phoenix Baseball Systems startup, Pennsylvania, USA · 2021–2022</p>
+<p class="work__meta">A pneumatic cannon reproduces the pitch of any MLB pitcher — speed, spin and release point — in sync with the pitcher's video on the screen.</p>
+<p class="work__meta">Our part: the controller software architecture (Nitrogen8M, Ubuntu): a C/C++ core, Lua scenarios, a REST API for control from a tablet; a prototype rule engine in C.</p>
+</div>
+<div class="work__thumbs">
+<a data-caption="Launcher: barrel, ball spin unit, air receiver" data-gallery="baseball" href="../img/baseball-machine.jpg"><img alt="Launcher, side view" src="../img/baseball-machine.jpg"/></a>
+<a data-caption="Control axes: pitch, roll, yaw, spin speed and acceleration" data-gallery="baseball" href="../img/baseball-axes.jpg"><img alt="Diagram of the mechanism's control axes" src="../img/baseball-axes.jpg"/></a>
+</div>
+</div>
+</div>
+</article>
+<article class="work" id="batlink">
+<a aria-label="Batlink: watch the video" class="work__main" data-modal-open="batlink" data-tab="video" href="#">
+<img alt="A motorhome in the desert, connected through the router" src="../img/batlink-main.jpg"/>
+<img alt="" class="icon-tag" src="../img/camper-icon.png"/>
+<span aria-hidden="true" class="play-badge"></span>
+</a>
+<div class="work__text">
+<h3 class="work__title">Web interfaces for OpenWrt</h3>
+<div class="work__body">
+<div>
+<p class="work__meta">BATLINK Antennentechnik, Reutlingen, Germany · 2021</p>
+<p class="work__meta">Frontrunner is an OpenWrt Wi-Fi router for motorhome travellers: internet in the camper at a campsite. The interface is as simple as possible — for people far from technology.</p>
+<p class="work__meta">Our part: the LuCI page for connecting the router to an external Wi-Fi network, built to the customer's UX mockup — Lua/CBI with custom templates and JavaScript, remote development on the customer's router, a debugging bench.</p>
+</div>
+<div class="work__thumbs">
+<a aria-label="Video: testing the indicators" data-modal-open="batlink" data-tab="test" href="#">
+<img alt="Batlink router" src="../img/batlink-1.jpg"/>
+<span aria-hidden="true" class="play-badge play-badge--sm"></span>
+</a>
+<a data-caption="Debugging bench: router, PoE adapter, antennas, laptop and multimeter" data-gallery="batlink" href="../img/batlink-bench.jpg">
+<img alt="Batlink debugging bench" src="../img/batlink-bench.jpg"/>
+</a>
+</div>
+</div>
+</div>
+</article>
+<article class="work" id="netping">
+<a aria-label="NetPing: watch the video" class="work__main" data-modal-open="netping" data-tab="video" href="#" style="background: linear-gradient(#34505e, #0b2338)">
+<img alt="OpenWrt" src="../img/netping-main.jpg" style="object-fit: contain; object-position: center 25%"/>
+<span class="band band--lg">“Server cabinet” relay control</span>
+<span aria-hidden="true" class="play-badge"></span>
+</a>
+<div class="work__text">
+<h3 class="work__title">Web interfaces for OpenWrt</h3>
+<div class="work__body">
+<div>
+<p class="work__meta">NetPing east Co., Ltd., Taipei, Taiwan · 2020–2021</p>
+<p class="work__meta">Remote monitoring and control devices for server rooms: an OpenWrt GSM gateway, a Zabbix server.</p>
+<p class="work__meta">Our part: interactive interface prototypes, LuCI modules for relay control with HTTP and SNMP adapters (talking to the backend over ubus), specifications of sensors and logic rules, a Zabbix plugin, web interface autotests.</p>
+</div>
+<div class="work__thumbs">
+<a aria-label="Mockup: digital input lines" class="dark" data-modal-open="netping" data-tab="inputs" href="#">
+<img alt="" class="contain" src="../img/netping-1.jpg"/>
+<span class="band band--sm">Digital<br/>input lines</span>
+</a>
+<a aria-label="Mockup: logic rules" class="dark" data-modal-open="netping" data-tab="logic" href="#">
+<img alt="" class="contain" src="../img/netping-1.jpg"/>
+<span class="band band--sm">Logic<br/>rules</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- ===== РАННИЕ РАБОТЫ ===== -->
+<section class="section" id="early">
+<h2 class="section__title">Some earlier work: design, web development, print, video</h2>
+<hr class="rule"/>
+<div class="early-list">
+<article class="early" id="advokat">
+<div class="early__pics">
+<a data-caption="“The laws of society are, in essence, a special case of the laws of nature. Keeping balance, we achieve victory!”" data-gallery="advokat" href="../img/advokat-s1-balance.jpg"><img alt="“Balance” slide" src="../img/advokat-s1-balance.jpg"/></a>
+<a data-caption="“Time exhausts those who wait. Knowing what to do — act without delay!”" data-gallery="advokat" href="../img/advokat-s2-clock.jpg"><img alt="“Time exhausts those who wait” slide" src="../img/advokat-s2-clock.jpg"/></a>
+<a data-caption="“About the lawyer”: slogan, case statistics, licences and examples from practice" data-gallery="advokat" href="../img/advokat-about.jpg"><img alt="“About the lawyer” page" src="../img/advokat-about.jpg" style="object-position: top"/></a>
+<a data-caption="“Practice”: cases by year with infographics and a filter by circumstances" data-gallery="advokat" href="../img/advokat-practice.jpg"><img alt="“Practice” page" src="../img/advokat-practice.jpg" style="object-position: top"/></a>
+<a data-caption="“Services”: list of services by type of dispute" data-gallery="advokat" href="../img/advokat-services.jpg"><img alt="“Services” page" src="../img/advokat-services.jpg" style="object-position: top"/><span class="more-badge"></span></a>
+<a data-caption="“Contacts”: address, a panorama of the building and directions" data-gallery="advokat" hidden="" href="../img/advokat-contacts.jpg"></a>
+<a data-caption="Mobile version" data-gallery="advokat" hidden="" href="../img/advokat-mobile.png"></a>
+<a class="more-link" data-modal-open="advokat-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Lawyer's business card website</h3>
+<p class="early__text">Attorney E. V. Smirnova, Moscow · 2019–2021</p>
+<p class="early__text">Concept, slogans and copy, original illustrations (together with an artist), mobile version. The “Practice” section shows cases by year with infographics based on court decisions; a blog with an automatic table of contents.</p>
+<p class="early__text">After launch — support: SSL, publications, promotion. The site reached first place in Yandex for the query “адвокат смирнова” (“attorney Smirnova”).</p>
+<p class="early__text">Python (Falcon REST API), Tokyo Tyrant, nginx</p>
+</div>
+</article>
+<article class="early" id="voskresenie">
+<div class="early__pics">
+<a data-caption="“Forward and Upward!” youth forum, 14 March 2018: team members show the “Memory Map” to the Head of Mari El, A. A. Evstifeev, on a touch table (photo: Mari State University)" data-gallery="vs" href="../img/vs-table.jpg"><img alt="The Memory Map on a touch table" src="../img/vs-table.jpg"/></a>
+<a data-caption="“Memory Map”: a 3D view of the Murmansk direction and a soldier's card — years of life, place of loss, memories, archive data" data-gallery="vs" href="../img/vs-mm2.jpg"><img alt="A soldier's card on the 3D map" src="../img/vs-mm2.jpg"/></a>
+<a data-caption="Battle map at Chertov Pass, 8–24 September 1941: terrain built from SRTM elevation data, with a day-by-day chronology" data-gallery="vs" href="../img/vs-combat.jpg"><img alt="Battle map" src="../img/vs-combat.jpg"/></a>
+<a data-caption="“Memory Map”: areas where soldiers died and the list of Red Army soldiers from Mari El" data-gallery="vs" href="../img/vs-mm1.jpg"><img alt="Memory Map, overview" src="../img/vs-mm1.jpg"/></a>
+<a data-caption="Team website: the “About the team” page" data-gallery="vs" href="../img/vs-about.jpg"><img alt="“About the team” page" src="../img/vs-about.jpg" style="object-position: top"/><span class="more-badge"></span></a>
+<a data-caption="“Memory Map”: list of soldiers for the Murmansk — Titovka area" data-gallery="vs" hidden="" href="../img/vs-mm1a.jpg"></a>
+<a data-caption="Archive data: a named list of irrecoverable losses with the soldier's line highlighted" data-gallery="vs" hidden="" href="../img/vs-mm3.jpg"></a>
+<a data-caption="A photo from the family archive in a soldier's card" data-gallery="vs" hidden="" href="../img/vs-mm4.jpg"></a>
+<a data-caption="How the terrain was made: SRTM elevation raster → contours in QGIS → map in Xara Designer" data-gallery="vs" hidden="" href="../img/vs-gis-en.jpg"></a>
+<a data-caption="Project “The Arctic: a geography of courage”: the idea and progress of the project, links to the maps" data-gallery="vs" hidden="" href="../img/vs-zap.jpg"></a>
+<a data-caption="“The Arctic Expedition”: search areas on a topographic map" data-gallery="vs" hidden="" href="../img/vs-exped.jpg"></a>
+<a data-caption="Team website: areas of work" data-gallery="vs" hidden="" href="../img/vs-what.jpg"></a>
+<a data-caption="Site contents: news, projects, maps, 3D tours for Google Earth, videos" data-gallery="vs" hidden="" href="../img/vs-toc.jpg"></a>
+<a class="more-link" data-modal-open="voskresenie-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Website and “Memory Map” for the Voskresenie search team</h3>
+<p class="early__text">Voskresenie student search team, Mari State University, Yoshkar-Ola · 2017–2018</p>
+<p class="early__text">The team's website and an interactive “Memory Map” of soldiers from Mari El who died in the Arctic in 1941: cards with archive documents, a battle map with terrain built from GIS data, 3D tours for Google Earth. In 2018 the map was shown to the Head of the Republic at a youth forum.</p>
+<p class="early__text">Xara Web Designer Pro, QGIS, SRTM and OpenStreetMap data</p>
+</div>
+</article>
+<article class="early" id="avtoshkola-luch">
+<div class="early__pics">
+<a data-caption="Home page, 2014: laid out freely in Xara Designer Pro, like print" data-gallery="luch" href="../img/luch-home.jpg"><img alt="Home page of the Luch driving school website" src="../img/luch-home.jpg" style="object-position: top"/></a>
+<a data-caption="“Photo album”: pictures pinned to a board, and a gallery" data-gallery="luch" href="../img/luch-album.jpg"><img alt="“Photo album” page" src="../img/luch-album.jpg" style="object-position: top"/></a>
+<a data-caption="Logo: an open book whose page becomes a road; traffic light colours" data-gallery="luch" href="../img/luch-logo.jpg"><img alt="Luch driving school logo" src="../img/luch-logo.jpg" style="object-fit: contain; background: #fff"/></a>
+<a data-caption="An extra service: installing an instructor pedal unit patented by the school's director" data-gallery="luch" href="../img/luch-pedals.jpg"><img alt="Page about the extra pedal unit" src="../img/luch-pedals.jpg" style="object-position: top"/></a>
+<a data-caption="The “Information” section: structure and governing bodies under Rosobrnadzor order No. 785 (names hidden)" data-gallery="luch" href="../img/luch-structure.jpg"><img alt="“Structure and governing bodies” page" src="../img/luch-structure.jpg" style="object-position: top"/></a>
+<a class="more-link" data-modal-open="avtoshkola-luch-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Website for the Luch driving school</h3>
+<p class="early__text">Luch driving school, Yoshkar-Ola · 2013–2016</p>
+<p class="early__text">A website for an educational institution with the information required by the Rosobrnadzor regulator, a page about instructor pedals and an online traffic rules trainer. In 2014 — a redesign on our own initiative: a new logo and a free, print-style layout.</p>
+<p class="early__text">Joomla 2.5 → Xara Designer Pro, Yandex site search</p>
+</div>
+</article>
+<article class="early" id="doroga-dobra">
+<div class="early__pics">
+<a data-caption="DorogaDobra.ru home page: a map of Russia's regions with a pop-up — coat of arms, capital, number of participants, a cartoon about the region" data-gallery="dd" href="../img/dd-home.jpg"><img alt="Home page of the Road of Kindness website" src="../img/dd-home.jpg" style="object-position: top"/></a>
+<a data-caption="A frame from a “Multi-Russia” cartoon (Pilot and Aeroplane studios) — such films open from the map for each region" data-gallery="dd" href="../img/dd-mult-1.jpg"><img alt="A frame from a “Multi-Russia” cartoon" src="../img/dd-mult-1.jpg"/></a>
+<a data-caption="Sketch of the home page map, October 2011: a physical map of Russia with a grid of regions overlaid" data-gallery="dd" href="../img/dd-map-final-sketch.jpg"><img alt="Sketch of the regions map" src="../img/dd-map-final-sketch.jpg"/></a>
+<a data-caption="Presentation of the multi-expedition “Together We Are One Country”, August 2011" data-gallery="dd" href="../img/dd-present-1.jpg"><img alt="Title slide of the presentation" src="../img/dd-present-1.jpg"/></a>
+<a data-caption="A5 leaflet for mailing to schools: the multi-expedition participant kit" data-gallery="dd" href="../img/dd-leaflet-2.jpg"><img alt="A5 leaflet" src="../img/dd-leaflet-2.jpg" style="object-position: top"/><span class="more-badge"></span></a>
+<a data-caption="A frame from a “Multi-Russia” cartoon" data-gallery="dd" hidden="" href="../img/dd-mult-2.jpg"></a>
+<a data-caption="A presentation slide with the first demo site: a temporary Google Maps map, August 2011" data-gallery="dd" hidden="" href="../img/dd-present-2.jpg"></a>
+<a data-caption="How the map came together: the client's map of regions, a physical map, a combined sketch" data-gallery="dd" hidden="" href="../img/dd-map-sketch.jpg"></a>
+<a data-caption="A5 leaflet, front: V. A. Dergunov's poem about the flag of Russia" data-gallery="dd" hidden="" href="../img/dd-leaflet-1.jpg"></a>
+<a data-caption="“How to become a participant”, 2013: three steps and merchandise kits for the three commonwealths" data-gallery="dd" hidden="" href="../img/dd-howto.jpg"></a>
+<a class="more-link" data-modal-open="doroga-dobra-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Website for the “Road of Kindness” multi-expedition</h3>
+<p class="early__text">All-Russian children's internet project “Together We Are One Country!”, Yoshkar-Ola · 2011–2013</p>
+<p class="early__text">A website where school classes from all over Russia get to know each other and make friends: an interactive map of regions with “Multi-Russia” cartoons, class pages and a message wall, ordering of merchandise kits. A presentation, leaflets, certificates — and two years of support.</p>
+<p class="early__text">Joomla 1.5, JomSocial, Ecwid</p>
+</div>
+</article>
+<article class="early" id="evrika">
+<div class="early__pics">
+<a data-caption="Home page after the 2012–2013 redesign: an “accordion” slideshow, a booking form, guest reviews" data-gallery="evrika" href="../img/evrika-main.jpg"><img alt="Home page of the Evrika hotel website" src="../img/evrika-main.jpg" style="object-position: top"/></a>
+<a data-caption="“Rooms and prices”: room categories, price per night and a “Book” button" data-gallery="evrika" href="../img/evrika-rooms.jpg"><img alt="“Rooms and prices” page" src="../img/evrika-rooms.jpg" style="object-position: top"/></a>
+<a data-caption="The 2008 Joomla version — after the audit and the move from the old CMS" data-gallery="evrika" href="../img/evrika-2008.jpg"><img alt="The 2008 version of the site" src="../img/evrika-2008.jpg" style="object-position: top"/></a>
+<a data-caption="2012 redesign: colour scheme options for the menu and the “Booking” button" data-gallery="evrika" href="../img/evrika-sketch-colors.jpg"><img alt="Redesign sketches" src="../img/evrika-sketch-colors.jpg" style="object-position: top"/></a>
+<a data-caption="Tracking of bookings from the site: income by advertising source, 2011" data-gallery="evrika" href="../img/evrika-adverteffect.jpg"><img alt="“Income by source” report" src="../img/evrika-adverteffect.jpg" style="object-position: top"/><span class="more-badge"></span></a>
+<a data-caption="2008 version: the “Conference hall” page" data-gallery="evrika" hidden="" href="../img/evrika-2008-conf.jpg"></a>
+<a data-caption="2008 version: a city map showing the hotel's location" data-gallery="evrika" hidden="" href="../img/evrika-2008-map.jpg"></a>
+<a data-caption="2012 redesign: one of the first home page sketches" data-gallery="evrika" hidden="" href="../img/evrika-sketch-green.jpg"></a>
+<a class="more-link" data-modal-open="evrika-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Website for the Evrika hotel</h3>
+<p class="early__text">Evrika hotel, Yoshkar-Ola · 2008–2021</p>
+<p class="early__text">An audit of the old website and a move to Joomla, English and Finnish versions, registration in international booking systems, tracking of bookings by advertising source. In 2012 — a redesign with a responsive layout.</p>
+<p class="early__text">Thirteen years of support and promotion by the Media Publish team. The site is still running: <a href="http://evrikahotel.ru/" rel="noopener" target="_blank">evrikahotel.ru ↗</a></p>
+<p class="early__text">PHP, Joomla 1.5 → 2.5, MySQL, jQuery</p>
+</div>
+</article>
+<article class="early" id="beeline">
+<div class="early__pics">
+<a data-caption="mlm.beeline.ru — Beeline's agent MLM network, home page, 2011" data-gallery="bee" href="../img/bee-mlm-home-en.jpg"><img alt="Home page of mlm.beeline.ru" src="../img/bee-mlm-home-en.jpg" style="object-position: top"/></a>
+<a data-caption="Agency personal account: list of agents, sub-agents, shipped and connected numbers (personal data hidden)" data-gallery="bee" href="../img/bee-mlm-agents.jpg"><img alt="List of agents" src="../img/bee-mlm-agents.jpg" style="object-position: left top"/></a>
+<a data-caption="Sketch: uploading the traffic report and notifying agencies of accrued commissions" data-gallery="bee" href="../img/bee-mlm-traffic.jpg"><img alt="Uploading the traffic report" src="../img/bee-mlm-traffic.jpg" style="object-position: left top"/></a>
+<a data-caption="Blogger.Beeline.ru, 2016: promo codes for bloggers and sellers, a reward for each activation" data-gallery="bee" href="../img/bee-blogger-about.jpg"><img alt="Blogger.Beeline.ru — about the project" src="../img/bee-blogger-about.jpg" style="object-position: top"/></a>
+<a data-caption="“Dealers” SMS campaign: use cases for a customer service employee, 2008" data-gallery="bee" href="../img/bee-dealers-usecases.jpg"><img alt="Use case diagram" src="../img/bee-dealers-usecases.jpg" style="object-position: top"/><span class="more-badge"></span></a>
+<a data-caption="Agent commissions by network level: 15 / 10 / 5% (personal data and amounts hidden)" data-gallery="bee" hidden="" href="../img/bee-mlm-commissions.jpg"></a>
+<a data-caption="SIM sales tracking: activated SIM cards by dealer and point of sale, 2012 (data hidden)" data-gallery="bee" hidden="" href="../img/bee-mlm-sim.jpg"></a>
+<a data-caption="Monthly email notification about accrued commissions" data-gallery="bee" hidden="" href="../img/bee-mlm-letter.jpg"></a>
+<a data-caption="Prototype of the agent's “My commissions” personal account, February 2011" data-gallery="bee" hidden="" href="../img/bee-mlm-proto.jpg"></a>
+<a data-caption="Blogger.Beeline.ru: social login, responsive layout after the usability audit" data-gallery="bee" hidden="" href="../img/bee-blogger-auth.jpg"></a>
+<a data-caption="Blogger.Beeline.ru: manager's guide — promo campaigns" data-gallery="bee" hidden="" href="../img/bee-blogger-actions.jpg"></a>
+<a class="more-link" data-modal-open="beeline-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Beeline: SMS campaigns for dealers, an MLM agent network, Blogger.Beeline</h3>
+<p class="early__text">VimpelCom (Beeline): regional branches — as an ALT Linux subcontractor; from 2008 — a direct contract with the Saint Petersburg branch · until 2016</p>
+<p class="early__text">Eight years of work with Beeline, a major Russian mobile operator: SMS incentive campaigns for dealers on short numbers — in branches from Rostov-on-Don to Novosibirsk, Barnaul and Norilsk; the mlm.beeline.ru agent MLM network website with personal accounts and commission calculation based on subscriber traffic; the Blogger.Beeline.ru promo code service for bloggers and sellers. Design, development, security audit, support.</p>
+<p class="early__text">PHP, MySQL, SMS gateways on short numbers, UIVR voice menu</p>
+</div>
+</article>
+<article class="early" id="chudo-koni">
+<div class="early__pics">
+<a data-caption="The “events journal” — the site's home page, 2009" data-gallery="ck" href="../img/ck-home.jpg"><img alt="Home page of the Chudo-Koni website" src="../img/ck-home.jpg" style="object-position: top"/></a>
+<a data-caption="Tent calendar: photos taken at the complex or of its athletes" data-gallery="ck" href="../img/ck-calendar.jpg"><img alt="A Chudo-Koni calendar page" src="../img/ck-calendar.jpg"/></a>
+<a data-caption="“Chudo-Koni Encyclopedia”: breeds, history, interesting facts" data-gallery="ck" href="../img/ck-encyclopedia.jpg"><img alt="An encyclopedia article" src="../img/ck-encyclopedia.jpg" style="object-position: top"/></a>
+<a data-caption="Mouse pad: portraits of the complex's German riding ponies" data-gallery="ck" href="../img/ck-mousepad.jpg"><img alt="Mouse pad" src="../img/ck-mousepad.jpg"/></a>
+<a data-caption="2012 redesign project: workflow in TeamTime BPM — lanes for the client, information architect, designer, layout developer, programmer, tester" data-gallery="ck" href="../img/ck-bpmn-redesign.jpg"><img alt="Redesign workflow in TeamTime BPM" src="../img/ck-bpmn-redesign.jpg"/><span class="more-badge"></span></a>
+<a data-caption="The complex's logo — a wrought-iron design from its gates; we redrew it as a vector for print" data-gallery="ck" hidden="" href="../img/ck-logo.jpg"></a>
+<a data-caption="Booklet for the New Year show “Visiting a Fairy Tale”: programme and directions" data-gallery="ck" hidden="" href="../img/ck-booklet-1.jpg"></a>
+<a data-caption="Booklet: about the complex, sports disciplines, services" data-gallery="ck" hidden="" href="../img/ck-booklet-2.jpg"></a>
+<a data-caption="Diplomas for show jumping and arena riding" data-gallery="ck" hidden="" href="../img/ck-diploma.jpg"></a>
+<a data-caption="T-shirts for visitors" data-gallery="ck" hidden="" href="../img/ck-tshirts.jpg"></a>
+<a data-caption="2012 redesign project: site map" data-gallery="ck" hidden="" href="../img/ck-sitemap.jpg"></a>
+<a class="more-link" data-modal-open="chudo-koni-story" href="#">Task, solution, progress →</a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Website and print for the Chudo-Koni equestrian complex</h3>
+<p class="early__text">Chudo-Koni children's equestrian sports complex, Mari El · 2008–2013</p>
+<p class="early__text">A website for children and adults: an events journal, riders and competition results, an encyclopedia about horses, a photo and video library, a forum. Video filming of competitions and lessons, music for shows. The complex's existing logo was redrawn as a vector and used as the basis for a corporate style and print: calendars, booklets, diplomas, souvenirs.</p>
+<p class="early__text">Joomla, PHP, MySQL, video editing</p>
+</div>
+</article>
+<article class="early" id="epenza">
+<div class="early__pics">
+<a aria-label="E-Penza: watch the video demo" data-modal-open="epenza" href="#">
+<img alt="E-Penza: loading screen" src="../img/epenza-loading.jpg"/>
+<span aria-hidden="true" class="play-badge play-badge--sm"></span>
+</a>
+<a data-caption="All of Penza: overview of the city plan" data-gallery="epenza" href="../img/epenza-home.jpg"><img alt="Overview of the Penza map" src="../img/epenza-home.jpg"/></a>
+<a data-caption="Large scale: houses, streets, bank icons, an object callout" data-gallery="epenza" href="../img/epenza-map.jpg"><img alt="The map at large scale" src="../img/epenza-map.jpg"/></a>
+<a data-caption="The “Object information” panel: photo, address, phone" data-gallery="epenza" href="../img/epenza-object.jpg"><img alt="Object information panel" src="../img/epenza-object.jpg"/></a>
+<a data-caption="Object search: type, street, house number" data-gallery="epenza" href="../img/epenza-search-1.jpg"><img alt="Object search" src="../img/epenza-search-1.jpg"/><span class="more-badge"></span></a>
+<a data-caption="Choosing a street from the list (about 800 streets)" data-gallery="epenza" hidden="" href="../img/epenza-search-2.jpg"></a>
+</div>
+<div class="early__body">
+<h3 class="early__title">E-Penza: an interactive city map</h3>
+<p class="early__text">Penza region web studio · 2008</p>
+<p class="early__text">A Flash city plan: ~26 thousand houses, ~800 streets, search for places and addresses, an object panel with photos, an advertising “monitor”. The map is cut into tiles and loaded piece by piece, yet it pans and zooms as if it were loaded in full.</p>
+<p class="early__text">ActionScript, PHP, MySQL, XML</p>
+</div>
+</article>
+<article class="early" id="vitrina">
+<div class="early__pics">
+<a aria-label="Vitrina: watch the video demo" data-modal-open="vitrina" href="#">
+<img alt="Vitrina: splash screen and preloader" src="../img/vitrina-1.jpg"/>
+<span aria-hidden="true" class="play-badge play-badge--sm"></span>
+</a>
+<a data-caption="The whole city: overview of the map with billboards" data-gallery="vitrina" href="../img/vitrina-2.jpg"><img alt="Vitrina logo: a billboard by the road" src="../img/vitrina-9.png"/></a>
+<a data-caption="City centre: billboards and object groups — markets, cultural centres, cinemas" data-gallery="vitrina" href="../img/vitrina-7.jpg"><img alt="Map of the centre with billboards" src="../img/vitrina-7.jpg"/></a>
+<a data-caption="Large scale: the “Board No. 003” callout and the “Info” button" data-gallery="vitrina" href="../img/vitrina-8.jpg"><img alt="A billboard callout on the map" src="../img/vitrina-8.jpg"/></a>
+<a data-caption="“Billboard information”: photo of the board, location, street status, nearby objects" data-gallery="vitrina" href="../img/vitrina-5.jpg"><img alt="Billboard information" src="../img/vitrina-5.jpg"/><span class="more-badge"></span></a>
+<a data-caption="Photos of the billboard's surroundings and the number of objects on the street" data-gallery="vitrina" hidden="" href="../img/vitrina-6.jpg"></a>
+<a data-caption="Station area: billboards, the railway station and the bus station" data-gallery="vitrina" hidden="" href="../img/vitrina-3.jpg"></a>
+<a data-caption="Malaya Kokshaga embankment: the “Board No. 015” callout" data-gallery="vitrina" hidden="" href="../img/vitrina-4.jpg"></a>
+</div>
+<div class="early__body">
+<h3 class="early__title">Vitrina: an interactive map of billboards</h3>
+<p class="early__text">Vitrina advertising agency, Yoshkar-Ola · 2004</p>
+<p class="early__text">An online map of the city's billboards for advertisers: where the boards stand, what is nearby, photos of the board and the street view. Long before Yandex and Google Maps. Graphics, assembly, frontend and backend — all by one pair of hands.</p>
+<p class="early__text">ActionScript, PHP, MySQL</p>
+</div>
+</article>
+</div>
+</section>
+<!-- ===== КОНТАКТЫ ===== -->
+<section class="section" id="contacts">
+<h2 class="section__title">How to contact us</h2>
+<hr class="rule"/>
+<ul class="contacts">
+<li><b>E-mail</b> <a href="mailto:amigoalt@gmail.com">amigoalt@gmail.com</a></li>
+<li><b>Telegram</b> <a href="https://t.me/antongavrilyuk">@antongavrilyuk</a></li>
+<li><b>GitHub</b> <a href="https://github.com/antoncom">github.com/antoncom</a></li>
+</ul>
+</section>
+</div>
+</div><!-- /.sheet -->
+<!-- ===== МОДАЛЬНОЕ ОКНО NETPING ===== -->
+<div aria-labelledby="modal-netping-title" aria-modal="true" class="mp-modal" id="modal-netping" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-netping-title">NetPing — web interfaces for OpenWrt</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-tabs" role="tablist">
+<button aria-selected="true" class="mp-tab" data-tab="video" role="tab">1. Video demo</button>
+<button aria-selected="false" class="mp-tab" data-tab="inputs" role="tab">2. Digital input lines</button>
+<button aria-selected="false" class="mp-tab" data-tab="logic" role="tab">3. Logic rules</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel is-active" data-panel="video">
+<div class="mp-panel__note"><span>“Server cabinet” relay control: setting up automatic notifications, conditions and a sending schedule.</span></div>
+<video controls="" poster="../video/netping-demo-poster.jpg" preload="none">
+<source src="../video/netping-demo.mp4" type="video/mp4"/>
+</video>
+</section>
+<section class="mp-panel" data-panel="inputs">
+<div class="mp-panel__note">
+<span>Interactive mockup of the digital input lines settings page (v3.2).</span>
+<a href="https://antoncom.github.io/netping_luci_digital_inputs/v3.2/" rel="noopener" target="_blank">Open in a new tab ↗</a>
+</div>
+<iframe data-src="https://antoncom.github.io/netping_luci_digital_inputs/v3.2/" title="Mockup: NetPing digital input lines"></iframe>
+</section>
+<section class="mp-panel" data-panel="logic">
+<div class="mp-panel__note">
+<span>Interactive mockup of the logic rules settings page: “if — then” scenarios for relays, sensors and variables.</span>
+<a href="https://antoncom.github.io/netping_logic_rules/index.htm" rel="noopener" target="_blank">Open in a new tab ↗</a>
+</div>
+<iframe data-src="https://antoncom.github.io/netping_logic_rules/index.htm" title="Mockup: NetPing logic rules"></iframe>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== МОДАЛЬНОЕ ОКНО BATLINK ===== -->
+<div aria-labelledby="modal-batlink-title" aria-modal="true" class="mp-modal" id="modal-batlink" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-batlink-title">Batlink Frontrunner — connecting to an external Wi-Fi network</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-tabs" role="tablist">
+<button aria-selected="true" class="mp-tab" data-tab="video" role="tab">1. Wi-Fi settings page</button>
+<button aria-selected="false" class="mp-tab" data-tab="test" role="tab">2. Bench testing</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel is-active" data-panel="video">
+<div class="mp-panel__note">
+<span>Video demo of the finished settings page in LuCI.</span>
+<a href="https://www.youtube.com/watch?v=HyxPDCEZz78" rel="noopener" target="_blank">Open on YouTube ↗</a>
+</div>
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" class="yt" data-src="https://www.youtube-nocookie.com/embed/HyxPDCEZz78?autoplay=1&amp;rel=0" title="Batlink Frontrunner: video demo"></iframe>
+</section>
+<section class="mp-panel" data-panel="test">
+<div class="mp-panel__note"><span>Checking the router's indicators on the debugging bench.</span></div>
+<video controls="" poster="../video/batlink-test-poster.jpg" preload="none">
+<source src="../video/batlink-test.mp4" type="video/mp4"/>
+</video>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== МОДАЛЬНОЕ ОКНО Е-ПЕНЗА ===== -->
+<div aria-labelledby="modal-epenza-title" aria-modal="true" class="mp-modal" id="modal-epenza" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-epenza-title">E-Penza: an interactive city map</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel is-active" data-panel="video">
+<div class="mp-panel__note"><span>Demo: search, icons, viewing an object with photos. Recorded in 2026: the surviving project files run in a Flash emulator (Ruffle).</span></div>
+<video controls="" poster="../video/epenza-demo-poster.jpg" preload="none">
+<source src="../video/epenza-demo.mp4" type="video/mp4"/>
+</video>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== МОДАЛЬНОЕ ОКНО «ВИТРИНА» ===== -->
+<div aria-labelledby="modal-vitrina-title" aria-modal="true" class="mp-modal" id="modal-vitrina" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-vitrina-title">Vitrina: an interactive map of billboards</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel is-active" data-panel="video">
+<div class="mp-panel__note"><span>Demo: panning and zooming, object groups, billboard information. Recorded in 2026: the surviving project files run in a Flash emulator (Ruffle).</span></div>
+<video controls="" poster="../video/vitrina-demo-poster.jpg" preload="none">
+<source src="../video/vitrina-demo.mp4" type="video/mp4"/>
+</video>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: САЙТ АДВОКАТА ===== -->
+<div aria-labelledby="modal-advokat-story-title" aria-modal="true" class="mp-modal" id="modal-advokat-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-advokat-story-title">Lawyer's business card website: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">A lawyer's personal website that talks about her practice in the client's language rather than a lawyer's — and takes almost none of the lawyer's time to keep up to date.</p>
+<p class="story__meta">Attorney E. V. Smirnova, Moscow · March 2019 — January 2021 · development, design, copywriting, support</p>
+<h3>Task</h3>
+<p>The lawyer has many years of practice but no time for a website or social media. She needed a site that:</p>
+<ul>
+<li>clearly shows her specialization and the real outcomes of cases;</li>
+<li>earns the trust of someone looking for a lawyer for the first time;</li>
+<li>is updated without the lawyer's involvement — or with minimal involvement.</li>
+</ul>
+<h3>Analysis <small>March 2019</small></h3>
+<p>First, we split the pages into two kinds. <b>Permanent</b> ones — Home, About, Services, Contacts — change rarely and are edited by a developer. <b>Living</b> ones — Practice, blog, news — are updated regularly and need a simple way to publish.</p>
+<p>We tested a bold idea on a prototype: using a VKontakte community as the admin panel — a wiki page created in the community automatically lands in the site's database. We decided against integrating Facebook and Instagram: new accounts there were often blocked, which meant a risk of losing content and followers.</p>
+<p>For the Practice section we used published court decisions. Criminal cases (133 of them) were left off the site: it is aimed at civil-law services.</p>
+<h3>Design <small>June — July 2019</small></h3>
+<p>Each page has its own metaphor: the lawyer keeps her balance on a ball (“Keeping balance, we achieve victory”), looks through a telescope from a ladder above the clouds, leads a client over a maze of cases, bridges the gap between “problem” and “solution” with a key. Working from the sketches, an illustrator redrew the scenes as original vector art.</p>
+<div class="story__grid">
+<a data-caption="“About the lawyer” sketch" data-gallery="advokat-story" href="../img/advokat-about.jpg"><img alt="“About the lawyer” sketch" src="../img/advokat-about.jpg"/></a>
+<a data-caption="“Services” sketch" data-gallery="advokat-story" href="../img/advokat-services.jpg"><img alt="“Services” sketch" src="../img/advokat-services.jpg"/></a>
+<a data-caption="“Practice” sketch: case statistics by year" data-gallery="advokat-story" href="../img/advokat-practice.jpg"><img alt="“Practice” sketch" src="../img/advokat-practice.jpg"/></a>
+<a data-caption="“Contacts” sketch" data-gallery="advokat-story" href="../img/advokat-contacts.jpg"><img alt="“Contacts” sketch" src="../img/advokat-contacts.jpg"/></a>
+</div>
+<p>The sketches were assembled in Xara Designer and published as clickable prototypes: the client paged through the site rather than looking at pictures.</p>
+<h3>Art direction <small>working with the illustrator</small></h3>
+<p>The illustrations were drawn by a professional artist — remotely, without a single face-to-face meeting. Artistic ideas were discussed not on a “like it — don't like it” basis but on substance: what idea the image carries, how it connects to the page's slogan, and what the visitor will see in it. Every change came with a reason.</p>
+<p>They say there is no arguing about taste. That is true as long as the argument is about taste. When a graphic decision has a reason behind it, you can argue — and then the argument helps rather than hinders. For the website of a lawyer, whose profession is to prove things, this way of working proved especially fitting.</p>
+<h3>Slogans</h3>
+<p>Each slide has two lines. The first is a thought about law as part of life: balance, time, experience, freedom. The second, in red, is a practical conclusion for the client. The illustration joins them into one image.</p>
+<div class="story__slides">
+<a data-caption="Home: “Strong arguments in defence of your interests”" data-gallery="advokat-story" href="../img/advokat-s5-chess.jpg"><img alt="Home page slide" src="../img/advokat-s5-chess.jpg"/></a>
+<a data-caption="About the lawyer: “The laws of society are, in essence, a special case of the laws of nature. Keeping balance, we achieve victory!”" data-gallery="advokat-story" href="../img/advokat-s1-balance.jpg"><img alt="“About the lawyer” slide" src="../img/advokat-s1-balance.jpg"/></a>
+<a data-caption="Services: “Many years of legal practice are the key advantage. Let it work for you!”" data-gallery="advokat-story" href="../img/advokat-s6-key.jpg"><img alt="“Services” slide" src="../img/advokat-s6-key.jpg"/></a>
+<a data-caption="Practice: “A good overview comes with experience. An expert's point of view is indispensable for making a decision!”" data-gallery="advokat-story" href="../img/advokat-s4-maze.jpg"><img alt="“Practice” slide" src="../img/advokat-s4-maze.jpg"/></a>
+<a data-caption="“Time exhausts those who wait. Knowing what to do — act without delay!”" data-gallery="advokat-story" href="../img/advokat-s2-clock.jpg"><img alt="Slide with a clock" src="../img/advokat-s2-clock.jpg"/></a>
+<a data-caption="Contacts: “Every paragraph is a measure of your freedom! Know how to use it!”" data-gallery="advokat-story" href="../img/advokat-s7-ladder.jpg"><img alt="“Contacts” slide" src="../img/advokat-s7-ladder.jpg"/></a>
+</div>
+<p class="story__note">The Practice section was conceived as infographics: cases per year, the share of cases with and without aggravating circumstances, and for each case the maximum penalty under the article and the court's final decision. This way the client sees results, not promises.</p>
+<figure>
+<a data-caption="“Practice” infographics: cases per year with and without aggravating circumstances" data-gallery="advokat-story" href="../img/advokat-s3-practice.jpg"><img alt="Infographics of the “Practice” section" src="../img/advokat-s3-practice.jpg"/></a>
+<figcaption>The Practice header: the chart was prepared in SVG to be brought to life with D3.js — clicking a year changes the figures and the sectors.</figcaption>
+</figure>
+<h3>Robot assistant <small>prototype</small></h3>
+<p>While looking for the site's “special touch”, we came up with a robot assistant: it greets the visitor, offers a choice of topics — inheritance, housing, family, children, developers — and asks for a short description of the problem. The lawyer receives an already sorted request, and the client gets answers to common questions without waiting.</p>
+<figure>
+<a data-caption="Robot assistant prototype on top of the “About the lawyer” page" data-gallery="advokat-story" href="../img/advokat-robot.jpg"><img alt="Robot assistant prototype" src="../img/advokat-robot.jpg"/></a>
+<figcaption>Clickable dialogue prototype (Xara Designer).</figcaption>
+</figure>
+<h3>Software <small>autumn 2019</small></h3>
+<p>The site has two parts. The <b>public part</b> is written in Svelte and Sapper: pages are rendered on the server, so search engines see them well, and the site works as an app (PWA). Depending on the device, the server immediately serves the right layout: on a computer — a “sheet” with illustrations, on a phone — a mobile interface on Framework7 with a side menu. For the editor there is a private page with the TOAST UI visual markdown editor.</p>
+<figure>
+<a data-caption="Site architecture" data-gallery="advokat-story" href="../img/advokat-arch-en.svg"><img alt="Site architecture" src="../img/advokat-arch-en.svg" style="max-width: 420px; margin: 0 auto"/></a>
+<figcaption>Architecture, from the frontend and backend source code.</figcaption>
+</figure>
+<p>The <b>internal part</b> is our own REST API through which the site gets its content. The prototype was built on Django REST Framework, and the lighter Falcon was chosen for production. Articles are stored in their source markup (markdown or wiki) together with ready HTML and are tagged; the editor logs in with a token. Deployment to the server takes one command (Fabric).</p>
+<figure>
+<a data-caption="API data model: entities and the relations between them" data-gallery="advokat-story" href="../img/advokat-db-en.svg"><img alt="Graph of the site's API data model" src="../img/advokat-db-en.svg"/></a>
+<figcaption>Data model of the blog articles, from the source code of the Django REST Framework prototype.</figcaption>
+</figure>
+<p>A plain table was not enough for court cases: a decision has many heterogeneous features — date, court, article and its part, maximum penalty, aggravating circumstances, outcome. So decisions are stored as a graph following the RDF model: each fact is a “subject — predicate — object” triple. The model was first worked out on the OrientDB graph DBMS, and the production version uses the lightweight NoSQL store Tokyo Tyrant with our own Hexastore module in Python.</p>
+<figure>
+<a data-caption="A court decision as a graph of triples" data-gallery="advokat-story" href="../img/advokat-practice-graph-en.svg"><img alt="Graph of a court decision" src="../img/advokat-practice-graph-en.svg"/></a>
+<figcaption>A court decision as a graph: predicate edges run from the decision node to its features. The original predicate vocabulary has not survived, so, apart from dated, the edges are labeled descriptively for clarity.</figcaption>
+</figure>
+<figure>
+<a data-caption="The “Practice” data model from the UML diagram" data-gallery="advokat-story" href="../img/advokat-practice-model-en.svg"><img alt="The “Practice” data model" src="../img/advokat-practice-model-en.svg" style="max-width: 560px; margin: 0 auto"/></a>
+<figcaption>The data model from the surviving UML diagram (December 2019): a decision is a resource, its features are described by tags, tags are grouped into aspects and can be nested, and a tag can have typed attributes. Explanations were added for the reader. All diagrams on this page are built in the DOT language.</figcaption>
+</figure>
+<p><b>Storage.</b> Each triple is written six times — under every permutation of subject, predicate and object. So any question to the graph, whatever is known in it, comes down to a search by key prefix.</p>
+<figure>
+<a data-caption="One triple — six keys in Tokyo Tyrant" data-gallery="advokat-story" href="../img/advokat-hexastore-en.svg"><img alt="Six keys of one triple" src="../img/advokat-hexastore-en.svg" style="max-width: 600px; margin: 0 auto"/></a>
+<figcaption>Keys are built by the <code>keys_for_values</code> method; the key used to search decisions by date is highlighted.</figcaption>
+</figure>
+<p><b>Traversal.</b> A query is a set of patterns with variables. The first pattern finds candidates by key prefix, the following ones check the decisions already found, and the results are intersected. This is how the Practice filters are built — for example, by year and by the presence of aggravating circumstances.</p>
+<figure>
+<a data-caption="Pattern search with the variable X" data-gallery="advokat-story" href="../img/advokat-search-en.svg"><img alt="Graph search diagram" src="../img/advokat-search-en.svg" style="max-width: 440px; margin: 0 auto"/></a>
+<figcaption>The <code>search</code> method: the variable X links the patterns together.</figcaption>
+</figure>
+<p>Before launch the server passed a load test of 10,000 requests; after that we added caching in nginx and SMS alerts about low memory.</p>
+<h3>Launch and promotion <small>December 2019 — 2020</small></h3>
+<ul>
+<li>January 2020 — Yandex indexed the site: 3rd place for the query “адвокат смирнова” across Russia.</li>
+<li>March 2020 — a description and quick links “Contacts” and “Price list” appeared in search results; Google indexed the site too.</li>
+<li>April 2020 — 1st place in Yandex: the best possible with several lawyers sharing the same surname. An SSL certificate was installed.</li>
+<li>Every month — a case added to Practice and an article to the blog. Entities in decisions (court, judge, parties) are marked up, and long articles get an automatic table of contents.</li>
+<li>Autumn 2020 — a lawyer profile on Yandex.Services: the first requests from clients.</li>
+</ul>
+<figure>
+<a data-caption="Yandex, 2020: the site is first in the results, with a description and quick links" data-gallery="advokat-story" href="../img/advokat-yandex.png"><img alt="The site in first place in Yandex" src="../img/advokat-yandex.png"/></a>
+<figcaption>Yandex search results, 2020.</figcaption>
+</figure>
+<h3>How the work was run</h3>
+<p>Every task was kept in <a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM ↗</a>, with time tracking, screenshots and links to code. Once a week, and after launch once a month, the client received a report — what was done, how much time it took and what comes next. Technical details stayed in the report; the email carried only the essence.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: РАДИОМОСТ ===== -->
+<div aria-labelledby="modal-radiomost-story-title" aria-modal="true" class="mp-modal" id="modal-radiomost-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-radiomost-story-title">VM-01/02 radio bridge: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">How the customer's general wishes turned into a work plan with subtasks, man-hours, a deadline and a price — one that can be signed and then accepted item by item.</p>
+<p class="story__meta">Network equipment manufacturer, Russia · January — August 2025 · specification analysis, planning, contract, consulting</p>
+<h3>Task</h3>
+<p>The customer had a finished device — a 5 GHz radio bridge on a Qualcomm QCA9563 + QCA9886 chipset — with factory firmware on an outdated version of OpenWrt (LEDE). There was no source code: the firmware had been handed over only as an image, and the previous contractor was not going to develop it further.</p>
+<p>The customer wanted its own firmware. It wrote the requirements itself, as a general specification:</p>
+<ul>
+<li>build the firmware on OpenWrt with standard tools (make menuconfig);</li>
+<li>bridge and access point modes, and if possible repeater and router modes;</li>
+<li>a web interface in Russian: CPU and memory load, traffic, a setup wizard;</li>
+<li>a hidden network and a service admin network that is enabled for a few minutes after startup;</li>
+<li>point-to-point (PtP) and point-to-multipoint (PtMP) modes;</li>
+<li>instructions that let the customer's engineers build and flash the device themselves;</li>
+<li>in addition — check whether the transmitter power can be raised from 1 W to 1.5–2 W.</li>
+</ul>
+<h3>Breakdown <small>January 2025</small></h3>
+<p>The general specification was broken down into six sections, and each section into subtasks with effort estimates. The order of the sections was chosen so that the most uncertain questions were answered first and at the lowest cost.</p>
+<ul>
+<li><b>Research</b> answers the question “is this possible on this hardware at all”: will OpenWrt build, do the modes work, can the power be controlled.</li>
+<li><b>Demo</b> shows everything OpenWrt offers “out of the box” — before spending money on a custom interface.</li>
+<li><b>UI/UX and Front-End</b> are a fork in the road: custom pages are built only if the standard interface turns out to be not enough for the customer.</li>
+<li><b>Back-End and documentation</b> cover what OpenWrt lacks: PtP/PtMP switching, the temporary admin network, instructions for engineers.</li>
+</ul>
+<figure>
+<a data-caption="General specification → six sections → subtasks with effort" data-gallery="radiomost-story" href="../img/radiomost-main-en.svg"><img alt="Specification breakdown diagram" src="../img/radiomost-main-en.svg"/></a>
+<figcaption>Six sections and their effort. Dashed: sections carried out only by the customer's decision. About 15 weeks in total.</figcaption>
+</figure>
+<h3>Project workflow <small>TeamTime BPM</small></h3>
+<p>The work plan is drawn as a process in TeamTime BPM: two lanes — customer and contractor — and points where the project stops until the customer signs. After the first two sections the customer signs an acceptance certificate and a test report and decides whether custom interface pages are needed. The answer determines whether the project goes through design and Front-End or straight to Back-End.</p>
+<figure>
+<a data-caption="VM-01.1 project workflow: customer and contractor lanes, February — May 2025" data-gallery="radiomost-story" href="../img/radiomost-process-en.svg"><img alt="Project workflow in TeamTime BPM" src="../img/radiomost-process-en.svg"/></a>
+<figcaption>Project workflow in TeamTime BPM. Each contractor block is a section of the breakdown, each envelope is a document for the customer to sign. The diagram was redrawn from a <a data-caption="Original TeamTime BPM screenshot" data-gallery="radiomost-story" href="../img/radiomost-process.png">TeamTime BPM screenshot</a> so that the labels remain readable when zoomed.</figcaption>
+</figure>
+<h3>Contract and the first stage <small>February 2025</small></h3>
+<p>Appendices were prepared for the R&amp;D contract: the general specification, the set of equipment the customer hands over to the contractor, the list and cost of the stage's work, and a test report template.</p>
+<table>
+<thead><tr><th>Work list for stage 1</th><th class="num">man-hours</th></tr></thead>
+<tbody>
+<tr class="sec"><td colspan="2">Technical research</td></tr>
+<tr><td>Build the firmware on OpenWrt 19.07.5 or later</td><td class="num">60</td></tr>
+<tr><td>Verify that AP — Bridge mode works</td><td class="num">30</td></tr>
+<tr><td>Identify additional repeater and router modes</td><td class="num">30</td></tr>
+<tr><td>Check whether a hidden Wi-Fi network can be created</td><td class="num">6</td></tr>
+<tr><td>Check whether the power can be controlled (1000 mW, 1.5–2 W)</td><td class="num">6</td></tr>
+<tr class="sec"><td colspan="2">Demo of a minimal working firmware version</td></tr>
+<tr><td>Standard OpenWrt web interface (LuCI) in Russian</td><td class="num">3</td></tr>
+<tr><td>CPU, memory and traffic monitoring with standard LuCI tools</td><td class="num">3</td></tr>
+<tr><td>Settings pages for bridge, access point, repeater, router</td><td class="num">3</td></tr>
+<tr><td>Hidden Wi-Fi network setup</td><td class="num">3</td></tr>
+<tr><td>Setup of traffic sharing over Ethernet and Wi-Fi</td><td class="num">3</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">147</td></tr></tfoot>
+</table>
+<p>The stage takes 8 weeks from the moment the contractor receives the prototype; payment is a 50% advance and 50% after the acceptance certificate is signed. The list was refined several times together with the customer:</p>
+<ul>
+<li>the customer's management found the wording “verify that…” strange, so some items were rewritten as “configure” and “demonstrate”;</li>
+<li>at the lawyer's request “stages” became “tasks”, and the appendix gained a total amount and liability for the prototypes;</li>
+<li>to speed up the work, the contractor asked for two prototypes — for himself and for an assistant.</li>
+</ul>
+<h3>Licence</h3>
+<p>OpenWrt is distributed under GPLv2, so firmware based on it also remains under GPLv2. This was discussed before signing: the customer's lawyer confirmed that the licence prevents neither further development nor software registration. For the contractor it mattered that his own modules, such as the Applogic rule engine, stay open and can be used in other projects.</p>
+<h3>Without a board schematic</h3>
+<p>The customer had no board schematic, and without it it is unclear how to describe the peripherals in the device tree. Examining the factory firmware showed:</p>
+<ul>
+<li>the factory firmware is built on Linux kernel 4.4, which has no driver for the Motorcomm YT8531 Ethernet PHY — it only appeared in kernel 6.2. Hence three options: the OpenWrt 24.10 branch, backporting the driver to the stable branch, or a generic PHY driver;</li>
+<li>the LEDs and the reset button were found with a test script that cycled through GPIO lines; the flash partition map was taken from the boot console over UART;</li>
+<li>so it is better to use a device with factory firmware as the prototype: a working system tells a lot about the peripherals without an oscilloscope or a schematic.</li>
+</ul>
+<p>This work — “examine the board and make it possible to build OpenWrt for it” — was included in the first item of the stage.</p>
+<h3>What the first stage delivers</h3>
+<p>Before signing, the customer asked what exactly it would have in hand after the first stage. The answer: everything OpenWrt can do without serious development — a Russian web interface, network mode settings and branding. Sketches were prepared for the branding: the device name in the interface header and footer, firmware information, the Wi-Fi network name, a console greeting. New tasks for later stages — as needed: PtP/PtMP can be done with standard OpenWrt tools, and a separate page for simple setup.</p>
+<h3>Acceptance of results</h3>
+<p>So that the firmware would not end up as “bare” code after development, acceptance is designed to give the customer its own support group. For each task the contractor delivers code and instructions for engineers; the customer's employee reproduces the build from the instructions, tests the firmware and fills in the report. He gets access to the tasks in the tracking system before the stage ends — to check the instructions as the work goes on.</p>
+<figure>
+<a data-caption="Stage acceptance: code and instructions, reproducible build, test report, certificate" data-gallery="radiomost-story" href="../img/radiomost-accept-en.svg"><img alt="Diagram of stage acceptance" src="../img/radiomost-accept-en.svg" style="max-width: 460px; margin: 0 auto"/></a>
+<figcaption>Stage acceptance. Over time the acceptance group becomes the product's technical support.</figcaption>
+</figure>
+<h3>Pause and a second attempt <small>March — August 2025</small></h3>
+<p>In March the signing stalled: the fate of the project depended on decisions outside the customer's control. In summer the customer came back — with a different device (VM-02). By then the contractor had a busy schedule, and instead of development he offered another role: training the customer's own team.</p>
+<ul>
+<li><b>Proposal “A reproducible process for training staff in production”</b>: remote format, selection in three stages (introduction, internship, employment), progressive pay — while a newcomer learns more than works — and a corporate culture based on the “maximum respect with maximum demands” model, with TeamTime BPM as the tool.</li>
+<li><b>Consulting for the customer's developer.</b> An interview and an overview of what he would work with in OpenWrt: Front-End and Back-End, the ubus bus, UCI configuration, the server API in Lua, the LuCI client API in JavaScript. First training assignments: a summary of OOA/OOD/OOP basics, a training task in Lua in the OpenWrt style, screenshots and screencasts for remote reports, team-work guidelines.</li>
+<li><b>Team roles</b>: a developer, a project manager on the customer's side and a consultant. The manager's job is to pick product options out of the general specification, set priorities, write assignments for the decomposed tasks, keep a monthly plan, set up documentation of decisions and mentor the developer as a team lead.</li>
+</ul>
+<h3>How it ended</h3>
+<p>The customer twice disappeared for long periods, and after the second time the dialogue did not resume. The project never started, but what remains is a ready example of how a general specification turns into a plan that can be signed. And a lesson: if a project depends on outside decisions, it is worth working on full prepayment for each stage.</p>
+<h3>How the work was run</h3>
+<p>Every step — a document drafted, a reply to the customer, a contract revision — was recorded in <a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM ↗</a> as a daily report with time tracking and screenshots of the correspondence. That is why, a year later, the project's history could be restored day by day.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ГОСТИНИЦА «ЭВРИКА» ===== -->
+<div aria-labelledby="modal-evrika-story-title" aria-modal="true" class="mp-modal" id="modal-evrika-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-evrika-story-title">Evrika hotel website: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">Thirteen years with one hotel: from auditing someone else's website to a redesign, international booking systems and reports on which advertising brings in guests.</p>
+<p class="story__meta">Evrika hotel, Yoshkar-Ola · September 2008 — 2021 · audit, development, design, promotion, support</p>
+<h3>Task <small>September 2008</small></h3>
+<p>The hotel's website had been made by another studio on the little-known LightSoft CMS. The hotel needed its own webmaster: to maintain the site, update prices and attract guests online. The work began with having to win back the hotel's access to its own domain and site files.</p>
+<h3>Audit <small>September 2008</small></h3>
+<p>Before changing anything, the site was compared with those of the city's strongest competitors — Virginia, Faraon, Yoshkar-Ola and Ludovico Moro. The result was six reports: search engine rankings, presence in directories, prices, queries, CMS capabilities — and a conclusion with scores.</p>
+<table>
+<thead><tr><th>What was assessed</th><th class="num">score</th></tr></thead>
+<tbody>
+<tr><td>Findability: can the site be found without knowing the hotel's name</td><td class="num">4,5</td></tr>
+<tr><td>Link competitiveness compared with the leaders</td><td class="num">4</td></tr>
+<tr><td>Site effectiveness: logic, speed, photos, texts, styling</td><td class="num">3,8</td></tr>
+<tr><td>Completeness and appeal of the hotel's listings in directories</td><td class="num">2,75</td></tr>
+</tbody>
+</table>
+<p>The main conclusion was not about technology. Competitors attract their own guests: Faraon — fans of nightlife, Virginia — foreigners, for whom it has an English version and reviews from well-known guests. Small Evrika was offered its own niche: quiet, homely comfort and guests from abroad, whom the site should address in their own language. Hence the plan: update photos and texts, rebuild the site, translate it and register the hotel in directories.</p>
+<h3>Move to Joomla <small>October 2008</small></h3>
+<p>The site was moved from the old system to Joomla, the styling was updated, the pages were laid out, photos and a slideshow were added — about 120 hours of work. This version lasted four years: rooms and prices, saunas, a café, a conference hall, a city map showing the hotel's location, a guestbook and news.</p>
+<div class="story__grid story__grid--wide">
+<a data-caption="2008 version: home page" data-gallery="evrika-story" href="../img/evrika-2008.jpg"><img alt="Home page, 2008" src="../img/evrika-2008.jpg"/></a>
+<a data-caption="2008 version: “Conference hall”" data-gallery="evrika-story" href="../img/evrika-2008-conf.jpg"><img alt="“Conference hall” page" src="../img/evrika-2008-conf.jpg"/></a>
+<a data-caption="2008 version: city map" data-gallery="evrika-story" href="../img/evrika-2008-map.jpg"><img alt="City map" src="../img/evrika-2008-map.jpg"/></a>
+</div>
+<h3>Promotion and foreign guests <small>2010 — 2011</small></h3>
+<ul>
+<li><b>Monthly promotion reports</b> — in the hotel's personal account: site rankings, external links, comparison with competitors. When the reports showed where one of the competitors was getting “heavy” links, that experience was used for Evrika too.</li>
+<li><b>English and Finnish versions of the site.</b> The Finnish one is for guests from Finno-Ugric countries who often visit Mari El.</li>
+<li><b>International booking systems.</b> The hotel was registered on English-language platforms — Venere and Expedia, Booking.com, Agoda, trivago and others: profile, photos, correspondence with managers. From then on the team kept prices there and closed sales on dates when no rooms were available.</li>
+<li><b>Correspondence in English</b> with platforms and guests — up to handling complaints.</li>
+</ul>
+<h3>Which advertising brings guests <small>June 2011</small></h3>
+<p>The hotel paid for advertising in several places but did not know what worked. We wrote our own Joomla component: each booking request from the site remembers where the guest came from — Yandex or Google search, Yandex Maps, a hotel directory. In the personal account the administrator sees the requests and the “Income by source” report: how much money each platform brought in.</p>
+<figure>
+<a data-caption="“Income by source” report: a chart and booking requests with the source of each" data-gallery="evrika-story" href="../img/evrika-adverteffect.jpg"><img alt="“Income by source” report" src="../img/evrika-adverteffect.jpg" style="max-width: 520px; margin: 0 auto"/></a>
+<figcaption>The “Income by source” report in the hotel's personal account, 2011. Requests containing guests' personal data are not shown on the portfolio site.</figcaption>
+</figure>
+<h3>Redesign <small>2012</small></h3>
+<p>There were three reasons: the Joomla developers had ended support for the old version, the site did not display properly on phones, and competitors had updated their sites. The commercial proposal was built as a comparison: what competitors already have and Evrika does not.</p>
+<table>
+<thead><tr><th>Feature</th><th>Stone</th><th>Virginia</th><th>Evrika</th></tr></thead>
+<tbody>
+<tr><td>Responsive design for phones and tablets</td><td>no</td><td>no</td><td>no</td></tr>
+<tr><td>Booking calculator with breakfasts and services</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>SMS booking confirmation</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>Invoice for companies from a form</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>Electronic payments</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>Booking voucher</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>3D panorama of rooms</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr><td>Loyalty discounts</td><td>yes</td><td>no</td><td>no</td></tr>
+</tbody>
+</table>
+<p>Nobody had responsive design — so it was made the main advantage. When the hotel wanted to move to 1C-Bitrix, the team prepared a memo: bookings are handled by the external TravelLine system anyway, so integration with 1C is not needed, while Bitrix would add a licence fee, update renewals and staff retraining. The hotel stayed on Joomla.</p>
+<p>Then step by step: a site map and new structure, prototypes of the home page and the booking interface, then sketches. Each option was shown to the client, who was asked to choose a direction before the remaining pages were drawn.</p>
+<div class="story__grid">
+<a data-caption="One of the first home page sketches" data-gallery="evrika-story" href="../img/evrika-sketch-green.jpg"><img alt="Home page sketch: green option" src="../img/evrika-sketch-green.jpg"/></a>
+<a data-caption="Sketch with the menu under the logo and an “accordion” slideshow" data-gallery="evrika-story" href="../img/evrika-sketch-blue.jpg"><img alt="Home page sketch: blue option" src="../img/evrika-sketch-blue.jpg"/></a>
+<a data-caption="Colour options for the menu and the “Booking” button" data-gallery="evrika-story" href="../img/evrika-sketch-colors.jpg"><img alt="Colour scheme options" src="../img/evrika-sketch-colors.jpg"/></a>
+<a data-caption="Sketch of the “Guestbook” page with reviews and thanks" data-gallery="evrika-story" href="../img/evrika-sketch-guestbook.jpg"><img alt="Guestbook sketch" src="../img/evrika-sketch-guestbook.jpg"/></a>
+</div>
+<figure>
+<a data-caption="Floating “Book” and “Ask a question” buttons: they open a form on top of the page" data-gallery="evrika-story" href="../img/evrika-sketch-buttons.jpg"><img alt="Sketch of floating booking buttons" src="../img/evrika-sketch-buttons.jpg"/></a>
+<figcaption>One of the options for the “Book” and “Ask a question” buttons: they float at the edge of the page and open a form on top of it.</figcaption>
+</figure>
+<p>In parallel the site was moved to Joomla 2.5 and a demo version was built in three languages at once — Russian, English and Finnish — where the client could see the work before launch. During the work the site moved to a separate server.</p>
+<figure>
+<a data-caption="Home page after the redesign" data-gallery="evrika-story" href="../img/evrika-main.jpg"><img alt="Home page after the redesign" src="../img/evrika-main.jpg"/></a>
+<figcaption>The redesign result: a slideshow with expandable descriptions, booking in the header, guest reviews in a “bubble”, weather in the footer.</figcaption>
+</figure>
+<h3>Support <small>2013 — 2021</small></h3>
+<ul>
+<li>Prices, price lists, news, photos and pages in three languages; a privacy policy in each language section.</li>
+<li>The TravelLine online booking module and mail setup so that booking system emails do not end up in spam.</li>
+<li>A virtual tour of the hotel: a one-and-a-half-gigabyte archive was deployed right on the hosting, after freeing up space for it.</li>
+<li>A 2015 competition audit: 12 city hotels, their websites, social media, directories, maps and advertising — with conclusions and recommendations. Evrika was then first for the query “hotels in Yoshkar-Ola”.</li>
+<li>Estimates for Yandex and Google advertising, SEO proposals and competitor analysis for meetings with management.</li>
+</ul>
+<figure>
+<a data-caption="Competition audit, 2015: hotel rankings for the query “hotels in Yoshkar-Ola”" data-gallery="evrika-story" href="../img/evrika-2015-positions.jpg"><img alt="Hotel rankings in search engines" src="../img/evrika-2015-positions.jpg"/></a>
+<figcaption>A page from the 2015 competition audit: Evrika is No. 1 for the query “hotels in Yoshkar-Ola”.</figcaption>
+</figure>
+<h3>Team</h3>
+<p>Over the years the Media Publish team worked on the site: T. Smyshlyaeva — promotion, directories and reports; A. Koryukin — servers, backups and correspondence in English; R. Semyonov — Joomla programming; O. Semenova — layout; V. Ivanov — administration and modules; A. Alekseev — designer, worked remotely: prototypes and sketches for the 2012 redesign.</p>
+<h3>How the work was run</h3>
+<p>Every request from the hotel became a task in the Media Publish Task Book, the predecessor of <a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM ↗</a>. Tasks had a single format: “Given”, “Required”, “Instructions”, planned hours and an assignee. The hotel received a notification about every job on its site and could view staff reports, and once a month — an acceptance certificate and an invoice for actual hours.</p>
+<p>The site still runs almost exactly as it was released after the redesign: <a href="http://evrikahotel.ru/" rel="noopener" target="_blank">evrikahotel.ru ↗</a></p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: АВТОШКОЛА «ЛУЧ» ===== -->
+<div aria-labelledby="modal-luch-story-title" aria-modal="true" class="mp-modal" id="modal-avtoshkola-luch-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-luch-story-title">Luch driving school website: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">A website for a driving school that is inspected as an educational institution: legally required information, documents, teachers — and at the same time the school's face for future students.</p>
+<p class="story__meta">Luch driving school, Yoshkar-Ola · April 2013 — 2016 · development, design, support</p>
+<h3>Task <small>April 2013</small></h3>
+<p>The driving school needed a website with two audiences. For future students — prices, terms of training, teachers and instructors, photos of the classrooms and the training ground. For inspectors — the information the law requires from an educational organization: founding date, structure, teachers with their education and qualifications, facilities, licence, rules for paid services and a sample contract.</p>
+<p>Separately — a page about an extra service: installing a hydraulic instructor's pedal unit in the car, which the school's director holds a patent for.</p>
+<h3>First version <small>April 2013</small></h3>
+<p>The work began with a question: which pages are needed and which documents are mandatory. Based on the regulation we drew up a list of eight information items and asked the school to prepare the materials. Then — three weeks:</p>
+<ul>
+<li>the luch.pro domain and hosting, registered to the driving school itself;</li>
+<li>Joomla 2.5 with a responsive template — the site was checked on phones and in different browsers right away;</li>
+<li>pages on training and prices, theory and practical lessons, facilities, staff, a photo gallery, a directions map, spam protection for the form;</li>
+<li>“Traffic Rules Trainer” — an online trainer with exam tickets.</li>
+</ul>
+<p>Each assignment was issued in the Task Book in a single format: “Given”, “Required”, “Instructions”, planned hours, assignee. The school received a notification about every job on its site. Layout was done by O. Semenova. At the end — an acceptance certificate and an explanatory note: the admin panel address, the list of pages, the browsers the site was tested in.</p>
+<h3>New requirements <small>2014</small></h3>
+<p>On 29 May 2014 Rosobrnadzor issued order No. 785 with new requirements for the websites of educational organizations: a separate “Information” section with eleven subsections, from structure and governing bodies to financial and economic activity. The school asked for the site to be brought into line.</p>
+<h3>Redesign on our own initiative <small>September 2014</small></h3>
+<p>Together with the “Information” section, the school received an offer it had not asked for: a completely renewed website, made at the contractor's expense. It was put on a demo address — if they liked it, it could replace the old one. They liked it.</p>
+<ul>
+<li><b>Logo.</b> An open book whose page turns into a grey road. The page colours are red, yellow and green, like a traffic light.</li>
+<li><b>Xara Designer Pro.</b> The site was drawn and laid out in a graphics editor that publishes pages straight to the web. This made a print-style layout possible — a free composition rather than a rectangular HTML grid: photos are “pinned” to a board, the org structure is drawn as a diagram.</li>
+<li><b>The “Information” section</b> — all eleven subsections, with red notes where the school had to send materials.</li>
+</ul>
+<div class="story__grid">
+<a data-caption="Home page" data-gallery="luch-story" href="../img/luch-home.jpg"><img alt="Home page" src="../img/luch-home.jpg"/></a>
+<a data-caption="“Photo album”: a board with pinned photos" data-gallery="luch-story" href="../img/luch-album.jpg"><img alt="Photo album" src="../img/luch-album.jpg"/></a>
+<a data-caption="“Installing an extra pedal unit”" data-gallery="luch-story" href="../img/luch-pedals.jpg"><img alt="Page about the pedals" src="../img/luch-pedals.jpg"/></a>
+<a data-caption="“Structure and governing bodies” (names hidden)" data-gallery="luch-story" href="../img/luch-structure.jpg"><img alt="Structure and governing bodies" src="../img/luch-structure.jpg"/></a>
+</div>
+<h3>Beyond the request</h3>
+<ul>
+<li><b>Site search</b> on the Yandex engine — so that an inspector quickly finds the right document. With synonyms: a search for “автодром” (“driving range”) shows pages about the “closed training ground”.</li>
+<li><b>A site map</b> and a search icon on every page.</li>
+<li><b>Official addresses</b> director@ and zam@ on the school's domain instead of personal mailboxes — more professional and protected from spam.</li>
+<li><b>Personal data.</b> Staff diploma and certificate numbers were removed from the teachers page.</li>
+<li><b>A “Feedback, complaints and suggestions” page</b> in the “Information” section.</li>
+<li><b>A permanent enrolment notice</b> without dates — so the site does not need updating before each group.</li>
+<li><b>The site's source files</b> were handed over to the school — in case edits ever had to be made without the contractor.</li>
+</ul>
+<h3>Support <small>2014 — 2016</small></h3>
+<p>From then on — one-off tasks on request: new teachers, contracts, the licence, regulations, a self-assessment report, an “Our advantages” page. Each task came with planned hours and a price before work began; domain and hosting were renewed in advance, before tariffs went up. Once a routine check showed that the site would not open: the cause was found at the hosting provider, and the school was informed the same day.</p>
+<p>Updating the site turned out to be simple: no content management system — just edit the document in Xara and publish. Working in Xara is easier than in Corel or even Word.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ЧУДО-КОНИ ===== -->
+<div aria-labelledby="modal-ck-story-title" aria-modal="true" class="mp-modal" id="modal-chudo-koni-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-ck-story-title">Chudo-Koni website and print: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">Five years alongside a children's equestrian sports complex: a website read by both parents and young riders, videos of competitions and lessons, an encyclopedia about horses and a corporate style.</p>
+<p class="story__meta">Chudo-Koni children's equestrian sports complex, Bolshoy Shaplak village, Mari El · 2008 — 2013 · website, content, photo and video, print</p>
+<h3>Task</h3>
+<p>Chudo-Koni is a complex in the style of a 19th-century Russian country estate, with an indoor arena, stables for almost 70 horses, German ponies for the youngest riders and sport horses for show jumping and dressage. There are only a handful of such complexes in the Volga region, and the website had to match: to be interesting not only to adults — parents, coaches, athletes — but to children too.</p>
+<h3>Website <small>2008</small></h3>
+<p>The site was conceived as an “online events journal”: fresh news about competitions and the complex's athletes' victories on the home page, results, the “winner's video” and galleries on the right. Everything else is arranged around it:</p>
+<ul>
+<li><b>Sports complex</b>: “Chudo-Koni people”, athletes' pages, the Chudo-Koni Cup, a photo album, a video library, competition result tables.</li>
+<li><b>Services</b>: a summer equestrian camp, a riding school, “horse holidays”, excursions, professional training camps — with schedules, prices and participants' reviews.</li>
+<li><b>Horses for sale</b>: each horse has its own page on a common template: temperament, breed, training, skills, veterinary information. This makes a deal more trustworthy.</li>
+<li><b>A forum and comments</b> with manual moderation, a feedback form, visit statistics.</li>
+</ul>
+<p>The complex's coaches and administrators published news and results themselves — we showed them how to insert a table so it would not “fall apart” and how to lay out a story with photos.</p>
+<h3>The Chudo-Koni Encyclopedia</h3>
+<p>A separate section for the curious — children and adults alike: horse breeds, history, interesting facts, training materials, and a “Literature” section with classic works about horses. By 2012 the encyclopedia held about 80 illustrated articles.</p>
+<figure>
+<a data-caption="Encyclopedia article: “Vladimir Heavy Draft”" data-gallery="ck-story" href="../img/ck-encyclopedia.jpg"><img alt="An encyclopedia article" src="../img/ck-encyclopedia.jpg"/></a>
+<figcaption>An encyclopedia article. On the left of every page — “New in the encyclopedia”, so the section does not get lost among the news.</figcaption>
+</figure>
+<h3>Photo, video and music</h3>
+<ul>
+<li><b>Video library.</b> Filming of competitions, test lessons and programmes — for example, a video for “horse holidays” with the coach's theory part. By 2009 we had a routine for fast filming and publishing on the site, so that a story came out right after the event.</li>
+<li><b>Music for a show.</b> For a demonstration performance in February 2009 we put together a ten-minute soundtrack with sound effects following the script — from snoring and an alarm clock to a finale at trot and canter — as well as props: a wall calendar and a medal.</li>
+<li><b>Training film</b> “A coach's work on himself”.</li>
+</ul>
+<h3>Corporate style and print <small>2010</small></h3>
+<p>The complex already had a logo — a wrought-iron design on the gates, made by other authors back when the complex was built: horse heads are formed by its curls. We did not invent it but refined it: redrew it as a vector, prepared an inverted version for dark backgrounds and placed it on advertising materials. Around the logo we put together colours, fonts and usage rules — and based on them a tent calendar, a booklet, diplomas, business cards, mouse pads and T-shirts.</p>
+<div class="story__grid">
+<a data-caption="The logo from the complex's gates as a vector, and its inverted version" data-gallery="ck-story" href="../img/ck-logo.jpg"><img alt="Logo" src="../img/ck-logo.jpg"/></a>
+<a data-caption="Tent calendar" data-gallery="ck-story" href="../img/ck-calendar-page.jpg"><img alt="Calendar" src="../img/ck-calendar-page.jpg"/></a>
+<a data-caption="Diplomas: the rider in the centre indicates the discipline — show jumping or arena riding" data-gallery="ck-story" href="../img/ck-diploma.jpg"><img alt="Diplomas" src="../img/ck-diploma.jpg"/></a>
+<a data-caption="T-shirts for visitors" data-gallery="ck-story" href="../img/ck-tshirts.jpg"><img alt="T-shirts" src="../img/ck-tshirts.jpg"/></a>
+</div>
+<div class="story__grid story__grid--wide">
+<a data-caption="Booklet for the New Year show “Visiting a Fairy Tale”: programme and directions" data-gallery="ck-story" href="../img/ck-booklet-1.jpg"><img alt="Booklet, front" src="../img/ck-booklet-1.jpg"/></a>
+<a data-caption="Booklet: about the complex, sports disciplines, services" data-gallery="ck-story" href="../img/ck-booklet-2.jpg"><img alt="Booklet, back" src="../img/ck-booklet-2.jpg"/></a>
+<a data-caption="Calendar page “October”" data-gallery="ck-story" href="../img/ck-calendar.jpg"><img alt="Calendar page" src="../img/ck-calendar.jpg"/></a>
+</div>
+<h3>Promotion</h3>
+<p>A description of the complex for the Equestrian.ru equestrian portal and directories, a page on the republic's portal with a link to the site, competition results on specialist sites. Reviews from the forum were moved to the service pages so they would not get lost.</p>
+<h3>Redesign project <small>2012</small></h3>
+<p>Four years later the complex wanted more: to turn the site into a sales tool — for feed, show-jumping obstacles, horses and ponies, livery and seminars. At a meeting on 9 April 2012, 21 requirements were gathered: a “three-volume set” of training, feed and obstacles, sections styled for their own audience, online games for children, a 3D plan of the complex, a mobile version, English.</p>
+<p>These requirements became a project in the client's personal account: a site map, workflows in TeamTime BPM and estimates with effort — design and responsive layout (172 man-hours), a 3D tour of the complex (94), feed ration and obstacle calculators (70), plus technical support and advertising.</p>
+<figure>
+<a data-caption="2012 site map: pages, functional modules, comments" data-gallery="ck-story" href="../img/ck-sitemap.jpg"><img alt="2012 site map" src="../img/ck-sitemap.jpg"/></a>
+<figcaption>Site map of the new project: products are moved into a separate catalogue, the obstacle calculator has its own module.</figcaption>
+</figure>
+<figure>
+<a data-caption="Workflow “Chudo-Koni website redesign 2012” in TeamTime BPM" data-gallery="ck-story" href="../img/ck-bpmn-redesign.jpg"><img alt="Redesign workflow" src="../img/ck-bpmn-redesign.jpg"/></a>
+<figcaption>Redesign workflow: lanes for the client, information architect, designer, layout developer, programmer, administrator and tester.</figcaption>
+</figure>
+<figure>
+<a data-caption="Workflow “Chudo-Koni online calculators 2012” in TeamTime BPM" data-gallery="ck-story" href="../img/ck-bpmn-calc.jpg"><img alt="Calculators workflow" src="../img/ck-bpmn-calc.jpg"/></a>
+<figcaption>Online calculators workflow: from the algorithm and questionnaire design to testing and quality control.</figcaption>
+</figure>
+<p>The full redesign was not ordered. In autumn 2012 the site was updated in parts: the “Chudo-Koni people” and athletes pages, the year's competition results, six new videos.</p>
+<h3>Team</h3>
+<p>The Media Publish team worked on the project — a web programmer, a photographer and videographer, an illustrator, an encyclopedia editor; some roles were combined by one person. The vector logo, style rules and print were prepared by T. Smyshlyaeva, who also ran the service pages; support in 2012–2013 was provided by O. Semenova and V. Ivanov. The client saw staff assignments and reports in the personal account.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<div aria-labelledby="modal-dd-story-title" aria-modal="true" class="mp-modal" id="modal-doroga-dobra-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-dd-story-title">Road of Kindness website: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">The website of the children's multi-expedition “Together We Are One Country!”: a school class picks a region on the map, watches a cartoon about it and finds friends there — schoolchildren just like them.</p>
+<p class="story__meta">Author and coordinator of the project — V. A. Dergunov, School No. 5 “Obyknovennoe Chudo”, Yoshkar-Ola; from December 2012 — the Raduga union of children's and teenage organizations · August 2011 — October 2013 · website, map, print, support</p>
+<h3>Task</h3>
+<p>The project was conceived as a journey across the country without leaving the classroom. A class orders a merchandise kit, gets access to the site and fills in its “business card”: about the class, its traditions, its home region, with a group photo. Then it watches cartoons about the regions, chooses a region and offers friendship to a class from there. A website was needed where all of this happens: a map with cartoons, class registration, communication, orders, materials for teachers.</p>
+<h3>Demo site and presentation <small>August — September 2011</small></h3>
+<p>We chose Joomla 1.5: registration, publishing and modules were already there. By August a demo site was running with a temporary Google Maps map, a “Young Friends Forum” and private messages. In parallel we made a presentation of the multi-expedition to be sent to schools and an invitation booklet. The client's book, whose fonts and sources had been lost, was restored and published for teachers. In September the site opened at DorogaDobra.ru.</p>
+<div class="story__grid">
+<a data-caption="Presentation “Together We Are One Country”, title slide" data-gallery="dd-story" href="../img/dd-present-1.jpg"><img alt="Title slide" src="../img/dd-present-1.jpg"/></a>
+<a data-caption="Slide with the demo site: a temporary Google Maps map" data-gallery="dd-story" href="../img/dd-present-2.jpg"><img alt="Slide with the demo site" src="../img/dd-present-2.jpg"/></a>
+</div>
+<h3>Map of Russia <small>October 2011</small></h3>
+<p>The Google map was only a temporary solution. We drew our own for the home page: the regions were overlaid on a physical map — attractive and immediately clear what is where. Out of several sketches the client chose the one where both the map and the section buttons are visible on the first screen. The map was programmed: a region lights up on hover, and a pop-up shows its coat of arms, capital, the number of participating classes and a cartoon button. The “Multi-Russia” series was made by the Pilot and Aeroplane studios; the site collected all the films available — about forty — and new ones, such as Dagestan, were added to the map as they came out.</p>
+<figure>
+<a data-caption="Map of regions, physical map and the combined sketch" data-gallery="dd-story" href="../img/dd-map-sketch.jpg"><img alt="Map sketches" src="../img/dd-map-sketch.jpg"/></a>
+<figcaption>How the map came together: an administrative map, a physical map and their combination.</figcaption>
+</figure>
+<figure>
+<a data-caption="Home page: a region pop-up" data-gallery="dd-story" href="../img/dd-home.jpg"><img alt="Home page" src="../img/dd-home.jpg"/></a>
+<figcaption>Home page: a region pop-up with the coat of arms, the number of participants and the cartoon.</figcaption>
+</figure>
+<h3>Classes on the site</h3>
+<p>For class pages we used the JomSocial social component: a class profile, photo albums, video, a message wall, events. It was configured and translated into Russian. We added face tagging on group photos — as on VKontakte. A participant is a class rather than a person, so even “1 person likes this” was changed to “1 participant”. By the end of October 2011 the site had its first twelve classes from Mari El and Komi. Later came Kirov, Samara, Karelia, Tatarstan, Yakutia, Birobidzhan.</p>
+<h3>Merchandise and orders</h3>
+<p>Participation began with ordering a kit: a neckerchief, a flag on a stand, a badge, a cloth map, a DVD with cartoons. The shop was built on Ecwid. The buyer immediately gets a reply email with the presentation, and support sends a login and password once the parcel is paid for. Later the process was simplified: thirty spare logins are put right into the parcel. An extra line was removed from the address form — the client feared losing up to half of the buyers on it. The first fifteen classes from each region were to receive a mobile stand with the project banner, and this promise was placed on the home page.</p>
+<div class="story__grid">
+<a data-caption="A5 leaflet, front" data-gallery="dd-story" href="../img/dd-leaflet-1.jpg"><img alt="Leaflet, front" src="../img/dd-leaflet-1.jpg"/></a>
+<a data-caption="A5 leaflet, back: the participant kit" data-gallery="dd-story" href="../img/dd-leaflet-2.jpg"><img alt="Leaflet, back" src="../img/dd-leaflet-2.jpg"/></a>
+</div>
+<h3>Support and development <small>2012</small></h3>
+<p>From December 2011 we worked on monthly support. Each assignment was first written up as a specification with planned hours and agreed with the client. The client saw progress and reports in the TeamTime personal account. During 2012:</p>
+<ul>
+<li><b>Print</b>: an A5 leaflet “Classes make friends — the country grows stronger”, a participant certificate and a letter of thanks for teachers, a vinyl route map poster.</li>
+<li><b>Materials</b>: “Recommendations for teachers” in a single style and a slideshow “How to run a kick-off meeting”, books, songs, video recordings of performances, presentations of regions made by the participants themselves.</li>
+<li><b>Features</b>: online voting with reviews, a background audio player that keeps playing while moving between pages — for a book with a soundtrack and a song album.</li>
+<li><b>Service</b>: weekly backups to a spare server, the admin@dorogadobra.ru mailbox, visit counters, spam protection for forms, instructions for participants in the Help section.</li>
+</ul>
+<h3>Internet Commonwealth <small>2013</small></h3>
+<p>In December 2012 the development and support contract passed to the Raduga organization. In spring 2013 the project grew into the All-Russian Internet Commonwealth of children and adults. Classes were split into three commonwealths by age: “All Together” (grades 2–4), “Young Russia” (5–7) and “New Generation” (8–11). Each got its own group with a wall, a kit in the shop and a presentation. The map pop-up began to show the number of participants in each commonwealth. The updated site was checked on a separate demo server before release.</p>
+<figure>
+<a data-caption="“How to become a participant”, 2013" data-gallery="dd-story" href="../img/dd-howto.jpg"><img alt="“How to become a participant” page" src="../img/dd-howto.jpg"/></a>
+<figcaption>“How to become a participant”: three steps and kits for the three commonwealths.</figcaption>
+</figure>
+<h3>Handing over the site <small>autumn 2013</small></h3>
+<p>In autumn 2013 we gave up our own server and offered to move the site to ordinary hosting, keeping support on a tariff. The client decided to simplify the project and hand the site over to its volunteers in Kazan. We handed over the access, and later deployed an archive copy of the site as of January 2013 for them.</p>
+<h3>Team</h3>
+<p>Design and management — A. Gavrilyuk, map illustrator — T. Smyshlyaeva, webmaster — O. Semenova. T. Smyshlyaeva also agreed the sketches with the client and ran the first participant support service, O. Semenova supported participants in 2012–2013; server and programming — V. Ivanov.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<div aria-labelledby="modal-vs-story-title" aria-modal="true" class="mp-modal" id="modal-voskresenie-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-vs-story-title">Website and “Memory Map” for the Voskresenie search team: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">The website of a student search team and an interactive map on which every soldier found in the archives has his own place: where he fought, where he went missing, what his family remembers about him.</p>
+<p class="story__meta">Voskresenie student search team, Mari State University, Yoshkar-Ola · 2017 — 2018 · website, interactive map, GIS, photo and video · direct contract, in essence a non-commercial project</p>
+<h3>Task</h3>
+<p>The team goes on expeditions to former battlefields and works with archives and schoolchildren. At first a website was needed: about the team and its areas of work, expedition reports, photos and videos. Then the task grew. In the project “The Arctic: a geography of courage” the team searched for natives of Mari El who died in 1941 in the Murmansk region — according to the team, more than eighty of them. In summer 2016 two expeditions recovered 18 soldiers there. The results had to be shown clearly: as an interactive map with documents, photos and relatives' memories.</p>
+<h3>Website <small>spring 2017</small></h3>
+<p>The university had only a symbolic budget, and the GIS, photo, video and complex map went far beyond it — the project was done on my own initiative, as a non-commercial one. So the fastest tool was chosen: Xara Web Designer, with a Pro licence bought for it. It is a vector editor in which a drawn page instantly becomes a web page, and experience with Corel Draw and Photoshop made it possible to build the site in the shortest time. Sections: About the team, Areas of work, Projects, Maps, Photo/Video; every page has a “Contents” button with the whole site structure. Photo and video processing and filling the site with content were done by the author himself.</p>
+<div class="story__grid">
+<a data-caption="“About the team”" data-gallery="vs-story" href="../img/vs-about.jpg"><img alt="About the team" src="../img/vs-about.jpg" style="object-position: top"/></a>
+<a data-caption="“Areas of work”" data-gallery="vs-story" href="../img/vs-what.jpg"><img alt="Areas of work" src="../img/vs-what.jpg" style="object-position: top"/></a>
+<a data-caption="Project “The Arctic: a geography of courage”" data-gallery="vs-story" href="../img/vs-zap.jpg"><img alt="The Arctic project" src="../img/vs-zap.jpg" style="object-position: top"/></a>
+<a data-caption="Site contents" data-gallery="vs-story" href="../img/vs-toc.jpg"><img alt="Contents" src="../img/vs-toc.jpg" style="object-position: top"/></a>
+</div>
+<h3>The “Memory Map”</h3>
+<p>An interactive reference based on archive data. Two areas are marked on the map of the Murmansk region — Murmansk — Titovka and Kuolajärvi — with a list of Red Army soldiers on the right. Clicking a surname opens a 3D view of the terrain and the soldier's card: years of life, place of loss, a link to memories. The card also has “Archive data” — a named list of losses with the relevant line highlighted and family photos; any document opens full size. For those who want to walk the battlefields, six virtual 3D tours for Google Earth were made: the Murmansk — Titovka road, Kuolajärvi, the Zapadnaya Litsa river and others.</p>
+<figure>
+<a data-caption="A soldier's card on a 3D view of the Murmansk direction" data-gallery="vs-story" href="../img/vs-mm2.jpg"><img alt="Soldier's card" src="../img/vs-mm2.jpg"/></a>
+<figcaption>A soldier's card on a 3D view of the Murmansk direction.</figcaption>
+</figure>
+<div class="story__grid">
+<a data-caption="Map overview and the list of soldiers" data-gallery="vs-story" href="../img/vs-mm1.jpg"><img alt="Map overview" src="../img/vs-mm1.jpg"/></a>
+<a data-caption="An archive document in a soldier's card" data-gallery="vs-story" href="../img/vs-mm3.jpg"><img alt="Archive document" src="../img/vs-mm3.jpg"/></a>
+</div>
+<h3>Terrain for the battle map <small>April 2017</small></h3>
+<p>The map of the battles at Chertov Pass in September 1941 needed an accurate vector base of the terrain. No suitable vector maps were publicly available, so we built the terrain ourselves — in four days, 19–22 April 2017. Here is how, according to the surviving source files:</p>
+<ul>
+<li><b>Elevations.</b> We used SRTM satellite terrain data — from the American NASA mission, distributed by the U.S. Geological Survey (USGS). These are 14 tiles in .hgt format covering 68–70° N, 30–35° E, with a 3″ grid step (about 90 m). The file names and sizes match the USGS SRTM3 archive, but the website address itself is not recorded in the sources.</li>
+<li><b>Contour lines.</b> In QGIS 2.18 the tiles were merged into a single elevation raster, and contours were built from it with the GDAL “Contour” tool. We tried intervals of 3, 5, 7.5 and 10 m and chose the one that gives a readable picture on screen.</li>
+<li><b>Roads and water.</b> The M-10 highway with kilometre posts, rivers, streams and lakes were exported from OpenStreetMap via the Overpass API. For cross-checking, satellite images and scans of the Murmansk region atlas were used as underlays in QGIS.</li>
+<li><b>Export.</b> The contours were saved to DXF — for drawing in Xara Designer — and to KML/KMZ for the 3D tours in Google Earth. Along the way we tried rendering the terrain in 3D in Blender with the blender-terrain add-on.</li>
+</ul>
+<p>In Xara the map was drawn on this base: contour lines, spot heights, lakes, rivers and the road, the positions and attacks of the 52nd and 14th rifle divisions and the enemy. A date scale at the bottom lets you follow the battles day by day, from 8 to 24 September 1941, and a chronicle on the right explains what is happening.</p>
+<figure>
+<a data-caption="SRTM elevation raster → contours in QGIS → battle map in Xara" data-gallery="vs-story" href="../img/vs-gis-en.jpg"><img alt="From elevation raster to map" src="../img/vs-gis-en.jpg"/></a>
+<figcaption>From elevation raster to map: SRTM, contours in QGIS, the finished map in Xara.</figcaption>
+</figure>
+<figure>
+<a data-caption="Battle map, September 1941" data-gallery="vs-story" href="../img/vs-combat.jpg"><img alt="Battle map" src="../img/vs-combat.jpg"/></a>
+<figcaption>Battle map: Chertov Pass and the Zapadnaya Litsa river, September 1941.</figcaption>
+</figure>
+<h3>Shown at a forum <small>14 March 2018</small></h3>
+<p>At the “Forward and Upward!” youth forum in the Republican Puppet Theatre, the team showed the “Memory Map” on a touch table. According to Mari State University, the Head of Mari El, A. A. Evstifeev, praised the team's work highly.</p>
+<figure>
+<a data-caption="“Forward and Upward!” forum, 14 March 2018 (photo: Mari State University)" data-gallery="vs-story" href="../img/vs-table.jpg"><img alt="Showing the map at the forum" src="../img/vs-table.jpg"/></a>
+<figcaption>Team members show the map to the Head of the Republic. Photo: Mari State University.</figcaption>
+</figure>
+<h3>Team</h3>
+<p>The website, the map, GIS processing, photo, video and content were done by one person — A. Gavrilyuk. The materials — archive data, relatives' memories, photos and videos of the expeditions — were provided by the team members.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<div aria-labelledby="modal-wimark-story-title" aria-modal="true" class="mp-modal" id="modal-wimark-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-wimark-story-title">Wimark: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">A year of remote work in an embedded software team: porting access point firmware to new OpenWrt versions and new devices so that the operator could see them in the Wimark One monitoring platform.</p>
+<p class="story__meta">WiMark Systems LLC, Skolkovo resident, Moscow · February 2022 — January 2023 · remote contractor, hourly contract, daily reports · OpenWrt, hostapd, ubus, Git, ImageBuilder</p>
+<h3>Task</h3>
+<p>Wimark One manages Wi-Fi networks built on access points from different vendors: it shows their state, statistics, events and clients, and updates their software. An access point is linked to the platform by Wimark firmware — OpenWrt with a CPE agent and a modified hostapd. On first connection the access point registers, and from then on the platform sees its status: online, offline, software update in progress.</p>
+<p>The firmware was based on OpenWrt 18/19, while new access points, including Wi-Fi 6 ones, required newer versions. The firmware had to be ported to 21.02, then to 22.03, run on new models and checked to make sure the access points appear correctly in monitoring.</p>
+<figure>
+<a data-caption="How a new access point gets into Wimark One monitoring" data-gallery="wimark-story" href="../img/wimark-main-en.svg"><img alt="Diagram of connecting an access point to Wimark One" src="../img/wimark-main-en.svg"/></a>
+<figcaption>Diagram based on the public Wimark One documentation: firmware on the access point, registration, statuses in the NMS.</figcaption>
+</figure>
+<h3>What the operator sees</h3>
+<p>The result of the firmware's work is visible in the platform itself: the access point appears in the list with its model, “online” status, address and connection time, traffic and client statistics are collected for it, and access points with agent errors show up in the “Status” section. The screenshots below are from the public documentation of later Wimark One versions, but the screens are the same ones the work was done with.</p>
+<figure>
+<a data-caption="List of access points: QTECH models, statuses, connection time" data-gallery="wimark-story" href="../img/wimark-nms-aps.jpg"><img alt="List of access points" src="../img/wimark-nms-aps.jpg"/></a>
+<figcaption>The list of access points, including the QTECH QWP-82.</figcaption>
+</figure>
+<div class="story__grid">
+<a data-caption="Access point traffic statistics over a day" data-gallery="wimark-story" href="../img/wimark-nms-traffic.jpg"><img alt="Traffic statistics" src="../img/wimark-nms-traffic.jpg"/></a>
+<a data-caption="The “Status” section: AP errors and server load" data-gallery="wimark-story" href="../img/wimark-nms-state.jpg"><img alt="The “Status” section" src="../img/wimark-nms-state.jpg"/></a>
+</div>
+<h3>Getting started <small>February 2022</small></h3>
+<p>In the first week I studied the platform: the technical description, the protocol between the access point and the platform, how the CPE agent works, the rules for working with Git. I set up fast firmware builds with OpenWrt ImageBuilder — under a minute per image — and worked out WPA3 support. On the old firmware I looked at how the CPE agent works, to have something to compare the new one with.</p>
+<h3>OpenWrt 19.07 → 21.02 <small>February — September 2022</small></h3>
+<p>I created a 21.02 branch in the repository in a way that kept the official OpenWrt history, and ported Wimark's patches to it one by one with cherry-pick. The hardest were the hostapd patches for the ubus bus: they had to be rewritten for the new version of the sources. I assembled a Yuncore XD4200 test access point, flashed it over TFTP and mounted it on a bench next to a standby router. Every step — build, flash, check in LuCI and in the platform — went into the daily report.</p>
+<figure>
+<a data-caption="Test bench, February 2022" data-gallery="wimark-story" href="../img/wimark-stand.jpg"><img alt="Test bench" src="../img/wimark-stand.jpg"/></a>
+<figcaption>Test bench: access point, standby router, multimeter and console.</figcaption>
+</figure>
+<h3>OpenWrt 21.02 → 22.03 and Wi-Fi 6 <small>September — November 2022</small></h3>
+<p>The next step was 22.03, for the new Wi-Fi 6 access points on MediaTek MT7621 and Qualcomm IPQ807x. Again I ported the hostapd patches, including client session accounting over ubus, chose a wpad variant that produces a detailed log, and reproduced the loss of libubus logs on a demo branch. I got the firmware running on the Yuncore AX820, AX880 and Zbtlink WE3526, and then prepared it for the QTECH QWP-88 access point. One access point was “bricked” during the experiments — it was recovered.</p>
+<h3>Controller auto-discovery <small>December 2022 — January 2023</small></h3>
+<p>So that a new access point would not need manual setup, it has to find the platform by itself: the network's DHCP server gives it the controller address in option 43. For this I built a test bench and firmware for the QTECH QWP-82 that parses the address from the DHCP response. In January 2023 the work was completed, and I returned the test devices to the company.</p>
+<figure>
+<a data-caption="A year of work: OpenWrt versions and devices" data-gallery="wimark-story" href="../img/wimark-timeline-en.svg"><img alt="Timeline of work" src="../img/wimark-timeline-en.svg"/></a>
+<figcaption>A year of work by OpenWrt version and device.</figcaption>
+</figure>
+<h3>How the work was run</h3>
+<p>I worked remotely on an hourly contract. I took tasks from the company's tracker and reported in task comments and in a monthly timesheet — describing each step, with links to commits and screenshots.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<div aria-labelledby="modal-bee-story-title" aria-modal="true" class="mp-modal" id="modal-beeline-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-bee-story-title">Beeline: task, solution, progress</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">Eight years of work with one Beeline product department: from SMS campaigns for dealers to an agent network website and a promo code service. Each new project grew out of the previous one.</p>
+<p class="story__meta">VimpelCom (Beeline): regional branches — as an ALT Linux subcontractor; from November 2008 to October 2016 — the Saint Petersburg branch, North-West region product department, under a direct service support contract and its supplementary agreements</p>
+<h3>“Dealers” SMS campaigns <small>before 2008 — 2011</small></h3>
+<p>The Beeonline SMS services for Beeline were maintained by ALT Linux; I worked on this project as its subcontractor, and in 2008 took over its support myself.</p>
+<p>One of the services was SMS incentive campaigns for dealers. A dealer registers by SMS on a short service number, then sends the number of a newly connected subscriber or a replaced SIM card and gets the bonus amount in reply.</p>
+<p>A Beeline employee uploads lists of numbers, monitors statistics and confirms payouts on a separate website.</p>
+<p>In November 2008 the Saint Petersburg branch signed a support contract directly with sole proprietor Gavrilyuk: within a week the campaigns were moved to our own server with redundancy, a test short number and an updated version of the system. Then — monitoring, monthly reports, hints for dealers in SMS replies when they get the format wrong.</p>
+<p>Back in the ALT Linux years, dealer campaigns ran in many branches — from Rostov-on-Don and Ryazan to Novosibirsk, Barnaul, Kemerovo, Novokuznetsk and Norilsk; under the direct contract — in the North-West region: Saint Petersburg, Pskov, Novgorod, Vologda, Murmansk, Arkhangelsk, Kaliningrad.</p>
+<p>In September 2008, before the project was handed over, we asked the branches to rate the support service. A few of the replies:</p>
+<ul class="story__quotes">
+<li>“Launching these campaigns for dealers really helps the branches in our region to make sales plans… You respond very quickly to requests to change the running schemes, and you took an active part in working out the campaign logic.” <small>— head of mass-market marketing and advertising, North-West region</small></li>
+<li>“My rating of working with your service is excellent! I'm pleased with the speed of completing tasks, the understanding of the process and the interest in our business.” <small>— head of the external retail network department, Novosibirsk</small></li>
+<li>“Clear and understandable advice, prompt handling of improvement or upgrade requests, punctual completion of tasks.” <small>— head of the external retail network department, Kemerovo branch</small></li>
+</ul>
+<p>There were critical reviews too — about outages of the Beeonline site in one of the early campaigns; they were taken into account in the next version of the system.</p>
+<figure>
+<a data-caption="Use cases for a customer service employee" data-gallery="bee-story" href="../img/bee-dealers-usecases.jpg"><img alt="Use case diagram" src="../img/bee-dealers-usecases.jpg" style="max-width:420px"/></a>
+<figcaption>From the “Dealers-uniBonus” service description, 2008: what a customer service employee does.</figcaption>
+</figure>
+<h3>The mlm.beeline.ru agent MLM network <small>2010 — 2013</small></h3>
+<p>Later the branch's product department came with a new order — I travelled to Saint Petersburg to sign the contract. The idea was to sell SIM cards through a network of agents: an agent signs up friends, they become agents too, and each gets a percentage of the spending on mobile services of their own subscribers and of the subscribers in their branch of the network. A website was needed with three personal accounts — for a Beeline employee, an agency and an agent.</p>
+<p>In November 2010 we prepared the project: a functional diagram, interface prototypes and an estimate; in January 2011 a supplementary agreement was signed and work began. The core of the system is commission calculation. Every month an employee uploads the official traffic report, and the site uses it to distribute rewards across the network levels: 15, 10 and 5%.</p>
+<p>The rules changed along the way: a revenue threshold, the lifetime of a number, the agency's share. Each change was first described in words and agreed with the client, and only then programmed — so the site's calculations always matched the official report.</p>
+<p>The personal accounts passed VimpelCom's security audit, in July 2011 the site was shown to management, and from September it was accepted into support.</p>
+<div class="story__grid">
+<a data-caption="Home page of mlm.beeline.ru" data-gallery="bee-story" href="../img/bee-mlm-home-en.jpg"><img alt="Home" src="../img/bee-mlm-home-en.jpg" style="object-position: top"/></a>
+<a data-caption="Prototype of the agent's “My commissions” account, February 2011" data-gallery="bee-story" href="../img/bee-mlm-proto.jpg"><img alt="Prototype" src="../img/bee-mlm-proto.jpg"/></a>
+<a data-caption="Agency account: list of agents (personal data hidden)" data-gallery="bee-story" href="../img/bee-mlm-agents.jpg"><img alt="List of agents" src="../img/bee-mlm-agents.jpg" style="object-position: left top"/></a>
+<a data-caption="Agent commissions by level (data hidden)" data-gallery="bee-story" href="../img/bee-mlm-commissions.jpg"><img alt="Agent commissions" src="../img/bee-mlm-commissions.jpg" style="object-position: left top"/></a>
+</div>
+<p>In 2012 the system was developed further on the department's requests: email notifications about payouts, extra bonuses from the report, SIM sales tracking by dealer and outlet, entering shipments on behalf of a dealer, sub-dealer participation with a new 10-10-10-10 scheme.</p>
+<p>Every assignment followed the same routine: a specification with planned hours, a sketch for approval, development, a check by a tester and a report to the client with screenshots.</p>
+<p>In 2013 the department closed the project; we handed over an archive of the site with its database.</p>
+<div class="story__grid">
+<a data-caption="Sketch: payout notifications when uploading the traffic report" data-gallery="bee-story" href="../img/bee-mlm-traffic.jpg"><img alt="Uploading the report" src="../img/bee-mlm-traffic.jpg" style="object-position: left top"/></a>
+<a data-caption="SIM sales tracking by dealer and outlet (data hidden)" data-gallery="bee-story" href="../img/bee-mlm-sim.jpg"><img alt="Activated SIM cards" src="../img/bee-mlm-sim.jpg" style="object-position: left top"/></a>
+</div>
+<h3>Blogger.Beeline.ru <small>2015 — 2016</small></h3>
+<p>Two years later the same department came back with a new task: promoting Beeline campaigns through bloggers and mobile shop sellers. A participant logs in to the site via social media, joins a promo campaign and gets a personal promo code. A subscriber enters the code in the UIVR voice menu and switches to the promotional tariff, and the participant is rewarded for each activation — once a month to their phone balance or a Beeline card.</p>
+<p>First we built a clickable prototype of the user part and the admin panel, agreed the code format and the exchange with UIVR, then — development in 45 working days. Before launch the site passed a security audit and a usability audit: the forms were brought into line with Beeline's standard, and the layout was made responsive.</p>
+<p>In May 2016 the first campaign was placed on the site and promo codes were issued, but the service never got going at full strength: after changes in the company's management, its support was suspended from October 2016 and the site was “frozen”.</p>
+<p>The graphic design was also mine. I chose a fair wind as the leitmotif: sails and a ship — as a dream and a road to the future, fitting for Saint Petersburg, the client's city. The drawing had to fit within the strict limits of the Beeline brand book: the trademark's colours, fonts and design rules.</p>
+<div class="story__grid">
+<a data-caption="The “About the project” page" data-gallery="bee-story" href="../img/bee-blogger-about.jpg"><img alt="About the project" src="../img/bee-blogger-about.jpg" style="object-position: top"/></a>
+<a data-caption="Social login, responsive layout" data-gallery="bee-story" href="../img/bee-blogger-auth.jpg"><img alt="Login" src="../img/bee-blogger-auth.jpg" style="object-position: top"/></a>
+<a data-caption="Original drawing for Blogger.Beeline.ru: sails and a fair wind" data-gallery="bee-story" href="../img/bee-blogger-sail.jpg"><img alt="Original drawing: a sailing ship" class="contain" src="../img/bee-blogger-sail.jpg" style="object-fit: contain; background:#fff"/></a>
+</div>
+<h3>Team</h3>
+<p>“Dealers” and mlm.beeline.ru were done by the Media Publish team: project, specifications, prototypes and agreement with the client — A. Gavrilyuk; programming — R. Semenov, layout — O. Semenova, testing — V. Ivanov, sketches — A. Alekseev. Assignments and reports were kept in TeamTime.</p>
+<p>Blogger.Beeline.ru — from prototype and design to programming and support — A. Gavrilyuk alone.</p>
+<p>A long-term order from a major client gave the studio stability and made it possible to invest in our own product — the <a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM</a> process management system, in which the assignments for this project were later kept.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПРОСМОТР ФОТО ===== -->
+<div aria-label="Photo viewer" aria-modal="true" class="lb" id="lightbox" role="dialog">
+<span class="lb__count"></span>
+<img alt="" class="lb__img"/>
+<p class="lb__cap"></p>
+<button aria-label="Previous photo" class="lb__btn lb__prev">‹</button>
+<button aria-label="Next photo" class="lb__btn lb__next">›</button>
+<button aria-label="Close" class="lb__btn lb__close">×</button>
+</div>
+<script>
+/* Лайтбокс: ссылки с data-gallery="имя" (href — большое фото, data-caption — подпись)
+   объединяются в галерею; стрелки ← → и Esc работают с клавиатуры. */
+(function () {
+  const lb = document.getElementById('lightbox');
+  const img = lb.querySelector('.lb__img'), cap = lb.querySelector('.lb__cap'), cnt = lb.querySelector('.lb__count');
+  let items = [], i = 0, lastFocus = null, zoom = 0;
+
+  // Увеличение: 0 — вписано в экран, 1 — по ширине экрана, 2 — исходный размер
+  function sizes() {
+    const svg = /\.svg(\?|$)/i.test(img.src);
+    const shown = img.getBoundingClientRect().width;
+    const fit = Math.min(svg ? shown * 2.2 : img.naturalWidth, window.innerWidth - 120);
+    const full = svg ? Math.max(fit, shown * 2, 1800) : img.naturalWidth;
+    return { shown, fit, full };
+  }
+  function nextLevel() {
+    const z = sizes(), base = zoom === 0 ? z.shown : (zoom === 1 ? z.fit : z.full);
+    if (zoom === 0 && z.fit > base * 1.1) return 1;
+    if (zoom <= 1 && z.full > Math.max(base, z.fit) * 1.1) return 2;
+    return 0;
+  }
+  function setZoom(level, ev) {
+    const z = sizes(); let rx = .5, ry = .5;
+    if (ev) { const r = img.getBoundingClientRect(); rx = (ev.clientX - r.left) / r.width; ry = (ev.clientY - r.top) / r.height; }
+    zoom = level;
+    lb.classList.toggle('is-zoom', level > 0);
+    img.style.width = level === 1 ? z.fit + 'px' : level === 2 ? z.full + 'px' : '';
+    if (level > 0) requestAnimationFrame(() => {   // точка под курсором остаётся в центре экрана
+      lb.scrollLeft = img.offsetLeft + rx * img.offsetWidth - window.innerWidth / 2;
+      lb.scrollTop  = img.offsetTop  + ry * img.offsetHeight - window.innerHeight / 2;
+    });
+    else lb.scrollTop = 0;
+    updateHint();
+  }
+  function updateHint() {
+    const can = zoom > 0 || nextLevel() > 0;
+    img.classList.toggle('is-zoomable', can && zoom === 0);
+    hint.textContent = !can ? '' : zoom === 0 ? 'Click the image to see it in more detail'
+      : nextLevel() > 0 ? 'Once more for the original size' : 'Click again to go back';
+  }
+  const hint = document.createElement('span'); hint.className = 'lb__hint';
+  img.addEventListener('load', () => { if (lb.classList.contains('is-open')) updateHint(); });
+
+  function show() {
+    const a = items[i];
+    zoom = 0; lb.classList.remove('is-zoom'); img.style.width = '';
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img') ? a.querySelector('img').alt : '';
+    cap.textContent = a.dataset.caption || ''; cap.appendChild(hint); hint.textContent = '';
+    cnt.textContent = items.length > 1 ? (i + 1) + ' / ' + items.length : '';
+    lb.querySelector('.lb__prev').hidden = lb.querySelector('.lb__next').hidden = items.length < 2;
+  }
+  function open(a) {
+    items = [...document.querySelectorAll('[data-gallery="' + a.dataset.gallery + '"]')];
+    i = items.indexOf(a); lastFocus = a;
+    lb.classList.add('is-open'); document.body.style.overflow = 'hidden';
+    show(); lb.querySelector('.lb__close').focus();
+  }
+  function close() {
+    zoom = 0; lb.classList.remove('is-open', 'is-zoom'); img.style.width = ''; document.body.style.overflow = '';
+    img.removeAttribute('src'); if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { i = (i + d + items.length) % items.length; show(); }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-gallery]');
+    if (a) { e.preventDefault(); open(a); return; }
+    if (!lb.classList.contains('is-open')) return;
+    if (e.target === img) { const n = nextLevel(); setZoom(n, n ? e : null); return; }
+    if (e.target.closest('.lb__prev')) step(-1);
+    else if (e.target.closest('.lb__next')) step(1);
+    else if (e.target.closest('.lb__close') || (e.target === lb && zoom === 0)) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(); e.stopImmediatePropagation(); }   // закрыть только фото, окно под ним остаётся
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+})();
+
+/* Оглавление подстраниц «Подробнее»: строится по заголовкам h3 статьи */
+document.querySelectorAll('.mp-panel--story').forEach(panel => {
+  const story = panel.querySelector('.story'); if (!story) return;
+  const heads = [...story.querySelectorAll('h3')]; if (heads.length < 3) return;
+  const wrap = document.createElement('div'); wrap.className = 'story-wrap';
+  const toc = document.createElement('nav'); toc.className = 'story__toc'; toc.setAttribute('aria-label', 'Contents');
+  toc.innerHTML = '<b>Contents</b>';
+  heads.forEach((h, n) => {
+    h.id = h.id || (panel.closest('.mp-modal').id + '-s' + n);
+    const a = document.createElement('a'); a.href = '#' + h.id;
+    a.textContent = h.childNodes[0].textContent.trim();
+    a.addEventListener('click', e => { e.preventDefault(); panel.scrollTo({ top: h.offsetTop - 16, behavior: 'smooth' }); });
+    toc.appendChild(a);
+  });
+  story.before(wrap); wrap.append(toc, story);
+  const links = [...toc.querySelectorAll('a')];
+  panel.addEventListener('scroll', () => {
+    let cur = 0; heads.forEach((h, n) => { if (h.offsetTop - 80 <= panel.scrollTop) cur = n; });
+    links.forEach((a, n) => a.classList.toggle('is-active', n === cur));
+  });
+  links[0].classList.add('is-active');
+});
+
+/* Метка «+N» на последней миниатюре: число скрытых (hidden) фото той же галереи */
+document.querySelectorAll('.more-badge').forEach(b => {
+  const a = b.closest('[data-gallery]');
+  const n = document.querySelectorAll('[data-gallery="' + a.dataset.gallery + '"][hidden]').length;
+  if (n) b.textContent = '+' + n; else b.remove();
+});
+
+/* Модальные окна: превью с data-modal-open="ID" открывает окно id="modal-ID";
+   data-tab="…" на превью сразу открывает нужную вкладку. */
+(function () {
+  let lastFocus = null;
+
+  function activateTab(m, name) {
+    m.querySelectorAll('.mp-tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+    m.querySelectorAll('.mp-panel').forEach(p => {
+      const on = p.dataset.panel === name;
+      p.classList.toggle('is-active', on);
+      if (!on) p.querySelectorAll('video').forEach(v => v.pause());
+      if (!on) p.querySelectorAll('iframe.yt').forEach(f => f.removeAttribute('src'));
+      const f = p.querySelector('iframe[data-src]');
+      if (on && f && !f.src) f.src = f.dataset.src;   // iframe грузится при первом открытии вкладки
+    });
+  }
+
+  function openModal(id, tab) {
+    const m = document.getElementById('modal-' + id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    const first = m.querySelector('.mp-tab') || m.querySelector('.mp-panel');
+    activateTab(m, tab || first.dataset.tab || first.dataset.panel);
+    m.querySelector('.mp-modal__close').focus();
+    setHash(hashForModal(id, m.querySelector('.mp-tab') ? (tab || first.dataset.tab) : null));
+  }
+
+  function closeModal(m) {
+    m.classList.remove('is-open');
+    document.body.style.overflow = '';
+    m.querySelectorAll('video').forEach(v => v.pause());
+    m.querySelectorAll('iframe.yt').forEach(f => f.removeAttribute('src'));   // остановить YouTube
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    setHash(cardOf(m.id.replace(/^modal-/, '')));
+  }
+
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('[data-modal-open]');
+    if (opener) { e.preventDefault(); openModal(opener.dataset.modalOpen, opener.dataset.tab); return; }
+    const closer = e.target.closest('[data-modal-close]');
+    if (closer) { closeModal(closer.closest('.mp-modal')); return; }
+    const tab = e.target.closest('.mp-tab');
+    if (tab) {
+      const m = tab.closest('.mp-modal');
+      activateTab(m, tab.dataset.tab);
+      setHash(hashForModal(m.id.replace(/^modal-/, ''), tab.dataset.tab));
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const m = document.querySelector('.mp-modal.is-open');
+    if (m) closeModal(m);
+  });
+
+  /* ---------- Прямые ссылки ----------
+     #advokat              — прокрутить к работе и подсветить
+     #advokat/podrobnee    — сразу открыть «Подробнее» (окно modal-advokat-story)
+     #netping/logic        — открыть окно работы на нужной вкладке
+     ?only=advokat         — показать только эту работу (можно вместе с #…/podrobnee) */
+  const STORY = 'podrobnee';
+  const cardOf = id => id.replace(/-story$/, '');
+  let syncing = false;
+
+  function setHash(h) {
+    if (syncing) return;
+    const url = location.pathname + location.search + (h ? '#' + (hashFocus ? '!' : '') + h : '');
+    history.replaceState(null, '', url);
+  }
+  function hashForModal(id, tab) {
+    return /-story$/.test(id) ? cardOf(id) + '/' + STORY : id + (tab ? '/' + tab : '');
+  }
+
+  // Режим «только эта работа»: ?only=advokat или #!advokat (второй вариант работает и при локальном просмотре)
+  const queryOnly = new URLSearchParams(location.search).get('only');
+  let hashFocus = false;
+
+  function applyFocus(id) {
+    document.querySelectorAll('[data-focus-hidden]').forEach(el => el.removeAttribute('data-focus-hidden'));
+    document.querySelectorAll('.focus-bar').forEach(el => el.remove());
+    document.body.classList.remove('is-focus');
+    const target = id && document.getElementById(id);
+    if (!target) { document.title = baseTitle; return false; }
+    document.body.classList.add('is-focus');
+    // скрыть соседние работы и разделы, где этой работы нет (контакты оставляем)
+    document.querySelectorAll('.featured__item, article.work, article.early').forEach(el => {
+      if (el !== target) el.setAttribute('data-focus-hidden', '');
+    });
+    document.querySelectorAll('.section').forEach(sec => {
+      if (!sec.contains(target) && sec.id !== 'contacts') sec.setAttribute('data-focus-hidden', '');
+    });
+    const bar = document.createElement('p');
+    bar.className = 'focus-bar';
+    bar.innerHTML = 'This is one work from the MediaPublish portfolio. <a href="' + location.pathname + '">See the whole portfolio →</a>';
+    document.querySelector('header').after(bar);
+    const t = target.querySelector('h3');
+    if (t) document.title = t.textContent.replace(/#$/, '').trim() + ' — MediaPublish';
+    return true;
+  }
+  const baseTitle = document.title;
+
+  function route(e) {
+    const initial = !e || e.type === 'load';
+    let h = decodeURIComponent(location.hash.slice(1));
+    hashFocus = h.startsWith('!');
+    if (hashFocus) h = h.slice(1);
+    const [card, part] = h.split('/');
+    const focused = applyFocus(hashFocus ? card : queryOnly);
+    const el = card && document.getElementById(card);
+    if (!el) { if (focused) window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (part) {
+      const modalId = part === STORY ? card + '-story' : card;
+      if (document.getElementById('modal-' + modalId)) {
+        syncing = true; openModal(modalId, part === STORY ? null : part); syncing = false;
+        return;
+      }
+    }
+    if (hashFocus) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 24, behavior: initial ? 'instant' : 'smooth' });
+    el.classList.remove('is-target'); void el.offsetWidth; el.classList.add('is-target');
+  }
+
+  // «#» у заголовка каждой работы, у которой есть id — новые работы получают ссылку автоматически
+  document.querySelectorAll('.featured__item[id], article.work[id], article.early[id]').forEach(card => {
+    const h = card.querySelector('h3'); if (!h) return;
+    const a = document.createElement('a');
+    a.className = 'permalink'; a.href = '#!' + card.id; a.textContent = '#';
+    a.title = a.ariaLabel = 'Direct link to this work';
+    h.append(a);
+  });
+  window.addEventListener('hashchange', route);
+  route();
+  window.addEventListener('load', () => { if (location.hash && !hashFocus) route({ type: 'load' }); });
+})();
+
+/* Переключатель языка сохраняет текущую прямую ссылку (#…) */
+(function () {
+  const a = document.querySelector('[data-lang-link]'); if (!a) return;
+  const base = a.getAttribute('href').split('#')[0];
+  const upd = () => { a.href = base + location.hash; };
+  upd(); addEventListener('hashchange', upd);
+})();
+</script>
+</body>
+</html>

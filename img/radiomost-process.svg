@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1790 634" font-family="Trebuchet MS, PT Sans, Arial, sans-serif">
+<defs><pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e3e6f3" stroke-width="1"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d6aa6"/></marker><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset="1" stop-color="#c9d5e6"/></linearGradient></defs>
+<rect width="1790" height="634" fill="#fff"/>
+<rect x="0" y="0" width="1790" height="48" fill="#dfe8f8"/><text x="20" y="31" font-size="20" font-weight="bold" fill="#1a5fb4">Радиомост ВМ-01 — оргпроцесс ВМ-01.1</text>
+<rect x="40" y="96" width="1750" height="517" fill="url(#g)"/>
+<rect x="40" y="62" width="1750" height="34" fill="#f4f5f8"/>
+<text x="449" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a8fc4">Февраль, март 2025 г.</text>
+<text x="1324" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#2a8fc4">Апрель, май 2025 г.</text>
+<line x1="0" y1="96" x2="1790" y2="96" stroke="#b9bcc6" stroke-width="2"/>
+<line x1="0" y1="333" x2="1790" y2="333" stroke="#b9bcc6" stroke-width="2"/>
+<line x1="0" y1="613" x2="1790" y2="613" stroke="#b9bcc6" stroke-width="2"/>
+<line x1="859" y1="62" x2="859" y2="613" stroke="#b9bcc6" stroke-width="2"/><line x1="40" y1="62" x2="40" y2="613" stroke="#b9bcc6" stroke-width="2"/>
+<text x="26" y="214" transform="rotate(-90 26 214)" text-anchor="middle" font-size="15" fill="#2a8fc4">Заказчик</text>
+<text x="26" y="473" transform="rotate(-90 26 473)" text-anchor="middle" font-size="15" fill="#2a8fc4">Исполнитель</text>
+<polyline points="124,165 148,165" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="288,207 288,219" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="288,267 288,363" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="394,363 394,165 431,165" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="479,165 563,165" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="619,165 1024,165 1024,363" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="591,193 591,478" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="696,478 696,243 756,243" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="804,243 918,243 918,478" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1024,478 1024,447" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1128,363 1128,165 1197,165" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1245,165 1305,165 1305,363" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1410,363 1410,165 1544,165" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1568,189 1568,381" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<polyline points="1592,405 1736,405 1736,189" fill="none" stroke="#0d6aa6" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="786" y="169" width="48" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="810" y="188" text-anchor="middle" font-size="15" font-weight="bold">НЕТ</text>
+<rect x="601" y="330" width="48" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="625" y="349" text-anchor="middle" font-size="15" font-weight="bold">ДА</text>
+<circle cx="100" cy="165" r="24" fill="#dde4ef" stroke="#9aa9c2" stroke-width="2"/>
+<text x="100" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Start</text>
+<circle cx="1736" cy="165" r="24" fill="#dde4ef" stroke="#9aa9c2" stroke-width="2"/>
+<text x="1736" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">End</text>
+<rect x="148" y="123" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="236" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Заключение</text>
+<text x="236" y="170" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">договорных</text>
+<text x="236" y="186" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">отношений</text>
+<circle cx="288" cy="243" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="275" y="234" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M275 234L288 245L301 234" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="288" y="285" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Отправить почтой</text>
+<text x="288" y="301" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">опытный образец ВМ-01</text>
+<rect x="253" y="363" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="341" y="386" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Выполнить подзадачи</text>
+<text x="341" y="402" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">разделов 1 и 2</text>
+<text x="341" y="418" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(тех. изыскания,</text>
+<text x="341" y="434" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">демонстрация)</text>
+<circle cx="455" cy="165" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="442" y="156" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M442 156L455 167L468 156" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="455" y="207" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Подписать акт,</text>
+<text x="455" y="223" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">протокол тестирования</text>
+<text x="455" y="239" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">опций разделов 1 и 2</text>
+<path d="M591 137L619 165L591 193L563 165z" fill="#e6ebf3" stroke="#9aa9c2" stroke-width="2"/>
+<text x="591" y="211" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Нужны ли</text>
+<text x="591" y="227" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">дополнительные</text>
+<text x="591" y="243" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">страницы</text>
+<text x="591" y="259" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">в веб-интерфейсе?</text>
+<circle cx="780" cy="243" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="767" y="234" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M767 234L780 245L793 234" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="780" y="285" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Подписать проект</text>
+<text x="780" y="301" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">UI/UX интерфейсов</text>
+<text x="780" y="317" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">пользователя</text>
+<rect x="558" y="478" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="646" y="509" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Выполнить подзадачи</text>
+<text x="646" y="525" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">раздела 3</text>
+<text x="646" y="541" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(дизайн UI/UX)</text>
+<rect x="883" y="478" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="971" y="509" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Выполнить подзадачи</text>
+<text x="971" y="525" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">раздела 4</text>
+<text x="971" y="541" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(Front-End)</text>
+<rect x="988" y="363" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="1076" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Выполнить подзадачи</text>
+<text x="1076" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">раздела 5</text>
+<text x="1076" y="426" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(Back-End)</text>
+<circle cx="1221" cy="165" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="1208" y="156" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M1208 156L1221 167L1234 156" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="1221" y="207" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Подписать акт,</text>
+<text x="1221" y="223" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">протокол тестирования</text>
+<text x="1221" y="239" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">опций разделов 4, 5</text>
+<rect x="1270" y="363" width="176" height="84" rx="10" fill="url(#tg)" stroke="#9aa9c2" stroke-width="1.5"/>
+<text x="1358" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Выполнить подзадачи</text>
+<text x="1358" y="410" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">раздела 6</text>
+<text x="1358" y="426" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2433" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(документация)</text>
+<circle cx="1568" cy="165" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="1555" y="156" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M1555 156L1568 167L1581 156" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="1568" y="207" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Подписать акт</text>
+<text x="1568" y="223" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">сдачи-приёмки</text>
+<circle cx="1568" cy="405" r="24" fill="#eef2f8" stroke="#8fa0b8" stroke-width="3"/>
+<rect x="1555" y="396" width="26" height="18" fill="#fff" stroke="#555" stroke-width="1.3"/><path d="M1555 396L1568 407L1581 396" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="1568" y="447" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Вернуть опытный</text>
+<text x="1568" y="463" text-anchor="middle" font-size="13" fill="#222" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">образец ВМ-01 почтой</text>
+</svg>

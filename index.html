@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaPublish — портфолио</title>
+<link rel="alternate" hreflang="ru" href="https://mediapublish.ru/">
+<link rel="alternate" hreflang="en" href="https://mediapublish.ru/en/">
+<meta name="description" content="MediaPublish — небольшая студия: полиграфия и дизайн, веб-разработка, встраиваемые системы, ИИ-ассистенты. Делаем сложное понятным.">
+<style>
+  :root {
+    --blue: #0d2b80;          /* заголовки работ */
+    --brand: #0a0a9e;         /* фирменный синий логотипа */
+    --rule: #b4bfd4;          /* разделительные линии */
+    --text: #111;
+    --muted: #333;
+    --ph: #b3b3b3;            /* серые заглушки */
+    --col-left: 290px;        /* левая колонка с картинками */
+    --gap: 40px;
+    /* Фон «стол» и тень «листа» — как на teamtime-bpm */
+    --desk: #b8bec7;
+    --paper-shadow: 0 1px 1px rgba(20,26,38,.28), 0 2px 4px rgba(20,26,38,.22), 0 6px 10px -4px rgba(20,26,38,.30);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); background: var(--desk);
+    font: 14px/1.5 "Trebuchet MS", "PT Sans", Arial, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+
+  .sheet { max-width: 1000px; margin: 0 auto 56px; background: #fff; box-shadow: var(--paper-shadow); }
+  .page { max-width: 720px; margin: 0 auto; padding: 60px 0 80px; }
+
+  /* ---------- Шапка ---------- */
+  .brand { display: inline-block; text-decoration: none; }
+  .brand img { width: 270px; }
+  .page > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .lang { display: flex; gap: 4px; font-size: 13px; font-weight: bold; letter-spacing: .04em; margin-top: 8px; }
+  .lang a, .lang span { padding: 3px 8px; border-radius: 4px; text-decoration: none; }
+  .lang a { color: var(--brand); border: 1px solid #c9cfe0; }
+  .lang a:hover { background: #eef1f8; }
+  .lang span { color: #fff; background: var(--brand); border: 1px solid var(--brand); }
+
+  /* ---------- Вводный текст ---------- */
+  .intro { margin-top: 36px; }
+  .intro p { margin: 0 0 20px; }
+  .intro ul { margin: 0 0 20px; padding-left: 38px; }
+  .intro li { margin: 2px 0; }
+
+
+  /* ---------- Прямые ссылки на работы ---------- */
+  .permalink { margin-left: .4em; padding: 0 .2em; font-weight: normal; color: #9aa6bd; text-decoration: none; }
+  .permalink:hover, .permalink:focus-visible { color: var(--blue); }
+  .is-target { animation: mp-target 2.2s ease-out; border-radius: 4px; }
+  @keyframes mp-target { 0%, 30% { box-shadow: 0 0 0 10px rgba(13,43,128,.10); background: rgba(13,43,128,.05); }
+                         100% { box-shadow: 0 0 0 10px rgba(13,43,128,0); background: transparent; } }
+  .focus-bar { margin: 28px 0 0; padding: 10px 14px; border-left: 3px solid var(--blue);
+               background: #f3f5fa; font-size: 14px; }
+  .focus-bar a { color: var(--blue); font-weight: bold; }
+  body.is-focus .intro, body.is-focus [data-focus-hidden] { display: none !important; }
+
+  /* ---------- Разделы ---------- */
+  .section { margin-top: 56px; }
+  .section__title { font-size: 19px; font-weight: bold; margin: 0 0 14px; }
+  .section__lead { margin: 0 0 18px; }
+  .rule { border: 0; height: 4px; background: var(--rule); margin: 0; }
+
+  /* ---------- «Что мы делаем»: две авторские работы ---------- */
+  .featured { display: grid; grid-template-columns: var(--col-left) 1fr; gap: var(--gap); margin-top: 22px; }
+  .featured__pic {
+    height: 220px; display: grid; place-items: center; overflow: hidden;
+    box-shadow: 3px 3px 8px rgba(0,0,0,.25);
+  }
+  .featured__pic--framed { border: 1px solid #888; background: #fff; }
+  .featured__pic--framed { padding: 6px; }
+  .featured__pic--framed img { max-height: 100%; width: auto; object-fit: contain; }
+  .featured__pic--cover img { width: 100%; height: 100%; object-fit: cover; }
+  .featured h3 { color: var(--blue); font-size: 14px; margin: 12px 0 14px; }
+  .featured .meta { font-size: 12px; line-height: 1.5; margin: 0; }
+  .featured .meta ul { margin: 2px 0 0; padding-left: 38px; }
+  .featured__item--right-aligned { text-align: right; }
+  .featured .links { list-style: none; padding: 0; margin: 12px 0 0; font-size: 12px; line-height: 1.8; }
+  .featured .links a { color: var(--blue); }
+  .featured .meta a { color: var(--blue); }
+
+  /* ---------- Embedded: большая картинка + две миниатюры ---------- */
+  /* Заголовок справа стоит над картинкой; верх картинки = первая строка подписи,
+     низ картинки = низ миниатюр */
+  .work {
+    display: grid; grid-template-columns: var(--col-left) 1fr; column-gap: var(--gap);
+    grid-template-areas: ". title" "main body";
+    padding: 40px 0 50px; border-top: 4px solid var(--rule);
+  }
+  .work__text { display: contents; }
+  .work__main { grid-area: main; }
+  .work__title { grid-area: title; }
+  .work__body { grid-area: body; display: flex; flex-direction: column; justify-content: space-between; }
+  .work:first-of-type { border-top: 0; }
+  .work__main { position: relative; min-height: 145px; overflow: hidden; box-shadow: 3px 3px 8px rgba(0,0,0,.2); }
+  .work__main img { position: absolute; inset: 0; }
+  .work__main img { width: 100%; height: 100%; object-fit: cover; }
+  .work__title { color: var(--blue); font-size: 20px; margin: 0 0 12px; line-height: 1.3; }
+  .work__meta { font-size: 12px; margin: 0; line-height: 1.5; }
+  .work__meta + .work__meta { margin-top: 8px; }
+  .work__thumbs { display: flex; gap: 14px; margin-top: 16px; }
+  .work__thumbs > * {
+    width: 137px; aspect-ratio: 16 / 9; border: 1px solid #222; overflow: hidden; position: relative;
+    background: #fff; display: block; padding: 0;
+  }
+  .work__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .work__thumbs img.contain { object-fit: contain; }
+  .work__thumbs .dark { background: #1e1e1e; }
+  .work__thumbs .ph { border: 0; }
+
+  /* Кликабельные превью (открывают модальное окно) */
+  [data-modal-open] { cursor: pointer; }
+  [data-modal-open] img { transition: transform .25s; }
+  [data-modal-open]:hover img { transform: scale(1.04); }
+
+  /* Плашка-подпись на картинке */
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0; background: rgba(90,0,0,.92); color: #fff;
+    font-weight: bold; text-transform: uppercase; text-align: center; letter-spacing: .02em;
+  }
+  .band--lg { font-size: 12px; padding: 5px 4px; white-space: nowrap; }
+  .band--sm { font-size: 10px; line-height: 1.15; padding: 3px 2px; }
+
+  /* Значок «видео» */
+  .play-badge {
+    position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; border: 3px solid #1aa0ff; display: grid; place-items: center;
+  }
+  .play-badge::before {
+    content: ""; width: 20px; height: 14px; border-radius: 4px; background: #1aa0ff;
+  }
+  .play-badge::after {
+    content: ""; position: absolute; border-style: solid; border-width: 4px 0 4px 7px;
+    border-color: transparent transparent transparent #fff; margin-left: 2px;
+  }
+
+  .play-badge--sm { top: 5px; right: 5px; width: 26px; height: 26px; border-width: 2px; }
+  .play-badge--sm::before { width: 13px; height: 9px; border-radius: 3px; }
+  .play-badge--sm::after { border-width: 3px 0 3px 5px; margin-left: 1px; }
+
+  /* Иконка в белой плашке (Batlink) */
+  .work__main .icon-tag {
+    height: auto; right: auto; bottom: auto;
+    position: absolute; top: 14px; left: 14px; width: 64px; padding: 8px 10px;
+    background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  }
+
+  /* Серые заглушки */
+  .ph { background: var(--ph); }
+  .work__main.ph { box-shadow: none; }
+  .work__main img.contain { object-fit: contain; }
+  .work__main--light { background: #f4f6fa !important; }
+  .work__thumbs a:has(img.contain[src$=".svg"]), .work__thumbs a:has(img[src*="radiomost-process"]) { background: #fff; }
+
+  /* ---------- Ранние работы: 2 + 3 заглушки ---------- */
+  .early { display: grid; grid-template-columns: var(--col-left) 1fr; gap: var(--gap); padding: 32px 0 0; }
+  .early:first-of-type { padding-top: 70px; }
+  .early__pics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 15px; align-content: start; }
+  .early__pics > * { aspect-ratio: 137 / 72; grid-column: span 3; }
+  .early__pics > :nth-child(n+3) { grid-column: span 2; aspect-ratio: 85 / 45; }
+  .early__body { border-bottom: 4px solid var(--rule); padding-bottom: 14px; display: flex; flex-direction: column; }
+  .early__title { color: var(--muted); font-size: 18px; margin: 0 0 12px; letter-spacing: .01em; }
+  .early__text { font-size: 12px; margin: 0; }
+  .early__text + .early__text { margin-top: 6px; }
+  .early__text:last-child { flex: 1; }
+  .early__pics > a:not(.more-link) { position: relative; overflow: hidden; display: block; background: #fff; box-shadow: 0 0 0 1px #bbb; }
+  .early__pics > a[hidden] { display: none; }
+  /* Ранние (архивные) работы: миниатюры чёрно-белые, цветные при наведении на карточку.
+     Только для устройств с мышью — на телефоне остаются цветными. */
+  @media (hover: hover) {
+    .early__pics > a:not(.more-link) { filter: grayscale(1); opacity: .85; transition: filter .35s, opacity .35s; }
+    body.is-focus .early__pics > a:not(.more-link) { filter: none; opacity: 1; }
+    .early:hover .early__pics > a, .early__pics > a:focus-visible { filter: none; opacity: 1; }
+  }
+  .early__pics img { width: 100%; height: 100%; object-fit: cover; }
+  .more-badge {
+    position: absolute; right: 3px; bottom: 3px; background: rgba(13,43,128,.85); color: #fff;
+    font-size: 11px; font-weight: bold; padding: 1px 5px; border-radius: 3px;
+  }
+
+  /* Ссылка «Подробнее» под миниатюрами */
+  .early__pics > .more-link {
+    grid-column: 1 / -1; aspect-ratio: auto; justify-self: start; margin-top: 2px;
+    font-size: 13px; color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor;
+  }
+  .early__pics > .more-link:hover { color: #1f4fd1; }
+
+  .more-link--work { display: inline-block; justify-self: start; width: fit-content; margin-top: 14px; font-size: 13px; color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .more-link--work:hover { color: #1f4fd1; }
+  .story table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0 8px; }
+  .story th, .story td { border: 1px solid #d3d9e5; padding: 5px 8px; vertical-align: top; text-align: left; }
+  .story th { background: #eef1f7; color: var(--blue); font-weight: normal; }
+  .story td.num, .story th.num { text-align: right; white-space: nowrap; width: 1%; }
+  .story tr.sec td { background: #f6f7fb; font-weight: bold; }
+  .story tfoot td { font-weight: bold; }
+
+  /* ---------- Окно-подстраница «Подробнее» ---------- */
+  .mp-panel--story { overflow-y: auto; display: none; }
+  .mp-panel--story.is-active { display: block; }
+  .story-wrap { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 36px; justify-content: center; padding: 0 24px; }
+  .story-wrap .story { margin: 0; }
+  .story__toc { position: sticky; top: 24px; align-self: start; margin-top: 26px; padding: 14px 0 14px 16px; border-left: 4px solid var(--rule); font-size: 13px; }
+  .story__toc b { display: block; color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; font-weight: normal; }
+  .story__toc a { display: block; padding: 4px 0; color: #555; text-decoration: none; line-height: 1.3; }
+  .story__toc a:hover { color: var(--blue); }
+  .story__toc a.is-active { color: var(--blue); font-weight: bold; }
+  @media (max-width: 980px) { .story-wrap { display: block; padding: 0; } .story__toc { display: none; } }
+  .story { max-width: 760px; margin: 0 auto; padding: 26px 28px 60px; font-size: 14px; line-height: 1.6; }
+  .story__lead { font-size: 16px; color: #333; margin: 0 0 8px; }
+  .story__meta { font-size: 12px; color: #666; margin: 0 0 26px; padding-bottom: 16px; border-bottom: 4px solid var(--rule); }
+  .story h3 { color: var(--blue); font-size: 18px; margin: 34px 0 10px; }
+  .story h3 small { display: block; font-size: 12px; color: #888; font-weight: normal; margin-top: 2px; }
+  .story p { margin: 0 0 12px; }
+  .story ul { margin: 0 0 12px; padding-left: 22px; }
+  .story li { margin: 4px 0; }
+  .story ul.story__quotes { list-style: none; padding-left: 0; }
+  .story__quotes li { border-left: 3px solid #f5b800; padding: 4px 0 4px 14px; margin: 10px 0; font-style: italic; }
+  .story__quotes small { display: block; font-style: normal; color: #6b7280; margin-top: 2px; }
+  .story figure { margin: 18px 0 22px; }
+  .story figure a { display: block; cursor: zoom-in; border: 1px solid #ccc; background: #fff; }
+  .story figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+  .story figcaption { font-size: 12px; color: #666; margin-top: 6px; }
+  .story__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 8px; }
+  .story__grid a { aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid #ccc; cursor: zoom-in; }
+  .story__grid img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .story__slides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 8px; }
+  .story__slides a { border: 1px solid #ccc; cursor: zoom-in; display: block; }
+  .story__slides a { aspect-ratio: 1195 / 560; overflow: hidden; }
+  .story__slides img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 760px) { .story__slides { grid-template-columns: 1fr; } }
+  .story__grid--wide { grid-template-columns: repeat(3, 1fr); }
+  .story__grid--wide a { aspect-ratio: 2 / 1; }
+  .story__grid--wide img { object-position: center; }
+  .story code { font-size: 12px; background: #f2f4f8; padding: 1px 4px; border-radius: 3px; }
+  .story__note { background: #f2f4f8; border-left: 4px solid var(--rule); padding: 10px 14px; font-size: 13px; color: #444; }
+  @media (max-width: 760px) { .story__grid { grid-template-columns: repeat(2, 1fr); } .story { padding: 18px 16px 40px; } }
+
+  /* ---------- Контакты ---------- */
+  .contacts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
+  .contacts b { display: inline-block; width: 90px; font-weight: normal; color: #666; }
+
+  /* ---------- Модальное окно ---------- */
+  .mp-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
+  .mp-modal.is-open { display: block; }
+  .mp-modal__backdrop { position: absolute; inset: 0; background: rgba(10,20,50,.7); }
+  .mp-modal__box {
+    position: absolute; inset: 4vh 4vw; max-width: 1200px; margin: 0 auto; background: #fff;
+    display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  .mp-modal__head { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 2px solid var(--rule); }
+  .mp-modal__title { color: var(--blue); font-size: 16px; margin: 0; flex: 1; }
+  .mp-modal__close { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #555; }
+  .mp-modal__close:hover { color: var(--blue); }
+  .mp-tabs { display: flex; gap: 4px; padding: 10px 16px 0; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+  .mp-tab {
+    border: 1px solid #ddd; border-bottom: 0; background: #f4f6fb; padding: 7px 14px; margin-bottom: -1px;
+    font: inherit; font-size: 13px; cursor: pointer; color: #333;
+  }
+  .mp-tab[aria-selected="true"] { background: #fff; color: var(--blue); font-weight: bold; }
+  .mp-panels { flex: 1; position: relative; min-height: 0; }
+  .mp-panel { position: absolute; inset: 0; display: none; flex-direction: column; }
+  .mp-panel.is-active { display: flex; }
+  .mp-panel__note { font-size: 12px; padding: 8px 16px; color: #555; display: flex; justify-content: space-between; gap: 12px; }
+  .mp-panel__note a { white-space: nowrap; }
+  .mp-panel video { flex: 1; min-height: 0; width: 100%; background: #111; }
+  .mp-panel iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-top: 1px solid #eee; }
+
+  /* ---------- Просмотр фото (лайтбокс) ---------- */
+  [data-gallery] { cursor: zoom-in; }
+  [data-gallery]:hover img { transform: scale(1.04); }
+  [data-gallery] img { transition: transform .25s; }
+  .lb { position: fixed; inset: 0; z-index: 1100; display: none; background: rgba(8,12,24,.92); }
+  .lb.is-open { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lb__img { max-width: 92vw; max-height: 82vh; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+  .lb__cap { color: #e6e9f2; font-size: 13px; margin-top: 12px; text-align: center; max-width: 90vw; }
+  .lb__btn {
+    position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
+    width: 48px; height: 48px; border-radius: 50%; font-size: 26px; line-height: 1;
+  }
+  .lb__btn:hover { background: rgba(255,255,255,.25); }
+  .lb__close { top: 16px; right: 16px; }
+  .lb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .lb__count { position: fixed; top: 28px; left: 24px; color: #aab; font-size: 13px; }
+  .lb__btn { position: fixed; z-index: 2; }
+  .lb__img.is-zoomable { cursor: zoom-in; }
+  .lb__hint { display: block; color: #8f9ab3; font-size: 12px; margin-top: 4px; }
+  /* Режим увеличения: картинка в полный размер, окно прокручивается */
+  .lb.is-zoom { display: block; overflow: auto; }
+  .lb.is-zoom .lb__img { max-width: none; max-height: none; display: block; margin: 72px auto 16px; cursor: zoom-out; }
+  .lb.is-zoom .lb__cap { margin: 0 auto 40px; }
+
+  /* ---------- Мобильная версия ---------- */
+  @media (max-width: 760px) {
+    .page { padding: 32px 18px 60px; }
+    .sheet { margin-bottom: 0; }
+    .featured, .early { grid-template-columns: 1fr; gap: 18px; }
+    .work { grid-template-columns: 1fr; grid-template-areas: "main" "title" "body"; }
+    .work__title { margin-top: 18px; }
+    .work__main { aspect-ratio: 2 / 1; min-height: 0; }
+    .featured__item--right-aligned { text-align: left; }
+    .mp-modal__box { inset: 0; }
+    .work__thumbs { gap: 10px; }
+    .work__thumbs > * { width: auto; flex: 1 1 0; min-width: 0; }
+    .work { min-width: 0; } .work > * , .work__body { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="page">
+
+  <!-- ===== ШАПКА ===== -->
+  <header>
+    <a class="brand" href="/" aria-label="MediaPublish — на главную">
+      <img src="img/logo.png" alt="MediaPublish — успех в постоянстве!">
+    </a>
+    <nav class="lang" aria-label="Язык / Language"><span lang="ru">RU</span><a href="en/" lang="en" hreflang="en" data-lang-link>EN</a></nav>
+  </header>
+
+  <!-- ===== ВВОДНЫЙ ТЕКСТ ===== -->
+  <section class="intro">
+    <p><b>MediaPublish</b> — небольшая студия, которая работает больше двадцати лет.<br>
+       За это время менялись технологии, но не задача.</p>
+    <ul>
+      <li><b>Полиграфия и дизайн</b> — до интернет-бума</li>
+      <li><b>Веб-дизайн и разработка ПО</b> — в эпоху интернета</li>
+      <li><b>Встраиваемые системы и интерфейсы к ним</b> — в эпоху IoT и IIoT</li>
+      <li><b>ИИ-ассистенты</b> — с 2026 года</li>
+    </ul>
+    <p>Чем сложнее становится мир IT, тем важнее, чтобы человеку было просто им пользоваться. Этому мы постоянно учимся и над этим постоянно работаем.</p>
+    <p><b>Делаем сложное понятным</b> — это касается не только визуального контента, но и архитектуры и дизайна программ, которые мы создаём.</p>
+  </section>
+
+  <!-- ===== ЧТО МЫ ДЕЛАЕМ ===== -->
+  <section class="section" id="now">
+    <h2 class="section__title">Что мы делаем</h2>
+    <p class="section__lead">Быстрее всего понять, чем мы занимаемся сейчас, помогут две наши авторские работы:</p>
+    <hr class="rule">
+
+    <div class="featured">
+      <div id="router" class="featured__item featured__item--right-aligned">
+        <div class="featured__pic featured__pic--framed">
+          <img src="img/router.jpg" alt="LTE/4G-роутер с антеннами">
+        </div>
+        <h3>Прошивка для беспроводного роутера</h3>
+        <p class="meta">Авторская прошивка LTE/4G-роутера<br>на базе Linux / OpenWrt<br>
+          для ООО «Ростовский завод электроники»<br>
+          <a href="https://antoncom.github.io/rosze/certificate_2025664780_ru.pdf" target="_blank" rel="noopener">Свидетельство Роспатента<br>№ 2025664780 от 05.06.2025</a></p>
+        <ul class="links">
+          <li><a href="https://antoncom.github.io/rosze/firmware-overview.html" target="_blank" rel="noopener">Обзор прошивки ↗</a></li>
+          <li><a href="https://antoncom.github.io/rosze/rollback.html" target="_blank" rel="noopener">Откат и безопасное обновление ↗</a></li>
+        </ul>
+      </div>
+      <div id="teamtime" class="featured__item">
+        <a class="featured__pic featured__pic--cover" href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">
+          <img src="img/teamtime.jpg" alt="TeamTime — BPM малого бизнеса">
+        </a>
+        <h3>Система управления дистанционной RnD-командой</h3>
+        <div class="meta">Применяется:
+          <ul>
+            <li>MediaPublish — с 2012 г.</li>
+            <li>Отдел разработки ПО в микроэлектронике — с 2022 г.</li>
+          </ul>
+        </div>
+        <ul class="links">
+          <li><a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">Презентация TeamTime BPM ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMBEDDED ===== -->
+  <section class="section" id="embedded">
+    <h2 class="section__title">Предыдущие работы в области Embedded:</h2>
+    <hr class="rule">
+
+    <div class="works">
+      <article id="radiomost" class="work">
+        <a class="work__main work__main--light" href="img/radiomost-main.svg" data-gallery="radiomost" data-caption="Радиомост ВМ-01: что требовалось и как общее ТЗ разложено на разделы и подзадачи">
+          <img class="contain" src="img/radiomost-cover.svg" alt="Схема проекта: радиомост, прошивка, шесть разделов работ">
+        </a>
+        <div class="work__text">
+          <h3 class="work__title">Радиомост ВМ-01/02: ТЗ, сроки, цена</h3>
+          <div class="work__body">
+          <div>
+            <p class="work__meta">Производитель сетевого оборудования, Россия · 2025</p>
+            <p class="work__meta">Радиомост 5 ГГц для связи на расстоянии до 15 км. Заказчику была нужна собственная прошивка на OpenWrt: веб-интерфейс на русском, режимы точки доступа, моста, повторителя и маршрутизатора, PtP/PtMP.</p>
+            <p class="work__meta">Наша часть — декомпозиция общего ТЗ на разделы и подзадачи с трудоёмкостью, оргпроцесс в TeamTime BPM с точками согласования, договор ОКР с приложениями (ТЗ, оборудование, перечень и стоимость этапа), порядок приёмки, при которой заказчик готовит свою команду сопровождения.</p>
+            <p class="work__meta">Проект не стартовал: у заказчика изменились планы.</p>
+          </div>
+          <div class="work__thumbs">
+            <a href="img/radiomost-process.svg" data-gallery="radiomost" data-caption="Оргпроцесс в TeamTime BPM: этапы исполнителя и точки согласования заказчика">
+              <img class="contain" src="img/radiomost-process.svg" alt="Оргпроцесс проекта в TeamTime BPM">
+            </a>
+            <a href="img/radiomost-accept.svg" data-gallery="radiomost" data-caption="Приёмка этапа: код и инструкции, воспроизводимая сборка, протокол испытаний, акт">
+              <img class="contain" src="img/radiomost-accept.svg" alt="Схема приёмки результатов этапа">
+            </a>
+          </div>
+          <a class="more-link more-link--work" href="#" data-modal-open="radiomost-story">Задача, решение, ход работ →</a>
+          </div>
+        </div>
+      </article>
+      <article id="wimark" class="work">
+        <a class="work__main work__main--light" href="img/wimark-main.svg" data-gallery="wimark" data-caption="Как новая точка доступа попадает в мониторинг Wimark One: прошивка на OpenWrt, регистрация, статусы и статистика в NMS">
+          <img class="contain" src="img/wimark-cover.svg" alt="Схема: точка доступа с Wimark Firmware на OpenWrt подключается к мониторингу Wimark One">
+        </a>
+        <div class="work__text">
+          <h3 class="work__title">Wimark: прошивка точек доступа Wi-Fi для платформы мониторинга</h3>
+          <div class="work__body">
+          <div>
+            <p class="work__meta">ООО «ВайМарк Системс», резидент «Сколково», Москва · февраль 2022 — январь 2023, удалённо</p>
+            <p class="work__meta">Wimark One — российская платформа управления и мониторинга Wi-Fi сетей операторского класса. Она мультивендорная: связь с точкой доступа любого производителя даёт собственная прошивка Wimark на OpenWrt с CPE-агентом.</p>
+            <p class="work__meta">Моя часть — перенос этой прошивки на новые версии OpenWrt (19.07 → 21.02 → 22.03) и новые модели точек доступа, чтобы они появлялись в мониторинге: патчи hostapd и ubus, сборка, испытания на стенде, автопоиск контроллера по DHCP option 43.</p>
+          </div>
+          <div class="work__thumbs">
+            <a href="img/wimark-timeline.svg" data-gallery="wimark" data-caption="Год работы: версии OpenWrt, задачи и устройства">
+              <img class="contain" src="img/wimark-timeline.svg" alt="Хронология работ по версиям OpenWrt">
+            </a>
+            <a href="img/wimark-stand.jpg" data-gallery="wimark" data-caption="Испытательный стенд, февраль 2022: точка доступа, дежурный роутер, мультиметр, консоль">
+              <img src="img/wimark-stand.jpg" alt="Испытательный стенд с точкой доступа">
+            </a>
+            <a href="img/wimark-nms-aps.jpg" data-gallery="wimark" data-caption="Wimark One, раздел «Точки доступа»: точки QTECH, в том числе QWP-82, на связи с платформой (публичная документация Wimark)">
+              <img style="object-position: left top" src="img/wimark-nms-aps.jpg" alt="Список точек доступа в Wimark One">
+            </a>
+            <a hidden style="display:none" href="img/wimark-nms-aps-2.jpg" data-gallery="wimark" data-caption="Точки доступа: статус, IP, радио 2,4/5 ГГц, время подключения (публичная документация Wimark)"></a>
+            <a hidden style="display:none" href="img/wimark-nms-traffic.jpg" data-gallery="wimark" data-caption="Статистика точки доступа: входящий и исходящий трафик за сутки (публичная документация Wimark)"></a>
+            <a hidden style="display:none" href="img/wimark-nms-state.jpg" data-gallery="wimark" data-caption="Раздел «Состояние»: рекомендации, ошибки ТД, нагрузка сервера (публичная документация Wimark)"></a>
+            <a hidden style="display:none" href="img/wimark-stand-2.jpg" data-gallery="wimark" data-caption="Стенд: прошивка и первый запуск точки доступа"></a>
+          </div>
+          <a class="more-link more-link--work" href="#" data-modal-open="wimark-story">Задача, решение, ход работ →</a>
+          </div>
+        </div>
+      </article>
+      <article id="baseball" class="work">
+        <a class="work__main" href="img/baseball-fireball.jpg" data-gallery="baseball" data-caption="FireBall — пусковая установка симулятора подачи">
+          <img src="img/baseball-main.jpg" alt="Симулятор подачи FireBall: ствол и приводы">
+        </a>
+        <div class="work__text">
+          <h3 class="work__title">Симулятор подачи для бейсбола</h3>
+          <div class="work__body">
+          <div>
+            <p class="work__meta">Стартап Phoenix Baseball Systems, Пенсильвания, США · 2021–2022</p>
+            <p class="work__meta">Пневматическая пушка повторяет подачу любого питчера MLB — скорость, вращение и точку выпуска мяча — синхронно с видео питчера на экране.</p>
+            <p class="work__meta">Наша часть — архитектура ПО контроллера (Nitrogen8M, Ubuntu): ядро на C/C++, сценарии на Lua, REST API для управления с планшета; прототип движка правил на C.</p>
+          </div>
+          <div class="work__thumbs">
+            <a href="img/baseball-machine.jpg" data-gallery="baseball" data-caption="Пусковая установка: ствол, узел закрутки мяча, ресивер"><img src="img/baseball-machine.jpg" alt="Пусковая установка, вид сбоку"></a>
+            <a href="img/baseball-axes.jpg" data-gallery="baseball" data-caption="Оси управления: тангаж, крен, рыскание, скорость и ускорение закрутки"><img src="img/baseball-axes.jpg" alt="Схема осей управления механизма"></a>
+          </div>
+          </div>
+        </div>
+      </article>
+      <article id="batlink" class="work">
+        <a class="work__main" href="#" data-modal-open="batlink" data-tab="video" aria-label="Batlink: смотреть видео">
+          <img src="img/batlink-main.jpg" alt="Автодом в пустыне, связь через роутер">
+          <img class="icon-tag" src="img/camper-icon.png" alt="">
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
+        <div class="work__text">
+          <h3 class="work__title">Веб-интерфейсы для OpenWrt</h3>
+          <div class="work__body">
+          <div>
+            <p class="work__meta">BATLINK Antennentechnik, Ройтлинген, Германия · 2021</p>
+            <p class="work__meta">Frontrunner — Wi-Fi-роутер на OpenWrt для автотуристов: интернет в автодоме на кемпинге. Интерфейс предельно простой — для людей, далёких от техники.</p>
+            <p class="work__meta">Наша часть — страница подключения роутера к внешней сети Wi-Fi в LuCI по UX-макету заказчика: Lua/CBI с собственными шаблонами и JavaScript, удалённая разработка на роутере заказчика, отладочный стенд.</p>
+          </div>
+          <div class="work__thumbs">
+            <a href="#" data-modal-open="batlink" data-tab="test" aria-label="Видео: тестирование индикации">
+              <img src="img/batlink-1.jpg" alt="Роутер Batlink">
+              <span class="play-badge play-badge--sm" aria-hidden="true"></span>
+            </a>
+            <a href="img/batlink-bench.jpg" data-gallery="batlink" data-caption="Отладочный стенд: роутер, PoE-адаптер, антенны, ноутбук и мультиметр">
+              <img src="img/batlink-bench.jpg" alt="Отладочный стенд Batlink">
+            </a>
+          </div>
+          </div>
+        </div>
+      </article>
+      <article id="netping" class="work">
+        <a class="work__main" style="background: linear-gradient(#34505e, #0b2338)" href="#" data-modal-open="netping" data-tab="video" aria-label="NetPing: смотреть видео">
+          <img src="img/netping-main.jpg" alt="OpenWrt" style="object-fit: contain; object-position: center 25%">
+          <span class="band band--lg">Управление реле «Серверный шкаф»</span>
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
+        <div class="work__text">
+          <h3 class="work__title">Веб-интерфейсы для OpenWrt</h3>
+          <div class="work__body">
+          <div>
+            <p class="work__meta">NetPing east Co., Ltd., Тайбей, Тайвань · 2020–2021</p>
+            <p class="work__meta">Устройства удалённого мониторинга и управления для серверных: GSM-шлюз на OpenWrt, сервер Zabbix.</p>
+            <p class="work__meta">Наша часть — интерактивные прототипы интерфейсов, LuCI-модули управления реле с адаптерами HTTP и SNMP (связь с backend через ubus), спецификации датчиков и логических правил, плагин для Zabbix, автотесты веб-интерфейса.</p>
+          </div>
+          <div class="work__thumbs">
+            <a class="dark" href="#" data-modal-open="netping" data-tab="inputs" aria-label="Макет: цифровые линии ввода">
+              <img class="contain" src="img/netping-1.jpg" alt="">
+              <span class="band band--sm">Цифровые<br>линии ввода</span>
+            </a>
+            <a class="dark" href="#" data-modal-open="netping" data-tab="logic" aria-label="Макет: логические правила">
+              <img class="contain" src="img/netping-1.jpg" alt="">
+              <span class="band band--sm">Логические<br>правила</span>
+            </a>
+          </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== РАННИЕ РАБОТЫ ===== -->
+  <section class="section" id="early">
+    <h2 class="section__title">Несколько ранних работ: дизайн, веб-разработка, полиграфия, видео</h2>
+    <hr class="rule">
+
+    <div class="early-list">
+      <article id="advokat" class="early">
+        <div class="early__pics">
+          <a href="img/advokat-s1-balance.jpg" data-gallery="advokat" data-caption="«Законы общества по своей сути — есть частный случай законов природы. Сохраняя равновесие, достигаем победы!»"><img src="img/advokat-s1-balance.jpg" alt="Слайд «Равновесие»"></a>
+          <a href="img/advokat-s2-clock.jpg" data-gallery="advokat" data-caption="«Время истощает ожидающих. Зная, что делать, — действуйте без промедления!»"><img src="img/advokat-s2-clock.jpg" alt="Слайд «Время истощает ожидающих»"></a>
+          <a href="img/advokat-about.jpg" data-gallery="advokat" data-caption="«Об адвокате»: слоган, статистика дел, лицензии и примеры из практики"><img style="object-position: top" src="img/advokat-about.jpg" alt="Страница «Об адвокате»"></a>
+          <a href="img/advokat-practice.jpg" data-gallery="advokat" data-caption="«Практика»: дела по годам с инфографикой и фильтром по обстоятельствам"><img style="object-position: top" src="img/advokat-practice.jpg" alt="Страница «Практика»"></a>
+          <a href="img/advokat-services.jpg" data-gallery="advokat" data-caption="«Услуги»: перечень услуг по видам споров"><img style="object-position: top" src="img/advokat-services.jpg" alt="Страница «Услуги»"><span class="more-badge"></span></a>
+          <a hidden href="img/advokat-contacts.jpg" data-gallery="advokat" data-caption="«Контакты»: адрес, панорама здания и схема проезда"></a>
+          <a hidden href="img/advokat-mobile.png" data-gallery="advokat" data-caption="Мобильная версия"></a>
+          <a class="more-link" href="#" data-modal-open="advokat-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт-визитка адвоката</h3>
+          <p class="early__text">Адвокат Е. В. Смирнова, Москва · 2019–2021</p>
+          <p class="early__text">Концепция, слоганы и тексты, авторские иллюстрации (вместе с художником), мобильная версия. Раздел «Практика» — дела по годам с инфографикой по материалам судебных решений; блог с автоматическим оглавлением.</p>
+          <p class="early__text">После запуска — сопровождение: SSL, публикации, продвижение. Сайт вышел на 1-е место в Яндексе по запросу «адвокат смирнова».</p>
+          <p class="early__text">Python (Falcon REST API), Tokyo Tyrant, nginx</p>
+        </div>
+      </article>
+      <article id="voskresenie" class="early">
+        <div class="early__pics">
+          <a href="img/vs-table.jpg" data-gallery="vs" data-caption="Молодёжный форум «Вперёд и вверх!», 14 марта 2018: бойцы отряда показывают «Карту воспоминаний» Главе Марий Эл А.А. Евстифееву на сенсорном столе (фото: МарГУ)"><img src="img/vs-table.jpg" alt="Карта воспоминаний на сенсорном столе"></a>
+          <a href="img/vs-mm2.jpg" data-gallery="vs" data-caption="«Карта воспоминаний»: 3D-вид Мурманского направления и карточка бойца — годы жизни, место выбытия, воспоминания, данные архива"><img src="img/vs-mm2.jpg" alt="Карточка бойца на 3D-карте"></a>
+          <a href="img/vs-combat.jpg" data-gallery="vs" data-caption="Карта боевых действий у Чёртова перевала, 8–24 сентября 1941: рельеф построен по данным высот SRTM, с хронологией по дням"><img src="img/vs-combat.jpg" alt="Карта боевых действий"></a>
+          <a href="img/vs-mm1.jpg" data-gallery="vs" data-caption="«Карта воспоминаний»: районы гибели и список красноармейцев — уроженцев Марий Эл"><img src="img/vs-mm1.jpg" alt="Карта воспоминаний, общий вид"></a>
+          <a href="img/vs-about.jpg" data-gallery="vs" data-caption="Сайт отряда: страница «Об отряде»"><img style="object-position: top" src="img/vs-about.jpg" alt="Страница «Об отряде»"><span class="more-badge"></span></a>
+          <a hidden href="img/vs-mm1a.jpg" data-gallery="vs" data-caption="«Карта воспоминаний»: список бойцов по району Мурманск — Титовка"></a>
+          <a hidden href="img/vs-mm3.jpg" data-gallery="vs" data-caption="Данные архива: именной список безвозвратных потерь с выделенной строкой бойца"></a>
+          <a hidden href="img/vs-mm4.jpg" data-gallery="vs" data-caption="Фотография из семейного архива в карточке бойца"></a>
+          <a hidden href="img/vs-gis.jpg" data-gallery="vs" data-caption="Как получился рельеф: растр высот SRTM → изолинии в QGIS → карта в Xara Designer"></a>
+          <a hidden href="img/vs-zap.jpg" data-gallery="vs" data-caption="Проект «Заполярье: география мужества»: суть и ход проекта, ссылки на карты"></a>
+          <a hidden href="img/vs-exped.jpg" data-gallery="vs" data-caption="«Экспедиция «Заполярье»»: районы поиска на топографической карте"></a>
+          <a hidden href="img/vs-what.jpg" data-gallery="vs" data-caption="Сайт отряда: направления работы"></a>
+          <a hidden href="img/vs-toc.jpg" data-gallery="vs" data-caption="Оглавление сайта: новости, проекты, карты, 3D-туры для Google Earth, видео"></a>
+          <a class="more-link" href="#" data-modal-open="voskresenie-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт и «Карта воспоминаний» СПО «Воскресение»</h3>
+          <p class="early__text">Студенческий поисковый отряд «Воскресение» Марийского государственного университета, Йошкар-Ола · 2017–2018</p>
+          <p class="early__text">Сайт отряда и интерактивная «Карта воспоминаний» о бойцах — уроженцах Марий Эл, погибших в Заполярье в 1941 году: карточки с архивными документами, карта боевых действий с рельефом по данным GIS, 3D-туры для Google Earth. В 2018 году карту показали Главе республики на молодёжном форуме.</p>
+          <p class="early__text">Xara Web Designer Pro, QGIS, данные SRTM и OpenStreetMap</p>
+        </div>
+      </article>
+      <article id="avtoshkola-luch" class="early">
+        <div class="early__pics">
+          <a href="img/luch-home.jpg" data-gallery="luch" data-caption="Главная страница, 2014: свёрстана в Xara Designer Pro свободно, как полиграфия"><img style="object-position: top" src="img/luch-home.jpg" alt="Главная страница сайта автошколы «Луч»"></a>
+          <a href="img/luch-album.jpg" data-gallery="luch" data-caption="«Фотоальбом»: снимки, приколотые к доске, и галерея"><img style="object-position: top" src="img/luch-album.jpg" alt="Страница «Фотоальбом»"></a>
+          <a href="img/luch-logo.jpg" data-gallery="luch" data-caption="Логотип: открытая книга, страница которой становится дорогой; цвета светофора"><img style="object-fit: contain; background: #fff" src="img/luch-logo.jpg" alt="Логотип автошколы «Луч»"></a>
+          <a href="img/luch-pedals.jpg" data-gallery="luch" data-caption="Дополнительная услуга: установка блока педалей для инструктора по патенту директора автошколы"><img style="object-position: top" src="img/luch-pedals.jpg" alt="Страница о блоке дополнительных педалей"></a>
+          <a href="img/luch-structure.jpg" data-gallery="luch" data-caption="Раздел «Сведения»: структура и органы управления по приказу Рособрнадзора № 785 (имена скрыты)"><img style="object-position: top" src="img/luch-structure.jpg" alt="Страница «Структура и органы управления»"></a>
+          <a class="more-link" href="#" data-modal-open="avtoshkola-luch-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт автошколы «Луч»</h3>
+          <p class="early__text">Автошкола «Луч», Йошкар-Ола · 2013–2016</p>
+          <p class="early__text">Сайт для учебного заведения с обязательными сведениями по требованиям Рособрнадзора, страницей об инструкторских педалях и онлайн-тренажёром ПДД. В 2014 году — редизайн по собственной инициативе: новый логотип и свободная вёрстка в духе полиграфии.</p>
+          <p class="early__text">Joomla 2.5 → Xara Designer Pro, Яндекс-поиск по сайту</p>
+        </div>
+      </article>
+      <article id="doroga-dobra" class="early">
+        <div class="early__pics">
+          <a href="img/dd-home.jpg" data-gallery="dd" data-caption="Главная страница DorogaDobra.ru: карта регионов России со всплывающим окном — герб, столица, число участников, мультфильм о регионе"><img style="object-position: top" src="img/dd-home.jpg" alt="Главная страница сайта «Дорога Добра»"></a>
+          <a href="img/dd-mult-1.jpg" data-gallery="dd" data-caption="Кадр мультфильма серии «Мульти-Россия» (студия «Пилот», «Аэроплан») — такие ролики открываются с карты по каждому региону"><img src="img/dd-mult-1.jpg" alt="Кадр мультфильма «Мульти-Россия»"></a>
+          <a href="img/dd-map-final-sketch.jpg" data-gallery="dd" data-caption="Эскиз карты для главной, октябрь 2011: физическая карта России с наложенной сеткой регионов"><img src="img/dd-map-final-sketch.jpg" alt="Эскиз карты регионов"></a>
+          <a href="img/dd-present-1.jpg" data-gallery="dd" data-caption="Презентация мульти-экспедиции «Вместе мы — одна страна», август 2011"><img src="img/dd-present-1.jpg" alt="Титульный слайд презентации"></a>
+          <a href="img/dd-leaflet-2.jpg" data-gallery="dd" data-caption="Листовка А5 для рассылки по школам: комплект участника мульти-экспедиции"><img style="object-position: top" src="img/dd-leaflet-2.jpg" alt="Листовка А5"><span class="more-badge"></span></a>
+          <a hidden href="img/dd-mult-2.jpg" data-gallery="dd" data-caption="Кадр мультфильма серии «Мульти-Россия»"></a>
+          <a hidden href="img/dd-present-2.jpg" data-gallery="dd" data-caption="Слайд презентации с первым демо-сайтом: временная карта на Google Maps, август 2011"></a>
+          <a hidden href="img/dd-map-sketch.jpg" data-gallery="dd" data-caption="Как складывалась карта: карта регионов заказчика, физическая карта, эскиз-совмещение"></a>
+          <a hidden href="img/dd-leaflet-1.jpg" data-gallery="dd" data-caption="Листовка А5, лицевая сторона: стихи В.А. Дергунова о флаге России"></a>
+          <a hidden href="img/dd-howto.jpg" data-gallery="dd" data-caption="«Как стать участником», 2013: три шага и комплекты атрибутики для трёх содружеств"></a>
+          <a class="more-link" href="#" data-modal-open="doroga-dobra-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт мульти-экспедиции «Дорога Добра»</h3>
+          <p class="early__text">Всероссийский детский интернет-проект «Вместе мы — одна страна!», Йошкар-Ола · 2011–2013</p>
+          <p class="early__text">Сайт, где школьные классы со всей России знакомятся и дружат: интерактивная карта регионов с мультфильмами «Мульти-Россия», страницы классов и стена сообщений, заказ комплектов атрибутики. Презентация, листовки, сертификаты — и два года поддержки.</p>
+          <p class="early__text">Joomla 1.5, JomSocial, Ecwid</p>
+        </div>
+      </article>
+      <article id="evrika" class="early">
+        <div class="early__pics">
+          <a href="img/evrika-main.jpg" data-gallery="evrika" data-caption="Главная страница после редизайна 2012–2013 годов: слайд-шоу с «аккордеоном», форма бронирования, отзывы гостей"><img style="object-position: top" src="img/evrika-main.jpg" alt="Главная страница сайта гостиницы «Эврика»"></a>
+          <a href="img/evrika-rooms.jpg" data-gallery="evrika" data-caption="«Номера и цены»: категории номеров, цена за сутки и кнопка «Забронировать»"><img style="object-position: top" src="img/evrika-rooms.jpg" alt="Страница «Номера и цены»"></a>
+          <a href="img/evrika-2008.jpg" data-gallery="evrika" data-caption="Версия 2008 года на Joomla — после аудита и переноса со старой CMS"><img style="object-position: top" src="img/evrika-2008.jpg" alt="Версия сайта 2008 года"></a>
+          <a href="img/evrika-sketch-colors.jpg" data-gallery="evrika" data-caption="Редизайн 2012: варианты цветовой схемы меню и кнопки «Бронирование»"><img style="object-position: top" src="img/evrika-sketch-colors.jpg" alt="Эскизы редизайна"></a>
+          <a href="img/evrika-adverteffect.jpg" data-gallery="evrika" data-caption="Учёт заявок с сайта: доход по рекламным источникам, 2011"><img style="object-position: top" src="img/evrika-adverteffect.jpg" alt="Отчёт «Доход от источников»"><span class="more-badge"></span></a>
+          <a hidden href="img/evrika-2008-conf.jpg" data-gallery="evrika" data-caption="Версия 2008 года: страница «Конференц-зал»"></a>
+          <a hidden href="img/evrika-2008-map.jpg" data-gallery="evrika" data-caption="Версия 2008 года: карта города с расположением гостиницы"></a>
+          <a hidden href="img/evrika-sketch-green.jpg" data-gallery="evrika" data-caption="Редизайн 2012: один из первых эскизов главной страницы"></a>
+          <a class="more-link" href="#" data-modal-open="evrika-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт гостиницы «Эврика»</h3>
+          <p class="early__text">Гостиница «Эврика», Йошкар-Ола · 2008–2021</p>
+          <p class="early__text">Аудит прежнего сайта и перенос на Joomla, версии на английском и финском, регистрация в международных системах бронирования, учёт заявок по рекламным источникам. В 2012 году — редизайн с адаптивной вёрсткой.</p>
+          <p class="early__text">Тринадцать лет сопровождения и продвижения силами команды «Медиа Паблиш». Сайт работает до сих пор: <a href="http://evrikahotel.ru/" target="_blank" rel="noopener">evrikahotel.ru ↗</a></p>
+          <p class="early__text">PHP, Joomla 1.5 → 2.5, MySQL, jQuery</p>
+        </div>
+      </article>
+      <article id="beeline" class="early">
+        <div class="early__pics">
+          <a href="img/bee-mlm-home.jpg" data-gallery="bee" data-caption="mlm.beeline.ru — агентская MLM-сеть «Билайн», главная страница, 2011"><img style="object-position: top" src="img/bee-mlm-home.jpg" alt="Главная страница mlm.beeline.ru"></a>
+          <a href="img/bee-mlm-agents.jpg" data-gallery="bee" data-caption="Личный кабинет агентства: список агентов, субагенты, отгруженные и подключённые номера (личные данные скрыты)"><img style="object-position: left top" src="img/bee-mlm-agents.jpg" alt="Список агентов"></a>
+          <a href="img/bee-mlm-traffic.jpg" data-gallery="bee" data-caption="Эскиз: загрузка отчёта по трафику и уведомления агентствам о начисленных комиссионных"><img style="object-position: left top" src="img/bee-mlm-traffic.jpg" alt="Загрузка отчёта по трафику"></a>
+          <a href="img/bee-blogger-about.jpg" data-gallery="bee" data-caption="Blogger.Beeline.ru, 2016: промо-коды для блогеров и продавцов, вознаграждение за каждую активацию"><img style="object-position: top" src="img/bee-blogger-about.jpg" alt="Blogger.Beeline.ru — о проекте"></a>
+          <a href="img/bee-dealers-usecases.jpg" data-gallery="bee" data-caption="SMS-акция «Дилеры»: варианты использования для сотрудника абонентской службы, 2008"><img style="object-position: top" src="img/bee-dealers-usecases.jpg" alt="Диаграмма вариантов использования"><span class="more-badge"></span></a>
+          <a hidden href="img/bee-mlm-commissions.jpg" data-gallery="bee" data-caption="Комиссионные агентам по уровням сети: 15 / 10 / 5 % (личные данные и суммы скрыты)"></a>
+          <a hidden href="img/bee-mlm-sim.jpg" data-gallery="bee" data-caption="Учёт продаж SIM: активированные SIM-карты по дилерам и точкам продаж, 2012 (данные скрыты)"></a>
+          <a hidden href="img/bee-mlm-letter.jpg" data-gallery="bee" data-caption="Ежемесячное email-уведомление о начисленных комиссионных"></a>
+          <a hidden href="img/bee-mlm-proto.jpg" data-gallery="bee" data-caption="Прототип личного кабинета агента «Мои комиссионные», февраль 2011"></a>
+          <a hidden href="img/bee-blogger-auth.jpg" data-gallery="bee" data-caption="Blogger.Beeline.ru: вход через соцсети, адаптивная вёрстка после аудита юзабилити"></a>
+          <a hidden href="img/bee-blogger-actions.jpg" data-gallery="bee" data-caption="Blogger.Beeline.ru: справочник менеджера — промо-акции"></a>
+          <a class="more-link" href="#" data-modal-open="beeline-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">«Билайн»: SMS-акции для дилеров, MLM-сеть агентов, Blogger.Beeline</h3>
+          <p class="early__text">ОАО «ВымпелКом»: региональные филиалы — субподряд ALT Linux, с 2008 года — прямой договор с Санкт-Петербургским филиалом · до 2016</p>
+          <p class="early__text">Восемь лет работы с «Билайн»: SMS-акции поощрения дилеров на коротких номерах — в филиалах от Ростова-на-Дону до Новосибирска, Барнаула и Норильска, сайт агентской MLM-сети mlm.beeline.ru с личными кабинетами и расчётом комиссионных по трафику абонентов, сервис промо-кодов для блогеров и продавцов Blogger.Beeline.ru. Проектирование, разработка, аудит безопасности, поддержка.</p>
+          <p class="early__text">PHP, MySQL, SMS-шлюзы на коротких номерах, голосовое меню UIVR</p>
+        </div>
+      </article>
+      <article id="chudo-koni" class="early">
+        <div class="early__pics">
+          <a href="img/ck-home.jpg" data-gallery="ck" data-caption="«Журнал событий» — главная страница сайта, 2009"><img style="object-position: top" src="img/ck-home.jpg" alt="Главная страница сайта «Чудо-Кони»"></a>
+          <a href="img/ck-calendar.jpg" data-gallery="ck" data-caption="Календарь-домик: фотографии сняты в комплексе или с его спортсменами"><img src="img/ck-calendar.jpg" alt="Страница календаря «Чудо-Кони»"></a>
+          <a href="img/ck-encyclopedia.jpg" data-gallery="ck" data-caption="«Энциклопедия Чудо-Кони»: породы, история, интересные факты"><img style="object-position: top" src="img/ck-encyclopedia.jpg" alt="Статья энциклопедии"></a>
+          <a href="img/ck-mousepad.jpg" data-gallery="ck" data-caption="Коврик для мыши: портреты немецких верховых пони комплекса"><img src="img/ck-mousepad.jpg" alt="Коврик для мыши"></a>
+          <a href="img/ck-bpmn-redesign.jpg" data-gallery="ck" data-caption="Проект редизайна 2012: оргпроцесс в TeamTime BPM — дорожки заказчика, проектировщика, дизайнера, верстальщика, программиста, тестировщика"><img src="img/ck-bpmn-redesign.jpg" alt="Оргпроцесс редизайна в TeamTime BPM"><span class="more-badge"></span></a>
+          <a hidden href="img/ck-logo.jpg" data-gallery="ck" data-caption="Логотип комплекса — кованый рисунок с его ворот; мы перевели его в вектор для полиграфии"></a>
+          <a hidden href="img/ck-booklet-1.jpg" data-gallery="ck" data-caption="Буклет к новогоднему представлению «В гостях у сказки»: программа и схема проезда"></a>
+          <a hidden href="img/ck-booklet-2.jpg" data-gallery="ck" data-caption="Буклет: о комплексе, спортивные направления, услуги"></a>
+          <a hidden href="img/ck-diploma.jpg" data-gallery="ck" data-caption="Дипломы для конкура и манежной езды"></a>
+          <a hidden href="img/ck-tshirts.jpg" data-gallery="ck" data-caption="Футболки для посетителей"></a>
+          <a hidden href="img/ck-sitemap.jpg" data-gallery="ck" data-caption="Проект редизайна 2012: карта сайта"></a>
+          <a class="more-link" href="#" data-modal-open="chudo-koni-story">Задача, решение, ход работ →</a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Сайт и полиграфия ДКСК «Чудо-Кони»</h3>
+          <p class="early__text">Детский конноспортивный комплекс «Чудо-Кони», Марий Эл · 2008–2013</p>
+          <p class="early__text">Сайт для детей и взрослых: журнал событий, спортсмены и результаты соревнований, энциклопедия о лошадях, фото- и видеотека, форум. Видеосъёмка соревнований и занятий, музыка к представлениям. Готовый логотип комплекса перевели в вектор и построили на нём фирменный стиль и полиграфию: календари, буклеты, дипломы, сувениры.</p>
+          <p class="early__text">Joomla, PHP, MySQL, видеомонтаж</p>
+        </div>
+      </article>
+      <article id="epenza" class="early">
+        <div class="early__pics">
+          <a href="#" data-modal-open="epenza" aria-label="Е-Пенза: смотреть видеодемонстрацию">
+            <img src="img/epenza-loading.jpg" alt="Е-Пенза: экран загрузки">
+            <span class="play-badge play-badge--sm" aria-hidden="true"></span>
+          </a>
+          <a href="img/epenza-home.jpg" data-gallery="epenza" data-caption="Вся Пенза: общий вид плана-схемы"><img src="img/epenza-home.jpg" alt="Общий вид карты Пензы"></a>
+          <a href="img/epenza-map.jpg" data-gallery="epenza" data-caption="Крупный масштаб: дома, улицы, значки банков, выноска объекта"><img src="img/epenza-map.jpg" alt="Карта в крупном масштабе"></a>
+          <a href="img/epenza-object.jpg" data-gallery="epenza" data-caption="Панель «Информация об объекте»: фото, адрес, телефон"><img src="img/epenza-object.jpg" alt="Панель информации об объекте"></a>
+          <a href="img/epenza-search-1.jpg" data-gallery="epenza" data-caption="Поиск объектов: тип, улица, номер дома"><img src="img/epenza-search-1.jpg" alt="Поиск объектов"><span class="more-badge"></span></a>
+          <a hidden href="img/epenza-search-2.jpg" data-gallery="epenza" data-caption="Выбор улицы из списка (около 800 улиц)"></a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">Е-Пенза: интерактивная карта города</h3>
+          <p class="early__text">Веб-студия Пензенской области · 2008</p>
+          <p class="early__text">План-схема на Flash: ~26 тысяч домов, ~800 улиц, поиск объектов и адресов, панель объекта с фотографиями, рекламный «монитор». Карта нарезана на фрагменты и подгружается по частям, но движется и масштабируется так, будто загружена целиком.</p>
+          <p class="early__text">ActionScript, PHP, MySQL, XML</p>
+        </div>
+      </article>
+      <article id="vitrina" class="early">
+        <div class="early__pics">
+          <a href="#" data-modal-open="vitrina" aria-label="«Витрина»: смотреть видеодемонстрацию">
+            <img src="img/vitrina-1.jpg" alt="«Витрина»: заставка и предзагрузчик">
+            <span class="play-badge play-badge--sm" aria-hidden="true"></span>
+          </a>
+          <a href="img/vitrina-2.jpg" data-gallery="vitrina" data-caption="Весь город: общий вид карты-схемы со стендами"><img src="img/vitrina-9.png" alt="Логотип «Витрины»: билборд у дороги"></a>
+          <a href="img/vitrina-7.jpg" data-gallery="vitrina" data-caption="Центр города: стенды и группы объектов — рынки, культурные центры, кинотеатры"><img src="img/vitrina-7.jpg" alt="Карта центра со стендами"></a>
+          <a href="img/vitrina-8.jpg" data-gallery="vitrina" data-caption="Крупный масштаб: выноска «Стенд № 003» и кнопка «Инфо»"><img src="img/vitrina-8.jpg" alt="Выноска стенда на карте"></a>
+          <a href="img/vitrina-5.jpg" data-gallery="vitrina" data-caption="«Информация о стенде»: фото стенда, расположение, статус улицы, ближайшие объекты"><img src="img/vitrina-5.jpg" alt="Информация о стенде"><span class="more-badge"></span></a>
+          <a hidden href="img/vitrina-6.jpg" data-gallery="vitrina" data-caption="Фотографии окрестностей стенда и число объектов на улице"></a>
+          <a hidden href="img/vitrina-3.jpg" data-gallery="vitrina" data-caption="Район вокзала: стенды, ж/д вокзал и автовокзал"></a>
+          <a hidden href="img/vitrina-4.jpg" data-gallery="vitrina" data-caption="Набережная Малой Кокшаги: выноска «Стенд № 015»"></a>
+        </div>
+        <div class="early__body">
+          <h3 class="early__title">«Витрина»: интерактивная карта рекламных стендов</h3>
+          <p class="early__text">Рекламное агентство «Витрина», Йошкар-Ола · 2004</p>
+          <p class="early__text">Онлайн-карта билбордов города для рекламодателей: где стоят стенды, какие объекты рядом, фото стенда и вида с улицы. Задолго до Яндекс- и Google-карт. Графика, сборка, frontend и backend — одними руками.</p>
+          <p class="early__text">ActionScript, PHP, MySQL</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== КОНТАКТЫ ===== -->
+  <section class="section" id="contacts">
+    <h2 class="section__title">Как с нами связаться</h2>
+    <hr class="rule">
+    <ul class="contacts">
+      <li><b>E-mail</b> <a href="mailto:amigoalt@gmail.com">amigoalt@gmail.com</a></li>
+      <li><b>Telegram</b> <a href="https://t.me/antongavrilyuk">@antongavrilyuk</a></li>
+      <li><b>GitHub</b> <a href="https://github.com/antoncom">github.com/antoncom</a></li>
+    </ul>
+  </section>
+</div>
+</div><!-- /.sheet -->
+
+<!-- ===== МОДАЛЬНОЕ ОКНО NETPING ===== -->
+<div class="mp-modal" id="modal-netping" role="dialog" aria-modal="true" aria-labelledby="modal-netping-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-netping-title">NetPing — веб-интерфейсы для OpenWrt</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-tabs" role="tablist">
+      <button class="mp-tab" role="tab" aria-selected="true"  data-tab="video">1. Видеодемонстрация</button>
+      <button class="mp-tab" role="tab" aria-selected="false" data-tab="inputs">2. Цифровые линии ввода</button>
+      <button class="mp-tab" role="tab" aria-selected="false" data-tab="logic">3. Логические правила</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel is-active" data-panel="video">
+        <div class="mp-panel__note"><span>Управление реле «Серверный шкаф»: настройка автоматических уведомлений, условия и расписание отправки.</span></div>
+        <video controls preload="none" poster="video/netping-demo-poster.jpg">
+          <source src="video/netping-demo.mp4" type="video/mp4">
+        </video>
+      </section>
+      <section class="mp-panel" data-panel="inputs">
+        <div class="mp-panel__note">
+          <span>Интерактивный макет страницы настройки цифровых линий ввода (v3.2).</span>
+          <a href="https://antoncom.github.io/netping_luci_digital_inputs/v3.2/" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+        </div>
+        <iframe data-src="https://antoncom.github.io/netping_luci_digital_inputs/v3.2/" title="Макет: цифровые линии ввода NetPing"></iframe>
+      </section>
+      <section class="mp-panel" data-panel="logic">
+        <div class="mp-panel__note">
+          <span>Интерактивный макет страницы настройки логических правил: сценарии «если — то» для реле, датчиков и переменных.</span>
+          <a href="https://antoncom.github.io/netping_logic_rules/index.htm" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+        </div>
+        <iframe data-src="https://antoncom.github.io/netping_logic_rules/index.htm" title="Макет: логические правила NetPing"></iframe>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО BATLINK ===== -->
+<div class="mp-modal" id="modal-batlink" role="dialog" aria-modal="true" aria-labelledby="modal-batlink-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-batlink-title">Batlink Frontrunner — подключение к внешней сети Wi-Fi</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-tabs" role="tablist">
+      <button class="mp-tab" role="tab" aria-selected="true"  data-tab="video">1. Страница настройки Wi-Fi</button>
+      <button class="mp-tab" role="tab" aria-selected="false" data-tab="test">2. Тестирование на стенде</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel is-active" data-panel="video">
+        <div class="mp-panel__note">
+          <span>Видеодемонстрация готовой страницы настройки в LuCI.</span>
+          <a href="https://www.youtube.com/watch?v=HyxPDCEZz78" target="_blank" rel="noopener">Открыть на YouTube ↗</a>
+        </div>
+        <iframe class="yt" data-src="https://www.youtube-nocookie.com/embed/HyxPDCEZz78?autoplay=1&rel=0" title="Batlink Frontrunner: видеодемонстрация" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </section>
+      <section class="mp-panel" data-panel="test">
+        <div class="mp-panel__note"><span>Проверка индикации роутера на отладочном стенде.</span></div>
+        <video controls preload="none" poster="video/batlink-test-poster.jpg">
+          <source src="video/batlink-test.mp4" type="video/mp4">
+        </video>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО Е-ПЕНЗА ===== -->
+<div class="mp-modal" id="modal-epenza" role="dialog" aria-modal="true" aria-labelledby="modal-epenza-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-epenza-title">Е-Пенза: интерактивная карта города</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel is-active" data-panel="video">
+        <div class="mp-panel__note"><span>Демонстрация: поиск, значки, просмотр объекта с фотографиями. Записано в 2026 году: сохранившиеся файлы проекта запущены в эмуляторе Flash (Ruffle).</span></div>
+        <video controls preload="none" poster="video/epenza-demo-poster.jpg">
+          <source src="video/epenza-demo.mp4" type="video/mp4">
+        </video>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО «ВИТРИНА» ===== -->
+<div class="mp-modal" id="modal-vitrina" role="dialog" aria-modal="true" aria-labelledby="modal-vitrina-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-vitrina-title">«Витрина»: интерактивная карта рекламных стендов</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel is-active" data-panel="video">
+        <div class="mp-panel__note"><span>Демонстрация: перемещение и масштаб, группы объектов, информация о стенде. Записано в 2026 году: сохранившиеся файлы проекта запущены в эмуляторе Flash (Ruffle).</span></div>
+        <video controls preload="none" poster="video/vitrina-demo-poster.jpg">
+          <source src="video/vitrina-demo.mp4" type="video/mp4">
+        </video>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: САЙТ АДВОКАТА ===== -->
+<div class="mp-modal" id="modal-advokat-story" role="dialog" aria-modal="true" aria-labelledby="modal-advokat-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-advokat-story-title">Сайт-визитка адвоката: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Личный сайт адвоката, который рассказывает о практике языком клиента, а не юриста, — и почти не требует от адвоката времени на обновление.</p>
+          <p class="story__meta">Адвокат Е. В. Смирнова, Москва · март 2019 — январь 2021 · разработка, дизайн, тексты, сопровождение</p>
+
+          <h3>Задача</h3>
+          <p>У адвоката — многолетняя практика, но нет времени ни на сайт, ни на соцсети. Нужен сайт, который:</p>
+          <ul>
+            <li>понятно показывает специализацию и реальные результаты дел;</li>
+            <li>вызывает доверие у человека, который впервые ищет адвоката;</li>
+            <li>обновляется без участия самого адвоката — или с минимальным.</li>
+          </ul>
+
+          <h3>Анализ <small>март 2019</small></h3>
+          <p>Первым делом разделили страницы на два вида. <b>Постоянные</b> — «Главная», «Об адвокате», «Услуги», «Контакты» — меняются редко, их правит программист. <b>Живые</b> — «Практика», блог, новости — пополняются регулярно, и для них нужен простой способ публикации.</p>
+          <p>Проверили на прототипе смелую идею: использовать сообщество ВКонтакте как админ-панель — вики-страница, созданная в сообществе, автоматически попадает в базу сайта. Facebook и Instagram от интеграции отказались: новые аккаунты там часто блокируют, а это риск потерять контент и подписчиков.</p>
+          <p>Для раздела «Практика» взяли открытые судебные решения. Уголовную практику (133 дела) на сайт не вынесли: сайт рассчитан на гражданско-правовые услуги.</p>
+
+          <h3>Дизайн <small>июнь — июль 2019</small></h3>
+          <p>Каждой странице — своя метафора: адвокат держит равновесие на шаре («Сохраняя равновесие, достигаем победы»), смотрит в подзорную трубу с лестницы над облаками, ведёт клиента над лабиринтом дел, мостит ключом пропасть между «проблемой» и «решением». По эскизам художник-иллюстратор перерисовал сюжеты в авторскую векторную графику.</p>
+          <div class="story__grid">
+            <a href="img/advokat-about.jpg" data-gallery="advokat-story" data-caption="Эскиз «Об адвокате»"><img src="img/advokat-about.jpg" alt="Эскиз «Об адвокате»"></a>
+            <a href="img/advokat-services.jpg" data-gallery="advokat-story" data-caption="Эскиз «Услуги»"><img src="img/advokat-services.jpg" alt="Эскиз «Услуги»"></a>
+            <a href="img/advokat-practice.jpg" data-gallery="advokat-story" data-caption="Эскиз «Практика»: статистика дел по годам"><img src="img/advokat-practice.jpg" alt="Эскиз «Практика»"></a>
+            <a href="img/advokat-contacts.jpg" data-gallery="advokat-story" data-caption="Эскиз «Контакты»"><img src="img/advokat-contacts.jpg" alt="Эскиз «Контакты»"></a>
+          </div>
+          <p>Эскизы собраны в Xara Designer и опубликованы как кликабельные прототипы: заказчик листал страницы, а не рассматривал картинки.</p>
+          <h3>Арт-дирекшн <small>работа с художником-иллюстратором</small></h3>
+          <p>Иллюстрации рисовал профессиональный художник — дистанционно, без единой личной встречи. Обсуждение художественных замыслов велось не по принципу «нравится — не нравится», а по существу: какую мысль несёт образ, как он связан со слоганом страницы и что в нём увидит посетитель. Каждая правка сопровождалась доводом.</p>
+          <p>Говорят, о вкусах не спорят. Это верно, пока спор идёт о вкусе. Когда за графическим решением стоит довод, спорить можно — и тогда спор помогает, а не мешает. Для сайта адвоката, чья профессия — доказывать, такой способ работы оказался особенно уместным.</p>
+
+          <h3>Слоганы</h3>
+          <p>Каждый слайд — две строки. Первая — мысль о праве как части жизни: о равновесии, времени, опыте, свободе. Вторая, красным, — практический вывод для клиента. Иллюстрация соединяет их в один образ.</p>
+          <div class="story__slides">
+            <a href="img/advokat-s5-chess.jpg" data-gallery="advokat-story" data-caption="Главная: «Веские аргументы в защиту ваших интересов»"><img src="img/advokat-s5-chess.jpg" alt="Слайд главной страницы"></a>
+            <a href="img/advokat-s1-balance.jpg" data-gallery="advokat-story" data-caption="Об адвокате: «Законы общества по своей сути — есть частный случай законов природы. Сохраняя равновесие, достигаем победы!»"><img src="img/advokat-s1-balance.jpg" alt="Слайд «Об адвокате»"></a>
+            <a href="img/advokat-s6-key.jpg" data-gallery="advokat-story" data-caption="Услуги: «Многолетний опыт адвокатуры — ключевое преимущество. Пусть это работает для Вас!»"><img src="img/advokat-s6-key.jpg" alt="Слайд «Услуги»"></a>
+            <a href="img/advokat-s4-maze.jpg" data-gallery="advokat-story" data-caption="Практика: «Хороший обзор достигается с опытом. Точка зрения эксперта незаменима для принятия решения!»"><img src="img/advokat-s4-maze.jpg" alt="Слайд «Практика»"></a>
+            <a href="img/advokat-s2-clock.jpg" data-gallery="advokat-story" data-caption="«Время истощает ожидающих. Зная, что делать, — действуйте без промедления!»"><img src="img/advokat-s2-clock.jpg" alt="Слайд с часами"></a>
+            <a href="img/advokat-s7-ladder.jpg" data-gallery="advokat-story" data-caption="Контакты: «В каждом параграфе — степень вашей свободы! Сумейте этим воспользоваться!»"><img src="img/advokat-s7-ladder.jpg" alt="Слайд «Контакты»"></a>
+          </div>
+          <p class="story__note">Раздел «Практика» задуман как инфографика: дела за год, доля дел с отягчающими обстоятельствами и без, по каждому делу — максимальное наказание по статье и итоговое решение суда. Так клиент видит не обещания, а результат.</p>
+          <figure>
+            <a href="img/advokat-s3-practice.jpg" data-gallery="advokat-story" data-caption="Инфографика «Практики»: дела за год с отягчающими обстоятельствами и без"><img src="img/advokat-s3-practice.jpg" alt="Инфографика раздела «Практика»"></a>
+            <figcaption>Шапка «Практики»: диаграмма подготовлена в SVG, чтобы оживить её на D3.js — по клику на год меняются цифры и сектора.</figcaption>
+          </figure>
+          <h3>Робот-помощник <small>прототип</small></h3>
+          <p>В поисках «изюминки» сайта появилась идея робота-помощника: он знакомится с посетителем, предлагает выбрать тему — наследство, жильё, семья, дети, застройщики — и просит коротко описать проблему. Так адвокат получает уже разобранное обращение, а клиент — ответ на частые вопросы без ожидания.</p>
+          <figure>
+            <a href="img/advokat-robot.jpg" data-gallery="advokat-story" data-caption="Прототип робота-помощника поверх страницы «Об адвокате»"><img src="img/advokat-robot.jpg" alt="Прототип робота-помощника"></a>
+            <figcaption>Кликабельный прототип диалога (Xara Designer).</figcaption>
+          </figure>
+
+          <h3>Программная часть <small>осень 2019</small></h3>
+          <p>Сайт состоит из двух частей. <b>Внешняя</b> написана на Svelte и Sapper: страницы собираются на сервере, поэтому их хорошо видят поисковики, а сайт работает как приложение (PWA). Сервер по типу устройства сразу отдаёт нужную вёрстку: на компьютере — «лист» с иллюстрациями, на телефоне — мобильный интерфейс на Framework7 с боковым меню. Для редактора есть закрытая страница с визуальным markdown-редактором TOAST UI.</p>
+          <figure>
+            <a href="img/advokat-arch.svg" data-gallery="advokat-story" data-caption="Архитектура сайта"><img src="img/advokat-arch.svg" alt="Архитектура сайта" style="max-width: 420px; margin: 0 auto"></a>
+            <figcaption>Архитектура: по исходному коду frontend и backend.</figcaption>
+          </figure>
+          <p><b>Внутренняя часть</b> — собственный REST API, через который сайт получает тексты. Прототип собрали на Django REST Framework, а для рабочей версии выбрали более лёгкий Falcon. Статьи хранятся в исходной разметке (markdown или wiki) вместе с готовым HTML, помечаются тегами; редактор входит по токену. Развёртывание на сервер — одной командой (Fabric).</p>
+          <figure>
+            <a href="img/advokat-db.svg" data-gallery="advokat-story" data-caption="Модель данных API: сущности и связи между ними"><img src="img/advokat-db.svg" alt="Граф модели данных API сайта"></a>
+            <figcaption>Модель данных статей блога — по исходному коду прототипа на Django REST Framework.</figcaption>
+          </figure>
+          <p>Для судебных дел обычной таблицы оказалось мало: у решения много разнородных признаков — дата, суд, статья и её часть, максимальное наказание, отягчающие обстоятельства, итог. Поэтому решения хранятся как граф по модели RDF: каждый факт — это триплет «субъект — предикат — объект». Модель сначала отработали на графовой СУБД OrientDB, а в рабочую версию взяли лёгкое NoSQL-хранилище Tokyo Tyrant и собственный модуль Hexastore на Python.</p>
+          <figure>
+            <a href="img/advokat-practice-graph.svg" data-gallery="advokat-story" data-caption="Судебное решение как граф триплетов"><img src="img/advokat-practice-graph.svg" alt="Граф судебного решения"></a>
+            <figcaption>Судебное решение как граф: от узла решения расходятся связи-предикаты к его признакам. Исходный словарь предикатов не сохранился, поэтому, кроме dated, связи подписаны по-русски для наглядности.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/advokat-practice-model.svg" data-gallery="advokat-story" data-caption="Модель данных «Практики» по UML-схеме"><img src="img/advokat-practice-model.svg" alt="Модель данных «Практики»" style="max-width: 560px; margin: 0 auto"></a>
+            <figcaption>Модель данных по сохранившейся UML-схеме (декабрь 2019): решение — это ресурс, его признаки описаны тегами, теги собраны в аспекты и могут вкладываться друг в друга, у тега бывают типизированные атрибуты. Пояснения по-русски добавлены для читателя. Все схемы на этой странице построены на языке DOT.</figcaption>
+          </figure>
+          <p><b>Хранение.</b> Каждый триплет записывается шесть раз — под всеми перестановками субъекта, предиката и объекта. Так любой вопрос к графу, что бы в нём ни было известно, сводится к поиску по началу ключа.</p>
+          <figure>
+            <a href="img/advokat-hexastore.svg" data-gallery="advokat-story" data-caption="Один триплет — шесть ключей в Tokyo Tyrant"><img src="img/advokat-hexastore.svg" alt="Шесть ключей одного триплета" style="max-width: 600px; margin: 0 auto"></a>
+            <figcaption>Ключи формирует метод <code>keys_for_values</code>; выделен ключ, по которому ищутся решения по дате.</figcaption>
+          </figure>
+          <p><b>Обход.</b> Запрос задаётся набором шаблонов с переменными. Первый шаблон находит кандидатов поиском по префиксу ключа, следующие проверяют уже найденные решения, и результаты пересекаются. Так строятся фильтры «Практики» — например, по году и наличию отягчающих обстоятельств.</p>
+          <figure>
+            <a href="img/advokat-search.svg" data-gallery="advokat-story" data-caption="Поиск по шаблонам с переменной X"><img src="img/advokat-search.svg" alt="Схема поиска по графу" style="max-width: 440px; margin: 0 auto"></a>
+            <figcaption>Метод <code>search</code>: переменная X связывает шаблоны между собой.</figcaption>
+          </figure>
+          <p>Перед запуском сервер прошёл нагрузочный тест в 10 тысяч запросов; следом добавили кэширование в nginx и SMS-оповещение о нехватке памяти.</p>
+
+          <h3>Запуск и продвижение <small>декабрь 2019 — 2020</small></h3>
+          <ul>
+            <li>Январь 2020 — Яндекс проиндексировал сайт: 3-е место по запросу «адвокат смирнова» по всей России.</li>
+            <li>Март 2020 — в выдаче появились описание и быстрые ссылки «Контакты», «Прайс-лист»; Google тоже проиндексировал сайт.</li>
+            <li>Апрель 2020 — 1-е место в Яндексе: максимум, возможный при нескольких адвокатах-однофамильцах. Установлен SSL-сертификат.</li>
+            <li>Ежемесячно — дело в «Практику» и статья в блог. В решениях размечены сущности (суд, судья, стороны), длинные статьи получают автоматическое оглавление.</li>
+            <li>Осень 2020 — профиль адвоката в Яндекс.Услугах: первые заявки от клиентов.</li>
+          </ul>
+          <figure>
+            <a href="img/advokat-yandex.png" data-gallery="advokat-story" data-caption="Яндекс, 2020: сайт первый в выдаче, с описанием и быстрыми ссылками"><img src="img/advokat-yandex.png" alt="Сайт на первом месте в Яндексе"></a>
+            <figcaption>Выдача Яндекса, 2020 год.</figcaption>
+          </figure>
+
+          <h3>Как велась работа</h3>
+          <p>Каждая задача — в системе <a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">TeamTime BPM ↗</a>: с учётом времени, снимками экрана и ссылками на код. Раз в неделю, а после запуска раз в месяц, заказчик получал отчёт — что сделано, сколько времени ушло и что дальше. Технические подробности оставались в отчёте, в письме — только суть.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: РАДИОМОСТ ===== -->
+<div class="mp-modal" id="modal-radiomost-story" role="dialog" aria-modal="true" aria-labelledby="modal-radiomost-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-radiomost-story-title">Радиомост ВМ-01/02: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Как общие пожелания заказчика превратились в план работ с подзадачами, нормо-часами, сроком и ценой — такой, который можно подписать и потом принять по пунктам.</p>
+          <p class="story__meta">Производитель сетевого оборудования, Россия · январь — август 2025 · анализ ТЗ, планирование, договор, консультирование</p>
+
+          <h3>Задача</h3>
+          <p>У заказчика было готовое устройство — радиомост 5 ГГц на чипсете Qualcomm QCA9563 + QCA9886 — с заводской прошивкой на устаревшей версии OpenWrt (LEDE). Исходных кодов не было: прошивку передали только в виде образа, а прежний подрядчик дорабатывать её не собирался.</p>
+          <p>Заказчик хотел свою прошивку. Требования он сформулировал сам, в общем ТЗ:</p>
+          <ul>
+            <li>собрать прошивку на OpenWrt стандартными средствами (make menuconfig);</li>
+            <li>режимы моста и точки доступа, а если получится — повторителя и маршрутизатора;</li>
+            <li>веб-интерфейс на русском: загрузка процессора и памяти, трафик, мастер настройки;</li>
+            <li>скрытая сеть и служебная админ-сеть, которая включается на несколько минут после старта;</li>
+            <li>режимы «точка — точка» (PtP) и «точка — многоточка» (PtMP);</li>
+            <li>инструкции, по которым инженеры заказчика смогут сами собирать и прошивать устройство;</li>
+            <li>дополнительно — проверить, можно ли поднять мощность передатчика с 1 до 1,5–2 Вт.</li>
+          </ul>
+
+          <h3>Декомпозиция <small>январь 2025</small></h3>
+          <p>Общее ТЗ разложено на шесть разделов, а каждый раздел — на подзадачи с трудоёмкостью. Порядок разделов выбран так, чтобы самые неопределённые вопросы решались первыми и стоили дешевле всего.</p>
+          <ul>
+            <li><b>Изыскания</b> отвечают на вопрос «возможно ли это вообще на этом железе»: соберётся ли OpenWrt, работают ли режимы, управляется ли мощность.</li>
+            <li><b>Демо</b> показывает всё, что OpenWrt даёт «из коробки», — до того, как тратить деньги на собственный интерфейс.</li>
+            <li><b>UI/UX и Front-End</b> — развилка: собственные страницы делаются, только если стандартного интерфейса заказчику окажется мало.</li>
+            <li><b>Back-End и документация</b> закрывают то, чего в OpenWrt нет: переключение PtP/PtMP, временную админ-сеть, инструкции для инженеров.</li>
+          </ul>
+          <figure>
+            <a href="img/radiomost-main.svg" data-gallery="radiomost-story" data-caption="Общее ТЗ → шесть разделов → подзадачи с трудоёмкостью"><img src="img/radiomost-main.svg" alt="Схема декомпозиции ТЗ"></a>
+            <figcaption>Шесть разделов и их трудоёмкость. Пунктиром — разделы, которые выполняются только по решению заказчика. Всего около 15 недель.</figcaption>
+          </figure>
+
+          <h3>Оргпроцесс <small>TeamTime BPM</small></h3>
+          <p>План работ нарисован как процесс в TeamTime BPM: две дорожки — заказчик и исполнитель — и точки, где проект останавливается до подписи заказчика. После первых двух разделов заказчик подписывает акт и протокол испытаний и решает, нужны ли собственные страницы интерфейса. От ответа зависит, пойдёт ли проект через дизайн и Front-End или сразу к Back-End.</p>
+          <figure>
+            <a href="img/radiomost-process.svg" data-gallery="radiomost-story" data-caption="Оргпроцесс ВМ-01.1: дорожки заказчика и исполнителя, февраль — май 2025"><img src="img/radiomost-process.svg" alt="Оргпроцесс проекта в TeamTime BPM"></a>
+            <figcaption>Оргпроцесс в TeamTime BPM. Каждый блок исполнителя — раздел из декомпозиции, каждый конверт — документ на подпись заказчику. Схема перерисована по <a href="img/radiomost-process.png" data-gallery="radiomost-story" data-caption="Исходный снимок экрана TeamTime BPM">снимку экрана TeamTime BPM</a>, чтобы подписи читались при увеличении.</figcaption>
+          </figure>
+
+          <h3>Договор и первый этап <small>февраль 2025</small></h3>
+          <p>К договору на опытно-конструкторскую работу подготовлены приложения: общее ТЗ, комплект оборудования, которое заказчик передаёт исполнителю, перечень и стоимость работ этапа, образец протокола испытаний.</p>
+          <table>
+            <thead><tr><th>Перечень работ этапа № 1</th><th class="num">нормо-часы</th></tr></thead>
+            <tbody>
+              <tr class="sec"><td colspan="2">Технические изыскания</td></tr>
+              <tr><td>Собрать прошивку под OpenWrt версии не ниже 19.07.5</td><td class="num">60</td></tr>
+              <tr><td>Убедиться в работоспособности режима мостов AP — Bridge</td><td class="num">30</td></tr>
+              <tr><td>Выявить дополнительные режимы повторителя и маршрутизатора</td><td class="num">30</td></tr>
+              <tr><td>Проверить возможность создать скрытую Wi-Fi-сеть</td><td class="num">6</td></tr>
+              <tr><td>Проверить возможность управлять мощностью (1000 мВт, 1,5–2 Вт)</td><td class="num">6</td></tr>
+              <tr class="sec"><td colspan="2">Демонстрация минимально работающей версии прошивки</td></tr>
+              <tr><td>Стандартный веб-интерфейс OpenWrt (LuCI) на русском языке</td><td class="num">3</td></tr>
+              <tr><td>Мониторинг процессора, памяти и трафика стандартными средствами LuCI</td><td class="num">3</td></tr>
+              <tr><td>Страницы настройки моста, точки доступа, повторителя, маршрутизатора</td><td class="num">3</td></tr>
+              <tr><td>Настройка скрытой Wi-Fi-сети</td><td class="num">3</td></tr>
+              <tr><td>Настройка раздачи трафика по Ethernet и Wi-Fi</td><td class="num">3</td></tr>
+            </tbody>
+            <tfoot><tr><td>Всего</td><td class="num">147</td></tr></tfoot>
+          </table>
+          <p>Срок этапа — 8 недель с момента, когда исполнитель получит опытный образец; оплата — аванс 50 % и 50 % после подписания акта. Перечень несколько раз уточняли вместе с заказчиком:</p>
+          <ul>
+            <li>формулировки «убедиться…» руководству заказчика казались странными — часть пунктов переписали в «настроить» и «продемонстрировать»;</li>
+            <li>по просьбе юриста «этапы» превратились в «задания», а в приложение добавили общую сумму и материальную ответственность за опытные образцы;</li>
+            <li>чтобы работа шла быстрее, исполнитель попросил два опытных образца — себе и помощнику.</li>
+          </ul>
+
+          <h3>Лицензия</h3>
+          <p>OpenWrt распространяется под GPLv2, поэтому прошивка на его основе тоже остаётся под GPLv2. Это обсудили до подписания: юрист заказчика подтвердила, что лицензия не мешает ни доработке, ни регистрации ПО. Для исполнителя было важно, что его собственные модули, например движок правил Applogic, остаются открытыми и их можно использовать в других проектах.</p>
+
+          <h3>Без принципиальной схемы платы</h3>
+          <p>Схемы платы у заказчика не было, а без неё неясно, как описать периферию в device tree. Исследование заводской прошивки показало:</p>
+          <ul>
+            <li>заводская прошивка собрана на ядре Linux 4.4, где нет драйвера Ethernet-PHY Motorcomm YT8531, — он появился только в ядре 6.2. Отсюда три варианта: ветка OpenWrt 24.10, перенос драйвера в стабильную ветку или универсальный драйвер PHY;</li>
+            <li>светодиоды и кнопку сброса нашли тестовым скриптом, перебирая линии GPIO; карту разделов флеш-памяти сняли с консоли загрузки через UART;</li>
+            <li>поэтому опытным образцом лучше брать устройство с заводской прошивкой: из работающей системы о периферии можно узнать многое без осциллографа и схемы.</li>
+          </ul>
+          <p>Эту работу — «исследовать плату и добавить возможность собирать OpenWrt под неё» — включили в первый пункт этапа.</p>
+
+          <h3>Что даст первый этап</h3>
+          <p>Перед подписанием заказчик попросил объяснить, что он получит на руки после первого этапа. Ответ: всё, что OpenWrt умеет без серьёзной доработки, — русифицированный веб-интерфейс, настройку сетевых режимов и брендирование. Для брендирования подготовлены эскизы: имя устройства в шапке и подвале интерфейса, сведения о прошивке, имя Wi-Fi-сети, приветствие в консоли. Новые задачи следующих этапов — по мере необходимости: PtP/PtMP можно сделать стандартными средствами OpenWrt, а для простой настройки — отдельную страницу.</p>
+
+          <h3>Приёмка результатов</h3>
+          <p>Чтобы после разработки прошивка не осталась «голым» кодом, приёмка построена так, чтобы у заказчика сложилась своя группа сопровождения. По каждой задаче исполнитель сдаёт код и инструкции для инженеров; сотрудник заказчика воспроизводит сборку по инструкциям, испытывает прошивку и заполняет протокол. Доступ к задачам в системе учёта он получает ещё до конца этапа — чтобы проверять инструкции по ходу работ.</p>
+          <figure>
+            <a href="img/radiomost-accept.svg" data-gallery="radiomost-story" data-caption="Приёмка этапа: код и инструкции, воспроизводимая сборка, протокол, акт"><img src="img/radiomost-accept.svg" alt="Схема приёмки результатов этапа" style="max-width: 460px; margin: 0 auto"></a>
+            <figcaption>Приёмка этапа. Группа приёмки со временем становится техподдержкой продукта.</figcaption>
+          </figure>
+
+          <h3>Пауза и второй заход <small>март — август 2025</small></h3>
+          <p>В марте подписание остановилось: судьба проекта зависела от решений, которые от заказчика не зависели. Летом заказчик вернулся — уже с другим устройством (ВМ-02). К этому времени у исполнителя был плотный график, и вместо разработки он предложил другую роль: подготовить команду самого заказчика.</p>
+          <ul>
+            <li><b>Предложение «Воспроизводимый процесс подготовки кадров на производстве»</b>: дистанционный формат, отбор в три этапа (знакомство, стажировка, трудоустройство), прогрессивная оплата — пока новичок больше учится, чем работает, — и корпоративная культура по модели «максимальное уважение при максимальной требовательности», с TeamTime BPM как инструментом.</li>
+            <li><b>Консультации разработчику заказчика.</b> Собеседование, обзор того, с чем предстоит работать в OpenWrt: Front-End и Back-End, шина ubus, конфигурация UCI, серверный API на Lua, клиентский API LuCI на JavaScript. Первые учебные задания: конспект основ OOA/OOD/OOP, учебная задача на Lua в стиле OpenWrt, скриншоты и скринкасты для дистанционных отчётов, положения о коллективной работе.</li>
+            <li><b>Роли в команде</b>: разработчик, руководитель проекта на стороне заказчика и консультант. Руководителю — выделить из общего ТЗ опции продукта, расставить приоритеты, составить задания по декомпозированным задачам, вести план на месяц, наладить документирование решений и сопровождать разработчика как тимлид.</li>
+          </ul>
+
+          <h3>Чем закончилось</h3>
+          <p>Заказчик дважды надолго пропадал, и после второго раза диалог не возобновлялся. Проект не стартовал, но остался готовый пример того, как общее ТЗ превращается в подписываемый план. И вывод: если проект зависит от внешних решений, работать по нему стоит на полной предоплате каждого этапа.</p>
+
+          <h3>Как велась работа</h3>
+          <p>Каждый шаг — составленный документ, ответ заказчику, правка договора — записан в <a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">TeamTime BPM ↗</a> ежедневным рапортом с учётом времени и снимками переписки. Поэтому через год историю проекта удалось восстановить по дням.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ГОСТИНИЦА «ЭВРИКА» ===== -->
+<div class="mp-modal" id="modal-evrika-story" role="dialog" aria-modal="true" aria-labelledby="modal-evrika-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-evrika-story-title">Сайт гостиницы «Эврика»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Тринадцать лет с одной гостиницей: от аудита чужого сайта до редизайна, международных систем бронирования и отчётов о том, какая реклама приносит гостей.</p>
+          <p class="story__meta">Гостиница «Эврика», Йошкар-Ола · сентябрь 2008 — 2021 · аудит, разработка, дизайн, продвижение, сопровождение</p>
+
+          <h3>Задача <small>сентябрь 2008</small></h3>
+          <p>Сайт гостиницы сделала другая студия на малоизвестной LightSoft CMS. Гостинице нужен был собственный веб-мастер: сопровождать сайт, обновлять цены и привлекать гостей через интернет. Работа началась с того, что пришлось вернуть гостинице доступ к её же домену и файлам сайта.</p>
+
+          <h3>Аудит <small>сентябрь 2008</small></h3>
+          <p>Прежде чем что-то менять, сайт сравнили с сайтами сильнейших конкурентов города — «Вирджинии», «Фараона», «Йошкар-Олы» и «Людовико Моро». Получилось шесть отчётов: позиции в поисковиках, присутствие в каталогах, цены, запросы, возможности CMS — и заключение с оценками.</p>
+          <table>
+            <thead><tr><th>Что оценивали</th><th class="num">оценка</th></tr></thead>
+            <tbody>
+              <tr><td>Доступность: находится ли сайт без знания названия гостиницы</td><td class="num">4,5</td></tr>
+              <tr><td>Ссылочная конкурентность по сравнению с лидерами</td><td class="num">4</td></tr>
+              <tr><td>Эффективность сайта: логика, скорость, фото, тексты, оформление</td><td class="num">3,8</td></tr>
+              <tr><td>Полнота и привлекательность сведений о гостинице в каталогах</td><td class="num">2,75</td></tr>
+            </tbody>
+          </table>
+          <p>Главный вывод был не про технику. Конкуренты забирают своих гостей: «Фараон» — любителей ночной жизни, «Вирджиния» — иностранцев, для которых у неё есть английская версия и отзывы известных гостей. Небольшой «Эврике» предложили своё место: тишина, домашний уют и гости из-за рубежа, с которыми сайт должен «заговорить» на их языке. Отсюда план: обновить фото и тексты, перестроить сайт, перевести его и зарегистрировать гостиницу в каталогах.</p>
+
+          <h3>Перенос на Joomla <small>октябрь 2008</small></h3>
+          <p>Сайт перенесли со старой системы на Joomla, обновили оформление, свёрстали страницы, разместили фотографии и слайд-шоу — около 120 часов работы. Эта версия прожила четыре года: номера и цены, сауны, кафе, конференц-зал, карта города с расположением гостиницы, гостевая книга и новости.</p>
+          <div class="story__grid story__grid--wide">
+            <a href="img/evrika-2008.jpg" data-gallery="evrika-story" data-caption="Версия 2008 года: главная страница"><img src="img/evrika-2008.jpg" alt="Главная страница 2008 года"></a>
+            <a href="img/evrika-2008-conf.jpg" data-gallery="evrika-story" data-caption="Версия 2008 года: «Конференц-зал»"><img src="img/evrika-2008-conf.jpg" alt="Страница «Конференц-зал»"></a>
+            <a href="img/evrika-2008-map.jpg" data-gallery="evrika-story" data-caption="Версия 2008 года: карта города"><img src="img/evrika-2008-map.jpg" alt="Карта города"></a>
+          </div>
+
+          <h3>Продвижение и иностранные гости <small>2010 — 2011</small></h3>
+          <ul>
+            <li><b>Ежемесячные отчёты о продвижении</b> — в личном кабинете гостиницы: позиции сайта, внешние ссылки, сравнение с конкурентами. Когда по отчётам стало видно, откуда у одного из конкурентов «весомые» ссылки, этим опытом воспользовались и для «Эврики».</li>
+            <li><b>Английская и финская версии сайта.</b> Финская — для гостей из финно-угорских стран, которые часто бывают в Марий Эл.</li>
+            <li><b>Международные системы бронирования.</b> Гостиницу зарегистрировали на англоязычных площадках — Venere и Expedia, Booking.com, Agoda, trivago и других: анкета, фотографии, переписка с менеджерами. Дальше команда вела там цены и закрывала продажи на даты, когда номеров не было.</li>
+            <li><b>Переписка на английском</b> с площадками и гостями — вплоть до разбора претензий.</li>
+          </ul>
+
+          <h3>Какая реклама приносит гостей <small>июнь 2011</small></h3>
+          <p>Гостиница платила за рекламу в нескольких местах, но не знала, что из этого работает. Для Joomla написали собственный компонент: каждая заявка на бронирование с сайта запоминает, откуда пришёл гость, — из поиска Яндекса или Google, с Яндекс-Карт, из каталога гостиниц. В личном кабинете администратор видит заявки и отчёт «Доход от источников»: сколько денег принесла каждая площадка.</p>
+          <figure>
+            <a href="img/evrika-adverteffect.jpg" data-gallery="evrika-story" data-caption="Отчёт «Доход от источников»: диаграмма и заявки с источником каждой"><img src="img/evrika-adverteffect.jpg" alt="Отчёт «Доход от источников»" style="max-width: 520px; margin: 0 auto"></a>
+            <figcaption>Отчёт «Доход от источников» в личном кабинете гостиницы, 2011 год. Заявки с личными данными гостей на сайт портфолио не вынесены.</figcaption>
+          </figure>
+
+          <h3>Редизайн <small>2012</small></h3>
+          <p>Поводов было три: разработчики Joomla прекратили поддержку старой версии, сайт не открывался нормально на телефонах, а конкуренты обновили свои сайты. Коммерческое предложение построили как сравнение: что уже есть у конкурентов и чего нет у «Эврики».</p>
+          <table>
+            <thead><tr><th>Возможность</th><th>Стоун</th><th>Вирджиния</th><th>Эврика</th></tr></thead>
+            <tbody>
+              <tr><td>Адаптивный дизайн для телефонов и планшетов</td><td>нет</td><td>нет</td><td>нет</td></tr>
+              <tr><td>Калькулятор бронирования с завтраками и услугами</td><td>есть</td><td>есть</td><td>нет</td></tr>
+              <tr><td>SMS-подтверждение бронирования</td><td>есть</td><td>нет</td><td>нет</td></tr>
+              <tr><td>Счёт для юридических лиц по анкете</td><td>есть</td><td>нет</td><td>нет</td></tr>
+              <tr><td>Электронные платежи</td><td>есть</td><td>нет</td><td>нет</td></tr>
+              <tr><td>Ваучер о бронировании</td><td>есть</td><td>есть</td><td>нет</td></tr>
+              <tr><td>3D-панорама номеров</td><td>есть</td><td>нет</td><td>нет</td></tr>
+              <tr><td>Накопительные скидки</td><td>есть</td><td>нет</td><td>нет</td></tr>
+            </tbody>
+          </table>
+          <p>Адаптивного дизайна не было ни у кого — его и сделали главным преимуществом. Когда у гостиницы появилось желание перейти на «1С-Битрикс», команда подготовила служебную записку: бронированием всё равно занимается внешняя система TravelLine, поэтому интеграция с 1С не нужна, а Битрикс добавит стоимость лицензии, продление обновлений и переобучение персонала. Гостиница осталась на Joomla.</p>
+          <p>Дальше — по шагам: карта сайта и новая структура, прототипы главной страницы и интерфейса бронирования, затем эскизы. Каждый вариант показывали заказчику и просили выбрать направление, прежде чем рисовать остальные страницы.</p>
+          <div class="story__grid">
+            <a href="img/evrika-sketch-green.jpg" data-gallery="evrika-story" data-caption="Один из первых эскизов главной страницы"><img src="img/evrika-sketch-green.jpg" alt="Эскиз главной: зелёный вариант"></a>
+            <a href="img/evrika-sketch-blue.jpg" data-gallery="evrika-story" data-caption="Эскиз с меню под логотипом и слайд-шоу-«аккордеоном»"><img src="img/evrika-sketch-blue.jpg" alt="Эскиз главной: синий вариант"></a>
+            <a href="img/evrika-sketch-colors.jpg" data-gallery="evrika-story" data-caption="Варианты цвета меню и кнопки «Бронирование»"><img src="img/evrika-sketch-colors.jpg" alt="Варианты цветовой схемы"></a>
+            <a href="img/evrika-sketch-guestbook.jpg" data-gallery="evrika-story" data-caption="Эскиз страницы «Гостевая книга» с отзывами и благодарностями"><img src="img/evrika-sketch-guestbook.jpg" alt="Эскиз гостевой книги"></a>
+          </div>
+          <figure>
+            <a href="img/evrika-sketch-buttons.jpg" data-gallery="evrika-story" data-caption="Плавающие кнопки «Бронировать» и «Задать вопрос»: открывают форму поверх страницы"><img src="img/evrika-sketch-buttons.jpg" alt="Эскиз плавающих кнопок бронирования"></a>
+            <figcaption>Один из вариантов кнопок «Бронировать» и «Задать вопрос»: они плавают у края страницы и открывают форму поверх неё.</figcaption>
+          </figure>
+          <p>Параллельно сайт перевели на Joomla 2.5 и собрали демо-версию сразу на трёх языках — русском, английском и финском, — где заказчик видел работу до запуска. На время работ сайт переехал на отдельный сервер.</p>
+          <figure>
+            <a href="img/evrika-main.jpg" data-gallery="evrika-story" data-caption="Главная страница после редизайна"><img src="img/evrika-main.jpg" alt="Главная страница после редизайна"></a>
+            <figcaption>Итог редизайна: слайд-шоу с раскрывающимися описаниями, бронирование в шапке, отзывы гостей в «облачке», погода в подвале.</figcaption>
+          </figure>
+
+          <h3>Сопровождение <small>2013 — 2021</small></h3>
+          <ul>
+            <li>Цены, прайс-листы, новости, фотографии и страницы на трёх языках; политика конфиденциальности в каждом языковом разделе.</li>
+            <li>Модуль онлайн-бронирования TravelLine и настройка почты, чтобы письма системы бронирования не попадали в спам.</li>
+            <li>Виртуальный тур по гостинице: архив в полтора гигабайта развернули прямо на хостинге, освободив для него место.</li>
+            <li>Аудит конкуренции 2015 года: 12 гостиниц города, их сайты, соцсети, каталоги, карты и реклама — с выводами и рекомендациями. «Эврика» тогда была первой по запросу «гостиницы в Йошкар-Оле».</li>
+            <li>Расчёт рекламы в Яндексе и Google, предложения по SEO и анализ конкурентов к встречам с руководством.</li>
+          </ul>
+          <figure>
+            <a href="img/evrika-2015-positions.jpg" data-gallery="evrika-story" data-caption="Аудит конкуренции, 2015: позиции гостиниц по запросу «гостиницы в Йошкар-Оле»"><img src="img/evrika-2015-positions.jpg" alt="Позиции гостиниц в поисковых системах"></a>
+            <figcaption>Страница из аудита конкуренции 2015 года: «Эврика» — №1 по запросу «гостиницы в Йошкар-Оле».</figcaption>
+          </figure>
+
+          <h3>Команда</h3>
+          <p>Над сайтом в разные годы работала команда «Медиа Паблиш»: Т. Смышляева — продвижение, каталоги и отчёты; А. Корюкин — серверы, резервное копирование и переписка на английском; Р. Семёнов — программирование на Joomla; О. Семенова — вёрстка; В. Иванов — администрирование и модули; А. Алексеев — дизайнер, работал удалённо: прототипы и эскизы редизайна 2012 года.</p>
+
+          <h3>Как велась работа</h3>
+          <p>Каждая просьба гостиницы становилась заданием в «Задачнике Медиа Паблиш» — предшественнике <a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">TeamTime BPM ↗</a>. У задания был один формат: «Дано», «Требуется», «Инструкции», план часов и исполнитель. Гостиница получала уведомление о каждой работе на её сайте и могла посмотреть рапорты сотрудников, а раз в месяц — акт и счёт по фактическим часам.</p>
+          <p>Сайт работает до сих пор почти в том виде, в каком его выпустили после редизайна: <a href="http://evrikahotel.ru/" target="_blank" rel="noopener">evrikahotel.ru ↗</a></p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: АВТОШКОЛА «ЛУЧ» ===== -->
+<div class="mp-modal" id="modal-avtoshkola-luch-story" role="dialog" aria-modal="true" aria-labelledby="modal-luch-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-luch-story-title">Сайт автошколы «Луч»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Сайт для автошколы, которую проверяют как учебное заведение: обязательные сведения по закону, документы, педагоги — и при этом лицо школы для будущих учеников.</p>
+          <p class="story__meta">Автошкола «Луч», Йошкар-Ола · апрель 2013 — 2016 · разработка, дизайн, сопровождение</p>
+
+          <h3>Задача <small>апрель 2013</small></h3>
+          <p>Автошколе нужен был сайт с двумя аудиториями. Будущим ученикам — цены, условия обучения, преподаватели и мастера, фотографии классов и автодрома. Проверяющим органам — сведения, которые закон требует от образовательной организации: дата создания, структура, педагоги с образованием и квалификацией, материальная база, лицензия, порядок платных услуг и образец договора.</p>
+          <p>Отдельно — страница о дополнительной услуге: установке на автомобиль блока педалей для инструктора с гидравлическим приводом, на который у директора автошколы есть патент.</p>
+
+          <h3>Первая версия <small>апрель 2013</small></h3>
+          <p>Работа началась с запроса: какие страницы нужны и какие документы обязательны. По постановлению составили список из восьми пунктов сведений и попросили автошколу подготовить материалы. Дальше — три недели:</p>
+          <ul>
+            <li>домен luch.pro и хостинг, зарегистрированные на саму автошколу;</li>
+            <li>Joomla 2.5 с адаптивным шаблоном — сайт сразу проверили на телефонах и в разных браузерах;</li>
+            <li>страницы обучения и цен, теоретических и практических занятий, материальной базы, коллектива, фотогалерея, карта проезда, защита формы от спама;</li>
+            <li>«ПДД-задачник» — онлайн-тренажёр с экзаменационными билетами.</li>
+          </ul>
+          <p>Каждое задание выдавалось в «Задачнике» в одном формате: «Дано», «Требуется», «Инструкции», план часов, исполнитель. Автошкола получала уведомление о каждой работе на своём сайте. Вёрстку делала О. Семенова. По итогам — акт и пояснительная записка: адрес админ-панели, состав страниц, браузеры, где сайт проверен.</p>
+
+          <h3>Новые требования <small>2014</small></h3>
+          <p>29 мая 2014 года Рособрнадзор издал приказ № 785 с новыми требованиями к сайтам образовательных организаций: отдельный раздел «Сведения» с одиннадцатью подразделами, от структуры и органов управления до финансово-хозяйственной деятельности. Автошкола попросила привести сайт в соответствие.</p>
+
+          <h3>Редизайн по своей инициативе <small>сентябрь 2014</small></h3>
+          <p>Вместе с разделом «Сведения» автошкола получила предложение, о котором не просила: полностью обновлённый сайт, сделанный за счёт исполнителя. Его выложили на демо-адрес — если понравится, им можно заменить старый. Понравился.</p>
+          <ul>
+            <li><b>Логотип.</b> Открытая книга, страница которой превращается в серую дорогу. Цвета страниц — красный, жёлтый и зелёный, как у светофора.</li>
+            <li><b>Xara Designer Pro.</b> Сайт нарисован и свёрстан в графическом редакторе, который сразу публикует страницы в веб. Это позволило верстать в духе полиграфии — свободной композицией, а не по прямоугольной html-сетке: фотографии «приколоты» к доске, оргструктура нарисована как схема.</li>
+            <li><b>Раздел «Сведения»</b> — все одиннадцать подразделов, с пометками красным там, где автошколе нужно было прислать материалы.</li>
+          </ul>
+          <div class="story__grid">
+            <a href="img/luch-home.jpg" data-gallery="luch-story" data-caption="Главная страница"><img src="img/luch-home.jpg" alt="Главная страница"></a>
+            <a href="img/luch-album.jpg" data-gallery="luch-story" data-caption="«Фотоальбом»: доска с приколотыми фотографиями"><img src="img/luch-album.jpg" alt="Фотоальбом"></a>
+            <a href="img/luch-pedals.jpg" data-gallery="luch-story" data-caption="«Установка блока дополнительных педалей»"><img src="img/luch-pedals.jpg" alt="Страница о педалях"></a>
+            <a href="img/luch-structure.jpg" data-gallery="luch-story" data-caption="«Структура и органы управления» (имена скрыты)"><img src="img/luch-structure.jpg" alt="Структура и органы управления"></a>
+          </div>
+
+          <h3>Сверх просьбы</h3>
+          <ul>
+            <li><b>Поиск по сайту</b> на движке Яндекса — чтобы проверяющий быстро находил нужный документ. С синонимами: на запрос «автодром» поиск покажет страницы про «закрытую учебную площадку».</li>
+            <li><b>Карта сайта</b> и значок поиска на каждой странице.</li>
+            <li><b>Официальные адреса</b> director@ и zam@ на домене автошколы вместо личных ящиков — солиднее и защищает от спама.</li>
+            <li><b>Персональные данные.</b> Номера дипломов и свидетельств сотрудников со страницы педагогов убрали.</li>
+            <li><b>Страница «Отзывы, жалобы и предложения»</b> в разделе «Сведения».</li>
+            <li><b>Постоянное объявление о наборе</b> без дат — чтобы не обновлять сайт перед каждой группой.</li>
+            <li><b>Исходные файлы сайта</b> переданы автошколе — на случай, если править придётся без исполнителя.</li>
+          </ul>
+
+          <h3>Сопровождение <small>2014 — 2016</small></h3>
+          <p>Дальше — разовые задания по заявкам: новые педагоги, договоры, лицензия, положения, отчёт о самообследовании, страница «Наши преимущества». Каждое задание — с планом часов и суммой до начала работы, продление домена и хостинга — заранее, до роста тарифов. Однажды плановая проверка показала, что сайт не открывается: причину нашли у хостинг-провайдера и в тот же день сообщили автошколе.</p>
+          <p>Обновлять сайт оказалось просто: никакой системы управления — достаточно поправить документ в Xara и опубликовать. Работать в Xara проще, чем в Corel или даже в Word.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ЧУДО-КОНИ ===== -->
+<div class="mp-modal" id="modal-chudo-koni-story" role="dialog" aria-modal="true" aria-labelledby="modal-ck-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-ck-story-title">Сайт и полиграфия «Чудо-Кони»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Пять лет рядом с детским конноспортивным комплексом: сайт, который читают и родители, и юные всадники, видео с соревнований и занятий, энциклопедия о лошадях и фирменный стиль.</p>
+          <p class="story__meta">ДКСК «Чудо-Кони», деревня Большой Шаплак, Марий Эл · 2008 — 2013 · сайт, контент, фото и видео, полиграфия</p>
+
+          <h3>Задача</h3>
+          <p>«Чудо-Кони» — комплекс в стиле русской усадьбы XIX века с крытым манежем, конюшней почти на 70 денников, немецкими пони для самых маленьких всадников и спортивными лошадьми для конкура и выездки. Таких комплексов в Поволжье единицы, и сайт должен был соответствовать: быть интересным не только взрослым — родителям, тренерам, спортсменам, — но и детям.</p>
+
+          <h3>Сайт <small>2008</small></h3>
+          <p>Сайт задумали как «электронный журнал событий»: на главной — свежие новости о соревнованиях и победах спортсменов комплекса, справа — результаты, «видео победителя» и галереи. Остальное собрано вокруг:</p>
+          <ul>
+            <li><b>Спорткомплекс</b>: «Чудо-Кони в лицах», страницы спортсменов, Кубок «Чудо-Кони», фотоальбом, видеотека, таблицы результатов соревнований.</li>
+            <li><b>Услуги</b>: летняя конноспортивная смена, школа верховой езды, «кони-каникулы», экскурсии, профессиональные сборы — с расписанием, ценами и отзывами участников.</li>
+            <li><b>Продажа лошадей</b>: у каждой лошади — своя страница по одному шаблону: характер, порода, выездка, навыки, ветеринарные сведения. Так сделке больше доверия.</li>
+            <li><b>Форум и комментарии</b> с ручной модерацией, форма обратной связи, статистика посещений.</li>
+          </ul>
+          <p>Тренеры и администраторы комплекса сами публиковали новости и результаты — им объясняли, как вставить таблицу, чтобы она не «разъезжалась», и как оформить материал с фотографиями.</p>
+
+          <h3>Энциклопедия «Чудо-Кони»</h3>
+          <p>Отдельный раздел для любопытных — и детей, и взрослых: породы лошадей, история, интересные факты, учебные публикации, раздел «Литература» с классическими произведениями о лошадях. К 2012 году в энциклопедии было около 80 статей с иллюстрациями.</p>
+          <figure>
+            <a href="img/ck-encyclopedia.jpg" data-gallery="ck-story" data-caption="Статья энциклопедии: «Владимирский тяжеловоз»"><img src="img/ck-encyclopedia.jpg" alt="Статья энциклопедии"></a>
+            <figcaption>Статья энциклопедии. Слева на каждой странице — «Новое в энциклопедии», чтобы раздел не терялся среди новостей.</figcaption>
+          </figure>
+
+          <h3>Фото, видео и музыка</h3>
+          <ul>
+            <li><b>Видеотека.</b> Съёмка соревнований, зачётных занятий и программ — например, видео для «кони-каникул» с теоретической частью тренера. К 2009 году сложилась технология быстрой съёмки и публикации на сайте, чтобы сюжет выходил вслед за событием.</li>
+            <li><b>Музыка к представлению.</b> Для показательного выступления в феврале 2009 года собрали десятиминутную фонограмму со звуковыми эффектами по сценарию — от храпа и будильника до финала на рыси и галопе, — а заодно реквизит: настенный календарь и медаль.</li>
+            <li><b>Учебный фильм</b> «Работа тренера над собой».</li>
+          </ul>
+
+          <h3>Фирменный стиль и полиграфия <small>2010</small></h3>
+          <p>Логотип у комплекса уже был — кованый рисунок на воротах, сделанный другими авторами ещё при строительстве: из завитков складываются головы лошадей. Мы его не придумывали, а доработали: перерисовали в вектор, подготовили инверсию для тёмного фона и разместили на рекламных материалах. Вокруг логотипа собрали цвета, шрифты и правила использования — и на их основе календарь-домик, буклет, дипломы, визитки, коврики и футболки.</p>
+          <div class="story__grid">
+            <a href="img/ck-logo.jpg" data-gallery="ck-story" data-caption="Логотип с ворот комплекса в векторе и его инверсия"><img src="img/ck-logo.jpg" alt="Логотип"></a>
+            <a href="img/ck-calendar-page.jpg" data-gallery="ck-story" data-caption="Календарь-домик"><img src="img/ck-calendar-page.jpg" alt="Календарь"></a>
+            <a href="img/ck-diploma.jpg" data-gallery="ck-story" data-caption="Дипломы: всадник в центре определяет вид соревнований — конкур или манежная езда"><img src="img/ck-diploma.jpg" alt="Дипломы"></a>
+            <a href="img/ck-tshirts.jpg" data-gallery="ck-story" data-caption="Футболки для посетителей"><img src="img/ck-tshirts.jpg" alt="Футболки"></a>
+          </div>
+          <div class="story__grid story__grid--wide">
+            <a href="img/ck-booklet-1.jpg" data-gallery="ck-story" data-caption="Буклет к новогоднему представлению «В гостях у сказки»: программа и схема проезда"><img src="img/ck-booklet-1.jpg" alt="Буклет, лицевая сторона"></a>
+            <a href="img/ck-booklet-2.jpg" data-gallery="ck-story" data-caption="Буклет: о комплексе, спортивные направления, услуги"><img src="img/ck-booklet-2.jpg" alt="Буклет, оборот"></a>
+            <a href="img/ck-calendar.jpg" data-gallery="ck-story" data-caption="Лист календаря «Октябрь»"><img src="img/ck-calendar.jpg" alt="Лист календаря"></a>
+          </div>
+
+          <h3>Продвижение</h3>
+          <p>Описание комплекса для конноспортивного портала Equestrian.ru и каталогов, страница на республиканском портале со ссылкой на сайт, результаты соревнований — на профильных сайтах. Отзывы из форума переносили на страницы услуг, чтобы они не терялись.</p>
+
+          <h3>Проект редизайна <small>2012</small></h3>
+          <p>Через четыре года комплекс захотел большего: сделать сайт инструментом продаж — кормов, препятствий для конкура, лошадей и пони, постоя и семинаров. 9 апреля 2012 года на совещании собрали 21 требование: «трёхтомник» из учёбы, кормов и препятствий, разделы, оформленные под свою аудиторию, онлайн-игры для детей, 3D-схема комплекса, мобильная версия, английский язык.</p>
+          <p>Из этих требований получился проект в личном кабинете заказчика: карта сайта, оргпроцессы в TeamTime BPM и сметы с трудоёмкостью — проектирование и адаптивный дизайн (172 чел-часа), 3D-обзор комплекса (94), калькуляторы рациона питания и препятствий (70), а также тех.поддержка и реклама.</p>
+          <figure>
+            <a href="img/ck-sitemap.jpg" data-gallery="ck-story" data-caption="Карта сайта 2012: страницы, функциональные модули, комментарии"><img src="img/ck-sitemap.jpg" alt="Карта сайта 2012"></a>
+            <figcaption>Карта сайта нового проекта: товары выделены в отдельный каталог, у калькулятора препятствий — свой модуль.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/ck-bpmn-redesign.jpg" data-gallery="ck-story" data-caption="Оргпроцесс «Редизайн сайта Чудо-Кони 2012» в TeamTime BPM"><img src="img/ck-bpmn-redesign.jpg" alt="Оргпроцесс редизайна"></a>
+            <figcaption>Оргпроцесс редизайна: дорожки заказчика, проектировщика, дизайнера, верстальщика, программиста, администратора и тестировщика.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/ck-bpmn-calc.jpg" data-gallery="ck-story" data-caption="Оргпроцесс «Онлайн-калькуляторы Чудо-Кони 2012» в TeamTime BPM"><img src="img/ck-bpmn-calc.jpg" alt="Оргпроцесс калькуляторов"></a>
+            <figcaption>Оргпроцесс онлайн-калькуляторов: от алгоритма и дизайна опросника до тестирования и контроля качества.</figcaption>
+          </figure>
+          <p>Целиком редизайн заказан не был. Осенью 2012 года сайт обновили частями: страницы «Чудо-Кони в лицах» и спортсменов, результаты соревнований за год, шесть новых видеороликов.</p>
+
+          <h3>Команда</h3>
+          <p>На проект работала команда «Медиа Паблиш» — веб-программист, фото- и видеооператор, иллюстратор, редактор энциклопедии; некоторые роли совмещал один человек. Векторный логотип, правила стиля и полиграфию подготовила Т. Смышляева, страницы услуг вела она же; поддержку в 2012–2013 годах — О. Семенова и В. Иванов. Задания и рапорты сотрудников заказчик видел в личном кабинете.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="mp-modal" id="modal-doroga-dobra-story" role="dialog" aria-modal="true" aria-labelledby="modal-dd-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-dd-story-title">Сайт «Дорога Добра»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Сайт детской мульти-экспедиции «Вместе мы — одна страна!»: школьный класс выбирает регион на карте, смотрит о нём мультфильм и находит там друзей — таких же школьников.</p>
+          <p class="story__meta">Автор и координатор проекта — В.А. Дергунов, школа № 5 «Обыкновенное чудо», Йошкар-Ола; с декабря 2012 года — МОО детских и подростковых объединений «Радуга» · август 2011 — октябрь 2013 · сайт, карта, полиграфия, поддержка</p>
+
+          <h3>Задача</h3>
+          <p>Проект задумали как путешествие по стране, не выходя из класса. Класс заказывает комплект атрибутики, получает доступ к сайту и заполняет свою «визитную карточку»: о классе, традициях, родном крае, с коллективной фотографией. Потом смотрит мультфильмы о регионах, выбирает регион и предлагает дружбу классу оттуда. Нужен был сайт, где всё это происходит: карта с мультфильмами, регистрация классов, общение, заказы, материалы для педагогов.</p>
+
+          <h3>Демо-сайт и презентация <small>август — сентябрь 2011</small></h3>
+          <p>Взяли Joomla 1.5: регистрация, публикации и модули в ней уже были готовы. Уже в августе работал демо-сайт с временной картой на Google Maps, «Форумом юных друзей» и личными сообщениями. Параллельно сделали презентацию мульти-экспедиции для рассылки по школам и буклет-приглашение. Книгу заказчика, у которой не осталось шрифтов и исходников, восстановили и выложили для педагогов. В сентябре сайт открылся на DorogaDobra.ru.</p>
+          <div class="story__grid">
+            <a href="img/dd-present-1.jpg" data-gallery="dd-story" data-caption="Презентация «Вместе мы — одна страна», титульный слайд"><img src="img/dd-present-1.jpg" alt="Титульный слайд"></a>
+            <a href="img/dd-present-2.jpg" data-gallery="dd-story" data-caption="Слайд с демо-сайтом: временная карта на Google Maps"><img src="img/dd-present-2.jpg" alt="Слайд с демо-сайтом"></a>
+          </div>
+
+          <h3>Карта России <small>октябрь 2011</small></h3>
+          <p>Карта Google решала задачу лишь временно. Для главной нарисовали свою: регионы наложили на физическую карту — нарядно и сразу понятно, где что. Из нескольких эскизов заказчик выбрал вариант, где на первом экране видны и карта, и кнопки разделов. Карту запрограммировали: регион подсвечивается при наведении, во всплывающем окне — герб, столица, число классов-участников и кнопка мультфильма. Ролики серии «Мульти-Россия» сняли студии «Пилот» и «Аэроплан»; на сайте собрали все, что были, — около сорока, а новые, вроде Дагестана, добавляли на карту по мере выхода.</p>
+          <figure>
+            <a href="img/dd-map-sketch.jpg" data-gallery="dd-story" data-caption="Карта регионов, физическая карта и эскиз-совмещение"><img src="img/dd-map-sketch.jpg" alt="Эскизы карты"></a>
+            <figcaption>Как складывалась карта: административная схема, физическая карта и их совмещение.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/dd-home.jpg" data-gallery="dd-story" data-caption="Главная страница: всплывающее окно региона"><img src="img/dd-home.jpg" alt="Главная страница"></a>
+            <figcaption>Главная страница: всплывающее окно региона с гербом, числом участников и мультфильмом.</figcaption>
+          </figure>
+
+          <h3>Классы на сайте</h3>
+          <p>Для страниц классов взяли социальный компонент JomSocial: визитка коллектива, фотоальбомы, видео, стена сообщений, мероприятия. Его настроили и перевели на русский. Добавили подписи к лицам на групповом фото — как «ВКонтакте». Участником считается класс, а не человек, поэтому даже «1 человеку это нравится» поменяли на «1 участнику». В конце октября 2011 года на сайте были первые двенадцать классов из Марий Эл и Коми. Позже пришли Киров, Самара, Карелия, Татарстан, Якутия, Биробиджан.</p>
+
+          <h3>Атрибутика и заказы</h3>
+          <p>Участие начиналось с заказа комплекта: галстук, флажок на подставке, значок, карта на ткани, DVD с мультфильмами. Магазин сделали на Ecwid. Покупатель сразу получает ответное письмо с презентацией, а служба поддержки отправляет логин и пароль, когда посылка оплачена. Потом процесс упростили: тридцать запасных логинов кладут прямо в посылку. Из формы адреса убрали лишнюю строку — заказчик боялся потерять на ней до половины покупателей. Первым пятнадцати классам из каждого региона полагался мобильный стенд с баннером проекта, и это обещание вынесли на главную.</p>
+          <div class="story__grid">
+            <a href="img/dd-leaflet-1.jpg" data-gallery="dd-story" data-caption="Листовка А5, лицевая сторона"><img src="img/dd-leaflet-1.jpg" alt="Листовка, лицевая сторона"></a>
+            <a href="img/dd-leaflet-2.jpg" data-gallery="dd-story" data-caption="Листовка А5, оборот: комплект участника"><img src="img/dd-leaflet-2.jpg" alt="Листовка, оборот"></a>
+          </div>
+
+          <h3>Поддержка и развитие <small>2012</small></h3>
+          <p>С декабря 2011 года работали по ежемесячной поддержке. Каждое задание сначала оформляли как ТЗ с планом часов и согласовывали с заказчиком. Ход работ и рапорты он видел в личном кабинете TeamTime. За 2012 год:</p>
+          <ul>
+            <li><b>Полиграфия</b>: листовка А5 «Дружат классы — крепнет страна», сертификат участника и благодарность педагогу, плакат-карта маршрута на виниле.</li>
+            <li><b>Материалы</b>: «Рекомендации педагогам» в едином стиле и слайд-шоу «Как провести сбор-старт», книги, песни, видеозаписи выступлений, презентации регионов от самих участников.</li>
+            <li><b>Функции</b>: онлайн-голосование с отзывами, фоновый аудиоплеер, который не прерывается при переходе по страницам, — под книгу с саундтреком и песенный альбом.</li>
+            <li><b>Сервис</b>: еженедельное резервное копирование на запасной сервер, почта admin@dorogadobra.ru, счётчики посещаемости, защита форм от спама, инструкция для участников в разделе «Справка».</li>
+          </ul>
+
+          <h3>Интернет-Содружество <small>2013</small></h3>
+          <p>В декабре 2012 года договор на разработку и поддержку перешёл к организации «Радуга». Весной 2013 года проект вырос во Всероссийское Интернет-Содружество детей и взрослых. Классы разделили на три содружества по возрасту: «Все вместе» (2–4 классы), «Юная Россия» (5–7) и «Новое поколение» (8–11). Для каждого настроили группу со своей стеной, комплект в магазине и презентацию. Во всплывающем окне карты появилось число участников по каждому содружеству. Обновлённый сайт проверили на отдельном демо-стенде и только потом выпустили.</p>
+          <figure>
+            <a href="img/dd-howto.jpg" data-gallery="dd-story" data-caption="«Как стать участником», 2013"><img src="img/dd-howto.jpg" alt="Страница «Как стать участником»"></a>
+            <figcaption>«Как стать участником»: три шага и комплекты для трёх содружеств.</figcaption>
+          </figure>
+
+          <h3>Передача сайта <small>осень 2013</small></h3>
+          <p>Осенью 2013 года мы отказались от собственного сервера и предложили перенести сайт на обычный хостинг, оставив поддержку по тарифу. Заказчик решил упростить проект и передать сайт своим волонтёрам в Казани. Мы передали доступы, а позже развернули для них архивную копию сайта на январь 2013 года.</p>
+
+          <h3>Команда</h3>
+          <p>Дизайн и руководство — А. Гаврилюк, иллюстратор карты — Т. Смышляева, веб-мастер — О. Семенова. Т. Смышляева также согласовывала эскизы с заказчиком и вела первую службу поддержки участников, О. Семенова — сопровождение участников в 2012–2013 годах; сервер и программирование — В. Иванов.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="mp-modal" id="modal-voskresenie-story" role="dialog" aria-modal="true" aria-labelledby="modal-vs-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-vs-story-title">Сайт и «Карта воспоминаний» СПО «Воскресение»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Сайт студенческого поискового отряда и интерактивная карта, на которой у каждого найденного по архивам бойца есть своё место: где он воевал, где пропал без вести, что о нём помнят родные.</p>
+          <p class="story__meta">СПО «Воскресение», Марийский государственный университет, Йошкар-Ола · 2017 — 2018 · сайт, интерактивная карта, GIS, фото и видео · прямой договор, по сути — некоммерческий проект</p>
+
+          <h3>Задача</h3>
+          <p>Отряд ездит в экспедиции на места боёв, работает с архивами и школьниками. Сначала нужен был сайт: об отряде и направлениях работы, отчёты об экспедициях, фото и видео. Потом задачу расширили. В проекте «Заполярье: география мужества» отряд искал уроженцев Марий Эл, погибших в 1941 году в Мурманской области, — по данным отряда, их больше восьмидесяти. Летом 2016 года две экспедиции подняли там 18 бойцов. Результаты нужно было показать наглядно: интерактивной картой с документами, фотографиями и воспоминаниями родных.</p>
+
+          <h3>Сайт <small>весна 2017</small></h3>
+          <p>У университета был лишь символический бюджет, а GIS, фото, видео и сложная карта выходили далеко за его рамки — проект делался по собственной инициативе, как некоммерческий. Поэтому выбрали самый быстрый инструмент: Xara Web Designer, купили лицензию Pro. Это векторный редактор, где нарисованная страница сразу становится веб-страницей, а опыт работы с Corel Draw и Photoshop позволил сделать сайт за самые короткие сроки. Разделы: «Об отряде», «Направления работы», «Проекты», «Карты», «Фото/Видео»; на каждой странице есть кнопка «Оглавление» со всей структурой сайта. Обработку фото и видео и наполнение сайта автор вёл сам.</p>
+          <div class="story__grid">
+            <a href="img/vs-about.jpg" data-gallery="vs-story" data-caption="«Об отряде»"><img style="object-position: top" src="img/vs-about.jpg" alt="Об отряде"></a>
+            <a href="img/vs-what.jpg" data-gallery="vs-story" data-caption="«Направления работы»"><img style="object-position: top" src="img/vs-what.jpg" alt="Направления работы"></a>
+            <a href="img/vs-zap.jpg" data-gallery="vs-story" data-caption="Проект «Заполярье: география мужества»"><img style="object-position: top" src="img/vs-zap.jpg" alt="Проект «Заполярье»"></a>
+            <a href="img/vs-toc.jpg" data-gallery="vs-story" data-caption="Оглавление сайта"><img style="object-position: top" src="img/vs-toc.jpg" alt="Оглавление"></a>
+          </div>
+
+          <h3>«Карта воспоминаний»</h3>
+          <p>Интерактивный справочник по архивным данным. На карте Мурманской области отмечены два района — Мурманск — Титовка и Куолаярви, справа — список красноармейцев. Щелчок по фамилии открывает 3D-вид местности и карточку бойца: годы жизни, место выбытия, ссылка на воспоминания. В карточке есть и «Данные архива» — именной список потерь с выделенной строкой и фотографии из семьи; любой документ открывается крупно. Для желающих пройти по местам боёв сделали шесть виртуальных 3D-туров для Google Earth: дорога Мурманск — Титовка, Куолаярви, река Западная Лица и другие.</p>
+          <figure>
+            <a href="img/vs-mm2.jpg" data-gallery="vs-story" data-caption="Карточка бойца на 3D-виде Мурманского направления"><img src="img/vs-mm2.jpg" alt="Карточка бойца"></a>
+            <figcaption>Карточка бойца на 3D-виде Мурманского направления.</figcaption>
+          </figure>
+          <div class="story__grid">
+            <a href="img/vs-mm1.jpg" data-gallery="vs-story" data-caption="Общий вид карты и список бойцов"><img src="img/vs-mm1.jpg" alt="Общий вид карты"></a>
+            <a href="img/vs-mm3.jpg" data-gallery="vs-story" data-caption="Документ из архива в карточке бойца"><img src="img/vs-mm3.jpg" alt="Документ архива"></a>
+          </div>
+
+          <h3>Рельеф для карты боевых действий <small>апрель 2017</small></h3>
+          <p>Для карты боёв у Чёртова перевала в сентябре 1941 года нужна была точная векторная основа местности. Подходящих векторных карт в открытом доступе не нашлось, поэтому рельеф построили сами — за четыре дня, с 19 по 22 апреля 2017 года. Вот как, по сохранившимся исходникам:</p>
+          <ul>
+            <li><b>Высоты.</b> Взяли данные спутниковой съёмки рельефа SRTM — американской миссии NASA, распространяемой геологической службой США (USGS). Это 14 тайлов формата .hgt на квадрат 68–70° с. ш., 30–35° в. д., с шагом сетки 3″ (около 90 м). Имена и размер файлов совпадают с архивом USGS SRTM3, но сам адрес сайта в исходниках не записан.</li>
+            <li><b>Изолинии.</b> В QGIS 2.18 тайлы свели в один растр высот и построили по нему горизонтали инструментом GDAL «Контуры». Пробовали шаг 3, 5, 7,5 и 10 м и выбрали тот, что даёт читаемую картинку на экране.</li>
+            <li><b>Дороги и вода.</b> Трассу М-10 с километровыми столбами, реки, ручьи и озёра выгрузили из OpenStreetMap через Overpass API. Для сверки в QGIS подкладывали спутниковые снимки и сканы атласа Мурманской области.</li>
+            <li><b>Экспорт.</b> Изолинии сохранили в DXF — для отрисовки в Xara Designer — и в KML/KMZ для 3D-туров в Google Earth. Попутно попробовали поднять рельеф в 3D в Blender с дополнением blender-terrain.</li>
+          </ul>
+          <p>В Xara по этой основе нарисовали карту: горизонтали, высотные отметки, озёра, реки и дорогу, положение и удары 52-й и 14-й стрелковых дивизий и противника. Шкала дат внизу позволяет пройти бои день за днём, с 8 по 24 сентября 1941 года, а хроника справа объясняет происходящее.</p>
+          <figure>
+            <a href="img/vs-gis.jpg" data-gallery="vs-story" data-caption="Растр высот SRTM → изолинии в QGIS → карта боевых действий в Xara"><img src="img/vs-gis.jpg" alt="От растра высот к карте"></a>
+            <figcaption>От растра высот к карте: SRTM, изолинии в QGIS, готовая карта в Xara.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/vs-combat.jpg" data-gallery="vs-story" data-caption="Карта боевых действий, сентябрь 1941"><img src="img/vs-combat.jpg" alt="Карта боевых действий"></a>
+            <figcaption>Карта боевых действий: Чёртов перевал и река Западная Лица, сентябрь 1941 года.</figcaption>
+          </figure>
+
+          <h3>Показ на форуме <small>14 марта 2018</small></h3>
+          <p>На молодёжном форуме «Вперёд и вверх!» в Республиканском театре кукол отряд показывал «Карту воспоминаний» на сенсорном столе. По сообщению МарГУ, Глава Марий Эл А.А. Евстифеев высоко оценил работу отряда.</p>
+          <figure>
+            <a href="img/vs-table.jpg" data-gallery="vs-story" data-caption="Форум «Вперёд и вверх!», 14 марта 2018 (фото: МарГУ)"><img src="img/vs-table.jpg" alt="Показ карты на форуме"></a>
+            <figcaption>Бойцы отряда показывают карту Главе республики. Фото: МарГУ.</figcaption>
+          </figure>
+
+          <h3>Команда</h3>
+          <p>Сайт, карту, GIS-обработку, фото, видео и наполнение выполнил один человек — А. Гаврилюк. Материалы — архивные данные, воспоминания родных, фото и видео экспедиций — дали бойцы отряда.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="mp-modal" id="modal-wimark-story" role="dialog" aria-modal="true" aria-labelledby="modal-wimark-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-wimark-story-title">Wimark: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Год удалённой работы в команде встроенного ПО: перенос прошивки точек доступа на новые версии OpenWrt и новые устройства, чтобы оператор видел их в платформе мониторинга Wimark One.</p>
+          <p class="story__meta">ООО «ВайМарк Системс», резидент «Сколково», Москва · февраль 2022 — январь 2023 · удалённый исполнитель, почасовой договор, ежедневные рапорты · OpenWrt, hostapd, ubus, Git, ImageBuilder</p>
+
+          <h3>Задача</h3>
+          <p>Wimark One управляет Wi-Fi сетями на точках доступа разных производителей: показывает их состояние, статистику, события, клиентов, обновляет ПО. Связь с платформой точке даёт прошивка Wimark — OpenWrt с CPE-агентом и доработанным hostapd. При первом подключении точка регистрируется, и дальше платформа видит её статус: на связи, нет связи, идёт обновление ПО.</p>
+          <p>Прошивка жила на OpenWrt 18/19, а новые точки доступа, в том числе Wi-Fi 6, требовали свежих версий. Нужно было перенести прошивку на 21.02, затем на 22.03, запустить её на новых моделях и проверить, что точки корректно появляются в мониторинге.</p>
+          <figure>
+            <a href="img/wimark-main.svg" data-gallery="wimark-story" data-caption="Как новая точка доступа попадает в мониторинг Wimark One"><img src="img/wimark-main.svg" alt="Схема подключения точки доступа к Wimark One"></a>
+            <figcaption>Схема по публичной документации Wimark One: прошивка на точке, регистрация, статусы в NMS.</figcaption>
+          </figure>
+
+          <h3>Что видит оператор</h3>
+          <p>Результат работы прошивки виден в самой платформе: точка появляется в списке с моделью, статусом «онлайн», адресом и временем подключения, по ней собирается статистика трафика и клиентов, а точки с ошибками агента попадают в раздел «Состояние». Скриншоты ниже — из публичной документации Wimark One более поздних версий, но экраны те же, с которыми шла работа.</p>
+          <figure>
+            <a href="img/wimark-nms-aps.jpg" data-gallery="wimark-story" data-caption="Список точек доступа: модели QTECH, статусы, время подключения"><img src="img/wimark-nms-aps.jpg" alt="Список точек доступа"></a>
+            <figcaption>Список точек доступа, среди них QTECH QWP-82.</figcaption>
+          </figure>
+          <div class="story__grid">
+            <a href="img/wimark-nms-traffic.jpg" data-gallery="wimark-story" data-caption="Статистика трафика точки доступа за сутки"><img src="img/wimark-nms-traffic.jpg" alt="Статистика трафика"></a>
+            <a href="img/wimark-nms-state.jpg" data-gallery="wimark-story" data-caption="Раздел «Состояние»: ошибки ТД и нагрузка сервера"><img src="img/wimark-nms-state.jpg" alt="Раздел «Состояние»"></a>
+          </div>
+
+          <h3>Вход в проект <small>февраль 2022</small></h3>
+          <p>Первую неделю изучал платформу: техническое описание, протокол взаимодействия точки с платформой, устройство CPE-агента, правила работы с Git. Отладил быструю сборку прошивки через OpenWrt ImageBuilder — меньше минуты на образ — и разобрал поддержку WPA3. На старой прошивке посмотрел, как работает CPE-агент, чтобы было с чем сравнивать новую.</p>
+
+          <h3>OpenWrt 19.07 → 21.02 <small>февраль — сентябрь 2022</small></h3>
+          <p>Создал в репозитории ветку 21.02 так, чтобы сохранить историю официального OpenWrt, и переносил на неё патчи Wimark по одному через cherry-pick. Самые трудные — патчи hostapd для шины ubus: под новую версию исходников их пришлось переписывать. Опытную точку Yuncore XD4200 собрал, прошил по TFTP и закрепил на стенде рядом с дежурным роутером. Каждый шаг — сборка, прошивка, проверка в LuCI и в платформе — шёл в ежедневный рапорт.</p>
+          <figure>
+            <a href="img/wimark-stand.jpg" data-gallery="wimark-story" data-caption="Испытательный стенд, февраль 2022"><img src="img/wimark-stand.jpg" alt="Испытательный стенд"></a>
+            <figcaption>Стенд: точка доступа, дежурный роутер, мультиметр и консоль.</figcaption>
+          </figure>
+
+          <h3>OpenWrt 21.02 → 22.03 и Wi-Fi 6 <small>сентябрь — ноябрь 2022</small></h3>
+          <p>Следующий переход — на 22.03, ради новых точек Wi-Fi 6 на MediaTek MT7621 и Qualcomm IPQ807x. Снова переносил патчи hostapd, в том числе учёт клиентских сессий через ubus, подбирал вариант wpad, который даёт подробный лог, и на демо-ветке воспроизводил потерю логов libubus. Прошивку запустил на Yuncore AX820, AX880 и Zbtlink WE3526, а затем подготовил её для точки QTECH QWP-88. Одна точка в ходе опытов превратилась в «кирпич» — её восстановили.</p>
+
+          <h3>Автопоиск контроллера <small>декабрь 2022 — январь 2023</small></h3>
+          <p>Чтобы новую точку не приходилось настраивать вручную, она должна сама находить платформу: DHCP-сервер сети сообщает ей адрес контроллера в опции 43. Собрал для этого стенд и прошивку для QTECH QWP-82 с разбором адреса из ответа DHCP. В январе 2023 года работы завершились, а опытные устройства я вернул компании.</p>
+          <figure>
+            <a href="img/wimark-timeline.svg" data-gallery="wimark-story" data-caption="Год работы: версии OpenWrt и устройства"><img src="img/wimark-timeline.svg" alt="Хронология работ"></a>
+            <figcaption>Год работы по версиям OpenWrt и устройствам.</figcaption>
+          </figure>
+
+          <h3>Как велась работа</h3>
+          <p>Работал удалённо по почасовому договору. Задачи брал из трекера компании, отчитывался в комментариях к задачам и ежемесячным табелем часов — с описанием каждого шага, ссылками на коммиты и скриншотами.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="mp-modal" id="modal-beeline-story" role="dialog" aria-modal="true" aria-labelledby="modal-bee-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-bee-story-title">«Билайн»: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Восемь лет работы с одним отделом продуктов «Билайн»: от SMS-акций для дилеров до сайта агентской сети и сервиса промо-кодов. Каждый следующий проект вырастал из предыдущего.</p>
+          <p class="story__meta">ОАО «ВымпелКом»: региональные филиалы — по субподряду ALT Linux; с ноября 2008 по октябрь 2016 года — Санкт-Петербургский филиал, отдел по продуктам Северо-Западного региона, по прямому договору сервисной поддержки и дополнительным соглашениям к нему</p>
+
+          <h3>SMS-акции «Дилеры» <small>до 2008 — 2011</small></h3>
+          <p>SMS-сервисы «Бионлайн» для «Билайн» обслуживала компания ALT Linux; я работал на этом проекте её субподрядчиком, а в 2008 году принял его сопровождение на себя.</p>
+          <p>Одна из услуг — SMS-акции для поощрения дилеров. Дилер регистрируется SMS на короткий служебный номер, а затем шлёт номер подключённого абонента или замененной SIM-карты и получает в ответ сумму бонуса.</p>
+          <p>Сотрудник «Билайн» загружает списки номеров, следит за статистикой и подтверждает начисления на отдельном сайте.</p>
+          <p>В ноябре 2008 года Санкт-Петербургский филиал заключил договор на поддержку напрямую с ИП Гаврилюк: за неделю акции перенесли на собственный сервер с резервированием, с тестовым коротким номером и обновлённой версией системы. Дальше — мониторинг, ежемесячные отчёты, подсказки дилерам в SMS-ответах, если те ошибаются в формате.</p>
+          <p>Ещё в годы работы с ALT Linux дилерские акции шли во многих филиалах — от Ростова-на-Дону и Рязани до Новосибирска, Барнаула, Кемерова, Новокузнецка и Норильска; по прямому договору — в Северо-Западном регионе: Санкт-Петербург, Псков, Новгород, Вологда, Мурманск, Архангельск, Калининград.</p>
+          <p>В сентябре 2008 года, перед передачей проекта, мы попросили филиалы оценить работу службы поддержки. Несколько ответов:</p>
+          <ul class="story__quotes">
+            <li>«Запуск данных акций для дилеров очень помогает нашим филиалам региона делать планы продаж… Вы очень оперативно реагируете на просьбу о внесении изменений в работающие схемы, активно участвовали в подготовке логики работы акции». <small>— начальник отдела маркетинга и рекламы массового рынка, Северо-Западный регион</small></li>
+            <li>«Моя оценка работы с вашей службой — отлично! Радует скорость выполнения задач, понимание процесса и интерес к нашим делам». <small>— начальник отдела по работе с внешней торговой сетью, Новосибирск</small></li>
+            <li>«Чёткие и понятные консультации, оперативное решение вопросов по доработке или модернизации, пунктуальность выполнения задач». <small>— начальник отдела по работе с внешней торговой сетью, Кемеровский филиал</small></li>
+          </ul>
+          <p>Были и критические отзывы — о сбоях сайта «Бионлайн» в одной из ранних акций; их учли в следующей версии системы.</p>
+          <figure>
+            <a href="img/bee-dealers-usecases.jpg" data-gallery="bee-story" data-caption="Варианты использования для сотрудника абонентской службы"><img src="img/bee-dealers-usecases.jpg" alt="Диаграмма вариантов использования" style="max-width:420px"></a>
+            <figcaption>Из описания услуги «Дилеры-uniBonus», 2008: что делает сотрудник абонентской службы.</figcaption>
+          </figure>
+
+          <h3>Агентская MLM-сеть mlm.beeline.ru <small>2010 — 2013</small></h3>
+          <p>Позже отдел по продуктам филиала обратился с новым заказом — договор я ездил подписывать в Санкт-Петербург. Идея — продавать SIM-карты через сеть агентов: агент подключает друзей, те становятся агентами, и каждый получает процент от расходов на связь своих абонентов и абонентов своей ветки. Нужен был сайт с тремя личными кабинетами — сотрудника «Билайн», агентства и агента.</p>
+          <p>В ноябре 2010 года подготовили проект: функциональную схему, прототипы интерфейсов и смету; в январе 2011-го подписали дополнительное соглашение и начали работу. Главное в системе — расчёт комиссионных. Ежемесячно сотрудник загружает официальный отчёт по трафику, и сайт по нему распределяет вознаграждение по уровням сети: 15, 10 и 5 %.</p>
+          <p>Правила менялись по ходу: порог выручки, срок жизни номера, доля агентства. Каждое изменение сначала описывали словами и согласовывали с заказчиком, потом программировали — так расчёты сайта всегда совпадали с официальным отчётом.</p>
+          <p>Личные кабинеты прошли аудит безопасности «ВымпелКома», в июле 2011 года сайт показали руководству, а с сентября приняли в поддержку.</p>
+          <div class="story__grid">
+            <a href="img/bee-mlm-home.jpg" data-gallery="bee-story" data-caption="Главная страница mlm.beeline.ru"><img style="object-position: top" src="img/bee-mlm-home.jpg" alt="Главная"></a>
+            <a href="img/bee-mlm-proto.jpg" data-gallery="bee-story" data-caption="Прототип кабинета агента «Мои комиссионные», февраль 2011"><img src="img/bee-mlm-proto.jpg" alt="Прототип"></a>
+            <a href="img/bee-mlm-agents.jpg" data-gallery="bee-story" data-caption="Кабинет агентства: список агентов (личные данные скрыты)"><img style="object-position: left top" src="img/bee-mlm-agents.jpg" alt="Список агентов"></a>
+            <a href="img/bee-mlm-commissions.jpg" data-gallery="bee-story" data-caption="Комиссионные агентам по уровням (данные скрыты)"><img style="object-position: left top" src="img/bee-mlm-commissions.jpg" alt="Комиссионные агентам"></a>
+          </div>
+          <p>В 2012 году систему развивали по заданиям отдела: email-уведомления о начислениях, дополнительные бонусы из отчёта, учёт продаж SIM по дилерам и точкам, ввод отгрузок от имени дилера, участие субдилеров с новой схемой 10-10-10-10.</p>
+          <p>Каждое задание шло по одному порядку: ТЗ с планом часов, эскиз на согласование, разработка, проверка тестировщиком и рапорт заказчику со скриншотами.</p>
+          <p>В 2013 году отдел закрыл проект; мы передали архив сайта с базой данных.</p>
+          <div class="story__grid">
+            <a href="img/bee-mlm-traffic.jpg" data-gallery="bee-story" data-caption="Эскиз: уведомления о начислениях при загрузке отчёта по трафику"><img style="object-position: left top" src="img/bee-mlm-traffic.jpg" alt="Загрузка отчёта"></a>
+            <a href="img/bee-mlm-sim.jpg" data-gallery="bee-story" data-caption="Учёт продаж SIM по дилерам и точкам (данные скрыты)"><img style="object-position: left top" src="img/bee-mlm-sim.jpg" alt="Активированные SIM"></a>
+          </div>
+
+          <h3>Blogger.Beeline.ru <small>2015 — 2016</small></h3>
+          <p>Через два года тот же отдел вернулся с новой задачей: продвигать акции «Билайн» через блогеров и продавцов салонов связи. Участник входит на сайт через соцсеть, подключается к промо-акции и получает персональный промо-код. Абонент вводит код в голосовом меню UIVR и переходит на акционный тариф, а участник получает вознаграждение за каждую активацию — раз в месяц на баланс телефона или карту «Билайн».</p>
+          <p>Сначала собрали кликабельный прототип пользовательской части и админ-панели, согласовали формат кода и обмен с UIVR, дальше — разработка за 45 рабочих дней. Перед стартом сайт прошёл аудит безопасности и аудит юзабилити: формы привели к стандарту «Билайн», вёрстку сделали адаптивной.</p>
+          <p>В мае 2016 года на сайте разместили первую акцию и выпустили промо-коды, но в полную силу сервис так и не заработал: после перемен в руководстве компании с октября 2016 года его поддержку приостановили, а сайт «заморозили».</p>
+          <p>Графический дизайн тоже был на мне. Лейтмотивом выбрал попутный ветер: паруса и корабль — как мечта и дорога в будущее, что близко Санкт-Петербургу, городу заказчика. Рисунок пришлось вписать в строгие рамки брендбука «Билайн»: цвета, шрифты и правила оформления торговой марки.</p>
+          <div class="story__grid">
+            <a href="img/bee-blogger-about.jpg" data-gallery="bee-story" data-caption="Страница «О проекте»"><img style="object-position: top" src="img/bee-blogger-about.jpg" alt="О проекте"></a>
+            <a href="img/bee-blogger-auth.jpg" data-gallery="bee-story" data-caption="Вход через соцсети, адаптивная вёрстка"><img style="object-position: top" src="img/bee-blogger-auth.jpg" alt="Вход"></a>
+            <a href="img/bee-blogger-sail.jpg" data-gallery="bee-story" data-caption="Авторский рисунок для Blogger.Beeline.ru: паруса и попутный ветер"><img class="contain" style="object-fit: contain; background:#fff" src="img/bee-blogger-sail.jpg" alt="Авторский рисунок: парусник"></a>
+          </div>
+
+          <h3>Команда</h3>
+          <p>«Дилеры» и mlm.beeline.ru делали командой «Медиа Паблиш»: проект, ТЗ, прототипы и согласование с заказчиком — А. Гаврилюк; программирование — Р. Семенов, вёрстка — О. Семенова, тестирование — В. Иванов, эскизы — А. Алексеев. Задания и рапорты велись в TeamTime.</p>
+          <p>Blogger.Beeline.ru — от прототипа и дизайна до программирования и поддержки — А. Гаврилюк один.</p>
+          <p>Долгосрочный заказ крупного клиента дал студии стабильность и позволил вложить средства в собственную разработку — систему управления процессами <a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">TeamTime BPM</a>, в которой потом и велись задания по этому проекту.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ПРОСМОТР ФОТО ===== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <span class="lb__count"></span>
+  <img class="lb__img" alt="">
+  <p class="lb__cap"></p>
+  <button class="lb__btn lb__prev" aria-label="Предыдущее фото">‹</button>
+  <button class="lb__btn lb__next" aria-label="Следующее фото">›</button>
+  <button class="lb__btn lb__close" aria-label="Закрыть">×</button>
+</div>
+
+<script>
+/* Лайтбокс: ссылки с data-gallery="имя" (href — большое фото, data-caption — подпись)
+   объединяются в галерею; стрелки ← → и Esc работают с клавиатуры. */
+(function () {
+  const lb = document.getElementById('lightbox');
+  const img = lb.querySelector('.lb__img'), cap = lb.querySelector('.lb__cap'), cnt = lb.querySelector('.lb__count');
+  let items = [], i = 0, lastFocus = null, zoom = 0;
+
+  // Увеличение: 0 — вписано в экран, 1 — по ширине экрана, 2 — исходный размер
+  function sizes() {
+    const svg = /\.svg(\?|$)/i.test(img.src);
+    const shown = img.getBoundingClientRect().width;
+    const fit = Math.min(svg ? shown * 2.2 : img.naturalWidth, window.innerWidth - 120);
+    const full = svg ? Math.max(fit, shown * 2, 1800) : img.naturalWidth;
+    return { shown, fit, full };
+  }
+  function nextLevel() {
+    const z = sizes(), base = zoom === 0 ? z.shown : (zoom === 1 ? z.fit : z.full);
+    if (zoom === 0 && z.fit > base * 1.1) return 1;
+    if (zoom <= 1 && z.full > Math.max(base, z.fit) * 1.1) return 2;
+    return 0;
+  }
+  function setZoom(level, ev) {
+    const z = sizes(); let rx = .5, ry = .5;
+    if (ev) { const r = img.getBoundingClientRect(); rx = (ev.clientX - r.left) / r.width; ry = (ev.clientY - r.top) / r.height; }
+    zoom = level;
+    lb.classList.toggle('is-zoom', level > 0);
+    img.style.width = level === 1 ? z.fit + 'px' : level === 2 ? z.full + 'px' : '';
+    if (level > 0) requestAnimationFrame(() => {   // точка под курсором остаётся в центре экрана
+      lb.scrollLeft = img.offsetLeft + rx * img.offsetWidth - window.innerWidth / 2;
+      lb.scrollTop  = img.offsetTop  + ry * img.offsetHeight - window.innerHeight / 2;
+    });
+    else lb.scrollTop = 0;
+    updateHint();
+  }
+  function updateHint() {
+    const can = zoom > 0 || nextLevel() > 0;
+    img.classList.toggle('is-zoomable', can && zoom === 0);
+    hint.textContent = !can ? '' : zoom === 0 ? 'Нажмите на изображение, чтобы рассмотреть подробнее'
+      : nextLevel() > 0 ? 'Ещё раз — исходный размер' : 'Нажмите ещё раз, чтобы вернуться';
+  }
+  const hint = document.createElement('span'); hint.className = 'lb__hint';
+  img.addEventListener('load', () => { if (lb.classList.contains('is-open')) updateHint(); });
+
+  function show() {
+    const a = items[i];
+    zoom = 0; lb.classList.remove('is-zoom'); img.style.width = '';
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img') ? a.querySelector('img').alt : '';
+    cap.textContent = a.dataset.caption || ''; cap.appendChild(hint); hint.textContent = '';
+    cnt.textContent = items.length > 1 ? (i + 1) + ' / ' + items.length : '';
+    lb.querySelector('.lb__prev').hidden = lb.querySelector('.lb__next').hidden = items.length < 2;
+  }
+  function open(a) {
+    items = [...document.querySelectorAll('[data-gallery="' + a.dataset.gallery + '"]')];
+    i = items.indexOf(a); lastFocus = a;
+    lb.classList.add('is-open'); document.body.style.overflow = 'hidden';
+    show(); lb.querySelector('.lb__close').focus();
+  }
+  function close() {
+    zoom = 0; lb.classList.remove('is-open', 'is-zoom'); img.style.width = ''; document.body.style.overflow = '';
+    img.removeAttribute('src'); if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { i = (i + d + items.length) % items.length; show(); }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-gallery]');
+    if (a) { e.preventDefault(); open(a); return; }
+    if (!lb.classList.contains('is-open')) return;
+    if (e.target === img) { const n = nextLevel(); setZoom(n, n ? e : null); return; }
+    if (e.target.closest('.lb__prev')) step(-1);
+    else if (e.target.closest('.lb__next')) step(1);
+    else if (e.target.closest('.lb__close') || (e.target === lb && zoom === 0)) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(); e.stopImmediatePropagation(); }   // закрыть только фото, окно под ним остаётся
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+})();
+
+/* Оглавление подстраниц «Подробнее»: строится по заголовкам h3 статьи */
+document.querySelectorAll('.mp-panel--story').forEach(panel => {
+  const story = panel.querySelector('.story'); if (!story) return;
+  const heads = [...story.querySelectorAll('h3')]; if (heads.length < 3) return;
+  const wrap = document.createElement('div'); wrap.className = 'story-wrap';
+  const toc = document.createElement('nav'); toc.className = 'story__toc'; toc.setAttribute('aria-label', 'Содержание');
+  toc.innerHTML = '<b>Содержание</b>';
+  heads.forEach((h, n) => {
+    h.id = h.id || (panel.closest('.mp-modal').id + '-s' + n);
+    const a = document.createElement('a'); a.href = '#' + h.id;
+    a.textContent = h.childNodes[0].textContent.trim();
+    a.addEventListener('click', e => { e.preventDefault(); panel.scrollTo({ top: h.offsetTop - 16, behavior: 'smooth' }); });
+    toc.appendChild(a);
+  });
+  story.before(wrap); wrap.append(toc, story);
+  const links = [...toc.querySelectorAll('a')];
+  panel.addEventListener('scroll', () => {
+    let cur = 0; heads.forEach((h, n) => { if (h.offsetTop - 80 <= panel.scrollTop) cur = n; });
+    links.forEach((a, n) => a.classList.toggle('is-active', n === cur));
+  });
+  links[0].classList.add('is-active');
+});
+
+/* Метка «+N» на последней миниатюре: число скрытых (hidden) фото той же галереи */
+document.querySelectorAll('.more-badge').forEach(b => {
+  const a = b.closest('[data-gallery]');
+  const n = document.querySelectorAll('[data-gallery="' + a.dataset.gallery + '"][hidden]').length;
+  if (n) b.textContent = '+' + n; else b.remove();
+});
+
+/* Модальные окна: превью с data-modal-open="ID" открывает окно id="modal-ID";
+   data-tab="…" на превью сразу открывает нужную вкладку. */
+(function () {
+  let lastFocus = null;
+
+  function activateTab(m, name) {
+    m.querySelectorAll('.mp-tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+    m.querySelectorAll('.mp-panel').forEach(p => {
+      const on = p.dataset.panel === name;
+      p.classList.toggle('is-active', on);
+      if (!on) p.querySelectorAll('video').forEach(v => v.pause());
+      if (!on) p.querySelectorAll('iframe.yt').forEach(f => f.removeAttribute('src'));
+      const f = p.querySelector('iframe[data-src]');
+      if (on && f && !f.src) f.src = f.dataset.src;   // iframe грузится при первом открытии вкладки
+    });
+  }
+
+  function openModal(id, tab) {
+    const m = document.getElementById('modal-' + id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    const first = m.querySelector('.mp-tab') || m.querySelector('.mp-panel');
+    activateTab(m, tab || first.dataset.tab || first.dataset.panel);
+    m.querySelector('.mp-modal__close').focus();
+    setHash(hashForModal(id, m.querySelector('.mp-tab') ? (tab || first.dataset.tab) : null));
+  }
+
+  function closeModal(m) {
+    m.classList.remove('is-open');
+    document.body.style.overflow = '';
+    m.querySelectorAll('video').forEach(v => v.pause());
+    m.querySelectorAll('iframe.yt').forEach(f => f.removeAttribute('src'));   // остановить YouTube
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    setHash(cardOf(m.id.replace(/^modal-/, '')));
+  }
+
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('[data-modal-open]');
+    if (opener) { e.preventDefault(); openModal(opener.dataset.modalOpen, opener.dataset.tab); return; }
+    const closer = e.target.closest('[data-modal-close]');
+    if (closer) { closeModal(closer.closest('.mp-modal')); return; }
+    const tab = e.target.closest('.mp-tab');
+    if (tab) {
+      const m = tab.closest('.mp-modal');
+      activateTab(m, tab.dataset.tab);
+      setHash(hashForModal(m.id.replace(/^modal-/, ''), tab.dataset.tab));
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const m = document.querySelector('.mp-modal.is-open');
+    if (m) closeModal(m);
+  });
+
+  /* ---------- Прямые ссылки ----------
+     #advokat              — прокрутить к работе и подсветить
+     #advokat/podrobnee    — сразу открыть «Подробнее» (окно modal-advokat-story)
+     #netping/logic        — открыть окно работы на нужной вкладке
+     ?only=advokat         — показать только эту работу (можно вместе с #…/podrobnee) */
+  const STORY = 'podrobnee';
+  const cardOf = id => id.replace(/-story$/, '');
+  let syncing = false;
+
+  function setHash(h) {
+    if (syncing) return;
+    const url = location.pathname + location.search + (h ? '#' + (hashFocus ? '!' : '') + h : '');
+    history.replaceState(null, '', url);
+  }
+  function hashForModal(id, tab) {
+    return /-story$/.test(id) ? cardOf(id) + '/' + STORY : id + (tab ? '/' + tab : '');
+  }
+
+  // Режим «только эта работа»: ?only=advokat или #!advokat (второй вариант работает и при локальном просмотре)
+  const queryOnly = new URLSearchParams(location.search).get('only');
+  let hashFocus = false;
+
+  function applyFocus(id) {
+    document.querySelectorAll('[data-focus-hidden]').forEach(el => el.removeAttribute('data-focus-hidden'));
+    document.querySelectorAll('.focus-bar').forEach(el => el.remove());
+    document.body.classList.remove('is-focus');
+    const target = id && document.getElementById(id);
+    if (!target) { document.title = baseTitle; return false; }
+    document.body.classList.add('is-focus');
+    // скрыть соседние работы и разделы, где этой работы нет (контакты оставляем)
+    document.querySelectorAll('.featured__item, article.work, article.early').forEach(el => {
+      if (el !== target) el.setAttribute('data-focus-hidden', '');
+    });
+    document.querySelectorAll('.section').forEach(sec => {
+      if (!sec.contains(target) && sec.id !== 'contacts') sec.setAttribute('data-focus-hidden', '');
+    });
+    const bar = document.createElement('p');
+    bar.className = 'focus-bar';
+    bar.innerHTML = 'Это одна работа из портфолио MediaPublish. <a href="' + location.pathname + '">Смотреть всё портфолио →</a>';
+    document.querySelector('header').after(bar);
+    const t = target.querySelector('h3');
+    if (t) document.title = t.textContent.replace(/#$/, '').trim() + ' — MediaPublish';
+    return true;
+  }
+  const baseTitle = document.title;
+
+  function route(e) {
+    const initial = !e || e.type === 'load';
+    let h = decodeURIComponent(location.hash.slice(1));
+    hashFocus = h.startsWith('!');
+    if (hashFocus) h = h.slice(1);
+    const [card, part] = h.split('/');
+    const focused = applyFocus(hashFocus ? card : queryOnly);
+    const el = card && document.getElementById(card);
+    if (!el) { if (focused) window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (part) {
+      const modalId = part === STORY ? card + '-story' : card;
+      if (document.getElementById('modal-' + modalId)) {
+        syncing = true; openModal(modalId, part === STORY ? null : part); syncing = false;
+        return;
+      }
+    }
+    if (hashFocus) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 24, behavior: initial ? 'instant' : 'smooth' });
+    el.classList.remove('is-target'); void el.offsetWidth; el.classList.add('is-target');
+  }
+
+  // «#» у заголовка каждой работы, у которой есть id — новые работы получают ссылку автоматически
+  document.querySelectorAll('.featured__item[id], article.work[id], article.early[id]').forEach(card => {
+    const h = card.querySelector('h3'); if (!h) return;
+    const a = document.createElement('a');
+    a.className = 'permalink'; a.href = '#!' + card.id; a.textContent = '#';
+    a.title = a.ariaLabel = 'Прямая ссылка на эту работу';
+    h.append(a);
+  });
+  window.addEventListener('hashchange', route);
+  route();
+  window.addEventListener('load', () => { if (location.hash && !hashFocus) route({ type: 'load' }); });
+})();
+
+/* Переключатель языка сохраняет текущую прямую ссылку (#…) */
+(function () {
+  const a = document.querySelector('[data-lang-link]'); if (!a) return;
+  const base = a.getAttribute('href').split('#')[0];
+  const upd = () => { a.href = base + location.hash; };
+  upd(); addEventListener('hashchange', upd);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Trebuchet MS, PT Sans, Arial, sans-serif">
+  <rect width="960" height="520" fill="#f4f6fa"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" fill="#0d2b80" font-weight="bold">How a new access point gets into Wimark One monitoring</text>
+  <!-- AP box -->
+  <rect x="30" y="70" width="400" height="330" rx="10" fill="#fff" stroke="#0d2b80" stroke-width="2"/>
+  <text x="230" y="100" text-anchor="middle" font-size="17" fill="#0d2b80" font-weight="bold">Access point</text>
+  <text x="230" y="122" text-anchor="middle" font-size="13" fill="#5a6b8c">QTECH, Yuncore, Zbtlink · ath79, ramips mt7621, ipq807x</text>
+  <rect x="55" y="140" width="350" height="40" rx="6" fill="#0d2b80"/>
+  <text x="230" y="166" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Wimark Firmware</text>
+  <g font-size="14" fill="#333">
+    <rect x="55" y="192" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="214">CPE agent: registration, settings, statistics</text>
+    <rect x="55" y="232" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="254">hostapd / wpad: ubus patches, client accounting</text>
+    <rect x="55" y="272" width="350" height="34" rx="5" fill="#eef2fa" stroke="#c5cfe3"/><text x="70" y="294">controller discovery: DHCP option 43, DNS</text>
+    <rect x="55" y="312" width="350" height="34" rx="5" fill="#fff" stroke="#0d2b80" stroke-width="1.5"/><text x="70" y="334" fill="#0d2b80" font-weight="bold">OpenWrt 19.07 → 21.02 → 22.03</text>
+  </g>
+  <text x="230" y="380" text-anchor="middle" font-size="12.5" fill="#c0392b">my part: porting the firmware to new versions and devices</text>
+  <!-- arrow -->
+  <path d="M440 235 H520" stroke="#0d2b80" stroke-width="3" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#0d2b80"/></marker></defs>
+  <text x="480" y="222" text-anchor="middle" font-size="12" fill="#5a6b8c">registration</text>
+  <text x="480" y="256" text-anchor="middle" font-size="12" fill="#5a6b8c">on first</text>
+  <text x="480" y="270" text-anchor="middle" font-size="12" fill="#5a6b8c">connection</text>
+  <!-- platform -->
+  <rect x="530" y="70" width="400" height="330" rx="10" fill="#fff" stroke="#0d2b80" stroke-width="2"/>
+  <text x="730" y="100" text-anchor="middle" font-size="17" fill="#0d2b80" font-weight="bold">Wimark One platform · NMS</text>
+  <text x="730" y="122" text-anchor="middle" font-size="13" fill="#5a6b8c">monitoring and managing the operator's network</text>
+  <g font-size="14" fill="#333">
+    <circle cx="565" cy="155" r="8" fill="#27ae60"/><text x="582" y="160">AP connected and ready</text>
+    <circle cx="565" cy="185" r="8" fill="#9aa3b2"/><text x="582" y="190">AP offline — data is kept</text>
+    <circle cx="565" cy="215" r="8" fill="#2e86de"/><text x="582" y="220">software update in progress</text>
+  </g>
+  <g font-size="13.5" fill="#0d2b80">
+    <rect x="555" y="242" width="170" height="32" rx="5" fill="#eef2fa"/><text x="640" y="263" text-anchor="middle">Statistics</text>
+    <rect x="735" y="242" width="170" height="32" rx="5" fill="#eef2fa"/><text x="820" y="263" text-anchor="middle">Monitor · events</text>
+    <rect x="555" y="282" width="170" height="32" rx="5" fill="#eef2fa"/><text x="640" y="303" text-anchor="middle">Wi-Fi clients</text>
+    <rect x="735" y="282" width="170" height="32" rx="5" fill="#eef2fa"/><text x="820" y="303" text-anchor="middle">RRM · Wi-Fi networks</text>
+    <rect x="555" y="322" width="350" height="32" rx="5" fill="#eef2fa"/><text x="730" y="343" text-anchor="middle">AP software update: one by one or in bulk</text>
+  </g>
+  <text x="480" y="440" text-anchor="middle" font-size="14" fill="#333">The platform is multi-vendor: Wimark firmware on OpenWrt links any access point to it.</text>
+  <text x="480" y="462" text-anchor="middle" font-size="14" fill="#333">A new model or a new OpenWrt version means the firmware must be ported and tested on a bench.</text>
+  <text x="480" y="500" text-anchor="middle" font-size="12" fill="#5a6b8c">Based on the public Wimark One documentation (docs.wimark.com) and 2022–2023 work materials.</text>
+</svg>
