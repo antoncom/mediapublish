@@ -667,6 +667,7 @@
 <a data-caption="The “Object information” panel: photo, address, phone" data-gallery="epenza" href="../img/epenza-object.jpg"><img alt="Object information panel" src="../img/epenza-object.jpg"/></a>
 <a data-caption="Object search: type, street, house number" data-gallery="epenza" href="../img/epenza-search-1.jpg"><img alt="Object search" src="../img/epenza-search-1.jpg"/><span class="more-badge"></span></a>
 <a data-caption="Choosing a street from the list (about 800 streets)" data-gallery="epenza" hidden="" href="../img/epenza-search-2.jpg"></a>
+<a class="more-link" data-modal-open="epenza-story" href="#">Task, solution, progress →</a>
 </div>
 <div class="early__body">
 <h3 class="early__title">E-Penza: an interactive city map</h3>
@@ -688,6 +689,7 @@
 <a data-caption="Photos of the billboard's surroundings and the number of objects on the street" data-gallery="vitrina" hidden="" href="../img/vitrina-6.jpg"></a>
 <a data-caption="Station area: billboards, the railway station and the bus station" data-gallery="vitrina" hidden="" href="../img/vitrina-3.jpg"></a>
 <a data-caption="Malaya Kokshaga embankment: the “Board No. 015” callout" data-gallery="vitrina" hidden="" href="../img/vitrina-4.jpg"></a>
+<a class="more-link" data-modal-open="vitrina-story" href="#">Task, solution, progress →</a>
 </div>
 <div class="early__body">
 <h3 class="early__title">Vitrina: an interactive map of billboards</h3>
@@ -808,6 +810,80 @@
 <video controls="" poster="../video/vitrina-demo-poster.jpg" preload="none">
 <source src="../video/vitrina-demo.mp4" type="video/mp4"/>
 </video>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: Е-ПЕНЗА ===== -->
+<div aria-labelledby="modal-epenza-story-title" aria-modal="true" class="mp-modal" id="modal-epenza-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-epenza-story-title">E-Penza: task, solution, course of work</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">A city plan of a whole city in Flash: about 26,000 houses with addresses, object search and smooth scrolling, even though the map is loaded piece by piece.</p>
+<p class="story__meta">A web studio in the Penza region · March — October 2008 · remote cooperation under contract · development</p>
+<h3>Task</h3>
+<p>The previous project — the billboard map of Yoshkar-Ola — caught the interest of a web studio in the Penza region. The task was the same: an interactive city map for viewing various objects — shopping and cultural centres, banks, etc.</p>
+<h3>Solution</h3>
+<p>Reusing the previous project as is was impossible: Penza is much larger than Yoshkar-Ola. Flash Player was slow and could not smoothly scroll the whole map at once — about 26,000 houses with addresses, the road network and infrastructure objects.</p>
+<p>The way out was to cut the map into numbered square fragments and load into Flash Player only the active square and its eight neighbours. While scrolling, the player loads the fragments the screen is moving towards and unloads those left behind. The user does not notice: the map moves and zooms as if it were loaded in full.</p>
+<figure>
+<img alt="Diagram of loading map fragments while scrolling" src="../img/epenza-tiles-en.svg"/>
+<figcaption>Loading fragments while scrolling: the player keeps only nine squares around the screen in memory. At the largest of the three scales the Penza map consists of about two thousand fragments.</figcaption>
+</figure>
+<h3>What was done</h3>
+<p>To place about 26,000 houses with addresses on the vector base map, we brought in students of Mari State University and the Mari Polytechnic Institute. The tool was Adobe Illustrator; the final file was parsed by a script and loaded into the database (about 800 streets).</p>
+<p>Frontend — ActionScript. Backend — PHP, MySQL, Apache; data is passed to Flash as XML. Features:</p>
+<ul>
+<li>search for objects by type, name, street and house number; a separate address search without organisations;</li>
+<li>the “Object information” panel: address, phone, description, any number of photos (the last 50 are cached in Flash and not loaded again);</li>
+<li>navigation: scroll bars, mouse dragging, a mini-map for quick jumps, three scales;</li>
+<li>“Send a note to the administrator” with a link to the place described, and opening an object by URL;</li>
+<li>a “monitor” in the header rotating advertising banners (swf files and a controlling banners.xml);</li>
+<li>address administration mode; the map is filled with data through ordinary database work (phpMyAdmin);</li>
+<li>user and administrator manual, data format description.</li>
+</ul>
+<p>The first release came out in March 2008, the first working release with demo data in June, the final version in October 2008. The demo database held objects of two groups: banks and government offices.</p>
+<p class="story__note">Screenshots and video were made in 2026: the surviving project files were run in a Flash emulator (Ruffle), and a small local server replaced the server side (PHP/MySQL). Object group icons and photos in the demo were recreated from samples of the previous project.</p>
+<figure>
+<a data-caption="All of Penza: overview of the city plan" data-gallery="epenza-story" href="../img/epenza-home.jpg"><img alt="Overview of the Penza map" src="../img/epenza-home.jpg"/></a>
+<figcaption>All of Penza: overview of the city plan.</figcaption>
+</figure>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: «ВИТРИНА» ===== -->
+<div aria-labelledby="modal-vitrina-story-title" aria-modal="true" class="mp-modal" id="modal-vitrina-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-vitrina-story-title">“Vitrina”: task, solution, course of work</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">An online map of the city's billboards — a sales interface for advertisers, made long before Yandex and Google Maps.</p>
+<p class="story__meta">Advertising agency “Vitrina”, Yoshkar-Ola · 2004 · direct client, contract · graphics, development, content</p>
+<h3>Task</h3>
+<p>The advertising agency needed an online map of its billboards — a selling interactive interface that lets advertisers choose the best place in the city for their banners.</p>
+<h3>Solution</h3>
+<p>In 2004 there were neither Yandex Maps nor Google Maps. But Macromedia Flash was popular — and it became the implementation tool.</p>
+<h3>What was done</h3>
+<p>The work was done single-handedly: graphics, assembly, frontend in ActionScript, backend in PHP and MySQL. The map was filled with photos enough to demonstrate the result clearly.</p>
+<p class="story__note">Screenshots and video were made in 2026: the surviving project files were run in a Flash emulator (Ruffle), and a small local server replaced the server side (PHP/MySQL).</p>
+<figure>
+<a data-caption="Splash screen and preloader" data-gallery="vitrina-story" href="../img/vitrina-1.jpg"><img alt="Splash screen and preloader" src="../img/vitrina-1.jpg"/></a>
+<figcaption>Splash screen and preloader.</figcaption>
+</figure>
+</article>
 </section>
 </div>
 </div>
