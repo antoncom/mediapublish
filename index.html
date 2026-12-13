@@ -223,6 +223,26 @@
   .story__quotes li { border-left: 3px solid #f5b800; padding: 4px 0 4px 14px; margin: 10px 0; font-style: italic; }
   .story__quotes small { display: block; font-style: normal; color: #6b7280; margin-top: 2px; }
   .story figure { margin: 18px 0 22px; }
+  .story__shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 10px; }
+  .story__shots a { display: block; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid #ccc; cursor: zoom-in; background: #fff; }
+  .story__shots img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .story__shots--two { grid-template-columns: 1fr 1fr; }
+  .story__shots--two a { aspect-ratio: 4 / 3; }
+  @media (max-width: 760px) { .story__shots { grid-template-columns: 1fr 1fr; } }
+  .story__feats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 8px; }
+  .story__feats .feat { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 12px 14px; border: 1px solid #dfe3ee; border-radius: 8px; background: linear-gradient(#fbfbfe, #f3f4fa); }
+  .story__feats .ic { grid-row: span 2; width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(#7c5cff, #4b1fb0); color: #fff; font: bold 13px/40px Arial, sans-serif; text-align: center; }
+  .story__feats b { color: #2b0a6e; font-size: 14px; line-height: 1.3; }
+  .story__feats span:not(.ic) { font-size: 12.5px; color: #555; line-height: 1.45; }
+  .story ul.story__years { list-style: none; padding: 0; margin: 6px 0 12px; border-left: 3px solid #d7d0ec; }
+  .story__years li { margin: 0; padding: 6px 0 10px 18px; position: relative; }
+  .story__years li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: #7c5cff; border: 2px solid #fff; }
+  .story__years b { display: block; color: #2b0a6e; }
+  .story__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 14px; }
+  .story__stats div { border: 1px solid #dfe3ee; border-radius: 8px; padding: 12px 10px; text-align: center; background: #fbfbfe; }
+  .story__stats b { display: block; font-size: 24px; color: #4b1fb0; line-height: 1.2; }
+  .story__stats span { display: block; font-size: 12px; color: #555; line-height: 1.35; margin-top: 4px; }
+  @media (max-width: 760px) { .story__feats { grid-template-columns: 1fr; } .story__stats { grid-template-columns: 1fr 1fr; } }
   .story figure a { display: block; cursor: zoom-in; border: 1px solid #ccc; background: #fff; }
   .story figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
   .story figcaption { font-size: 12px; color: #666; margin-top: 6px; }
@@ -346,16 +366,15 @@
 
     <div class="featured">
       <div id="router" class="featured__item featured__item--right-aligned">
-        <div class="featured__pic featured__pic--framed">
+        <a class="featured__pic featured__pic--framed" href="#" data-modal-open="router-story" aria-label="Прошивка для беспроводного роутера: задача, решение, ход работ">
           <img src="img/router.jpg" alt="LTE/4G-роутер с антеннами">
-        </div>
+        </a>
         <h3>Прошивка для беспроводного роутера</h3>
         <p class="meta">Авторская прошивка LTE/4G-роутера<br>на базе Linux / OpenWrt<br>
           для ООО «Ростовский завод электроники»<br>
           <a href="https://antoncom.github.io/rosze/certificate_2025664780_ru.pdf" target="_blank" rel="noopener">Свидетельство Роспатента<br>№ 2025664780 от 05.06.2025</a></p>
         <ul class="links">
-          <li><a href="https://antoncom.github.io/rosze/firmware-overview.html" target="_blank" rel="noopener">Обзор прошивки ↗</a></li>
-          <li><a href="https://antoncom.github.io/rosze/rollback.html" target="_blank" rel="noopener">Откат и безопасное обновление ↗</a></li>
+          <li><a href="#" data-modal-open="router-story">Задача, решение, ход работ →</a></li>
         </ul>
       </div>
       <div id="teamtime" class="featured__item">
@@ -1020,6 +1039,116 @@
 
           <h3>Как велась работа</h3>
           <p>Каждая задача — в системе <a href="https://antoncom.github.io/teamtime-bpm/ru/" target="_blank" rel="noopener">TeamTime BPM ↗</a>: с учётом времени, снимками экрана и ссылками на код. Раз в неделю, а после запуска раз в месяц, заказчик получал отчёт — что сделано, сколько времени ушло и что дальше. Технические подробности оставались в отчёте, в письме — только суть.</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ПРОШИВКА БР-02 ===== -->
+<div class="mp-modal" id="modal-router-story" role="dialog" aria-modal="true" aria-labelledby="modal-router-story-title">
+  <div class="mp-modal__backdrop" data-modal-close></div>
+  <div class="mp-modal__box">
+    <div class="mp-modal__head">
+      <h2 class="mp-modal__title" id="modal-router-story-title">Прошивка для беспроводного роутера: задача, решение, ход работ</h2>
+      <button class="mp-modal__close" data-modal-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="mp-panels">
+      <section class="mp-panel mp-panel--story is-active" data-panel="story">
+        <article class="story">
+          <p class="story__lead">Пять лет развития одной архитектурной идеи: от наброска правил для приборов NetPing до прошивки LTE/4G-роутеров БР-02 с собственным движком правил, безопасным обновлением и командой технической поддержки.</p>
+          <p class="story__meta">ООО «Ростовский завод электроники», Ростов-на-Дону · 2021–2026 · архитектура, разработка, документация, команда</p>
+
+          <div class="story__feats">
+            <div class="feat"><span class="ic">LTE</span><b>Состояние сотовой сети</b><span>SIM-карта, регистрация, сигнал, 2G/3G/4G, оператор, баланс.</span></div>
+            <div class="feat"><span class="ic">1|2</span><b>Две SIM-карты</b><span>Переход на вторую карту при потере сети, сигнала или интернета.</span></div>
+            <div class="feat"><span class="ic">✉</span><b>SMS и адресная книга</b><span>Оповещения группам, управление прибором SMS-командами.</span></div>
+            <div class="feat"><span class="ic">I/O</span><b>Порты XP2</b><span>Семь каналов: датчики и сухие контакты, реле и +12 В.</span></div>
+            <div class="feat"><span class="ic">A|B</span><b>Обновление без риска</b><span>Две прошивки в приборе, откат в один клик, автоматический возврат.</span></div>
+            <div class="feat"><span class="ic">{ }</span><b>Правила Applogic</b><span>Поведение прибора меняется правилами, без выпуска новой прошивки.</span></div>
+          </div>
+
+          <h3>Задача</h3>
+          <p>Заводу требовалась собственная прошивка для линейки промышленных LTE/4G-роутеров: резервирование связи двумя SIM-картами, удалённое управление, интеграция с системами мониторинга.</p>
+          <p>Главное требование — гибкость. Разным заказчикам нужно разное поведение прибора, и выпускать под каждого отдельную прошивку слишком дорого.</p>
+
+          <h3>Решение</h3>
+          <p>Прошивка построена на OpenWrt 22.03 из независимых сервисов. Каждый отвечает за своё оборудование — модем, SIM-слоты, SMS, порты ввода-вывода — и сообщает о нём по системной шине UBUS.</p>
+          <p>Решения — когда переключить SIM-карту, кому отправить SMS, что записать в журнал — принимают правила Applogic. Инженер-настройщик меняет или дописывает правило, и прибор начинает вести себя по-новому.</p>
+          <figure>
+            <a href="img/br02-layers.svg" data-gallery="br02-story" data-caption="Уровни ПО прибора: оборудование, OpenWrt, сервисы прошивки, правила Applogic"><img src="img/br02-layers.svg" alt="Уровни программного обеспечения прибора"></a>
+            <figcaption>Уровни ПО прибора: сервисы прошивки работают поверх OpenWrt, правила Applogic управляют ими.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/br02-rule.svg" data-gallery="br02-story" data-caption="Пример правила: SIM-карта потеряла сеть — переключение слота, запись в журнал, SMS дежурному"><img src="img/br02-rule.svg" alt="Пример работы правила Applogic"></a>
+            <figcaption>Сервисы сообщают состояние и выполняют команды, правило решает, что и когда делать.</figcaption>
+          </figure>
+
+          <h3>Одна идея — четыре проекта</h3>
+          <p>Идея правил вместо отдельных прошивок появилась раньше роутера и прошла через несколько проектов, прежде чем стать Applogic.</p>
+          <figure>
+            <a href="img/br02-ideas.svg" data-gallery="br02-story" data-caption="Одна идея — четыре проекта: NetPing, RTR-1, FireBall, БР-02"><img src="img/br02-ideas.svg" alt="Одна идея — четыре проекта"></a>
+          </figure>
+
+          <h3>Ход работ</h3>
+          <ul class="story__years">
+            <li><b>2020</b> Идея универсального программного модуля: прибором управляют правила, которые инженер-настройщик пишет сам, без сборки отдельной прошивки. Предложена в компании NetPing; до разработки тогда не дошло, но появилась <a href="https://antoncom.github.io/netping_logic_rules_EN/" target="_blank" rel="noopener">визуальная модель правил ↗</a>.</li>
+            <li><b>2021</b> Проект RTR-1 на заводе: первый сервис Tsmodem (первый коммит — 16 июля 2021 г.) и справочник по правилам переключения SIM-карт.</li>
+            <li><b>2021–2022</b> Архитектура проверена в американском стартапе Phoenix Baseball Systems: архитектурный документ и движок правил на C для опытного образца машины FireBall. Проект приостановлен из-за международных ограничений.</li>
+            <li><b>2022–2023</b> Новые модели RTR-2 и RTR-3, прошивка обрастает сервисами. Applogic проходит несколько циклов упрощения для инженера-настройщика, появляются отладочные таблицы <code>applogic debug</code>.</li>
+            <li><b>2024</b> Формируется команда разработки. Оптимизация по процессору и памяти позволяет выполнять на приборе 20–25 правил без заметного замедления. Запущена программа стажировки.</li>
+            <li><b>2025</b> Прошивка зарегистрирована в Реестре программ для ЭВМ — <a href="https://antoncom.github.io/rosze/certificate_2025664780_ru.pdf" target="_blank" rel="noopener">свидетельство № 2025664780 ↗</a>. К началу продаж подготовлена команда технической поддержки. После четырёх лет работы по договору ИП — ООО — переход в штат, на должность руководителя отдела ПО.</li>
+            <li><b>2026</b> Первые приборы у заказчиков в опытной эксплуатации. Обновление прошивки с откатом A/B, поддержка карт microSD, автоматические тесты, памятка по составлению правил для инженера и ИИ-ассистента, портал технической поддержки. С сентября — роль ведущего разработчика: руководство отделом передано коллеге, за четыре месяца закрыт весь технический долг по запросам опытной эксплуатации.</li>
+          </ul>
+
+          <h3>Команда</h3>
+          <div class="story__stats">
+            <div><b>550+</b><span>откликов на вакансии разобрано</span></div>
+            <div><b>~30</b><span>собеседований проведено</span></div>
+            <div><b>10–15</b><span>участников прошли стажировку</span></div>
+            <div><b>5</b><span>инженеров отобрано в команду</span></div>
+          </div>
+          <p>Сегодня в отделе семь человек: руководитель, ведущий программист, два embedded-программиста и три сетевых инженера. Все пять инженеров отобраны по конкурсу и прошли программу «Стажировка 2025» — каждый со своего уровня, от джуна до сеньора.</p>
+          <p>Команда работает дистанционно в TeamTime BPM: индивидуальные планы, ежедневные рапорты, экзамены по итогам стажировки.</p>
+
+          <h3>Applogic в веб-интерфейсе</h3>
+          <p>Правила видны и редактируются прямо в веб-интерфейсе прибора: значения узлов на каждой итерации, код с проверкой перед записью, сводка ключевых узлов, расход процессора и памяти.</p>
+          <div class="story__shots">
+            <a href="img/br02-rules.jpg" data-gallery="br02-applogic" data-caption="Правила Applogic: номер, назначение, число узлов и операторов, результат последней итерации"><img src="img/br02-rules.jpg" alt="Список правил Applogic"></a>
+            <a href="img/br02-nodes.jpg" data-gallery="br02-applogic" data-caption="Узлы правила на текущей итерации: описание, операторы и значения"><img src="img/br02-nodes.jpg" alt="Узлы правила"></a>
+            <a href="img/br02-break.jpg" data-gallery="br02-applogic" data-caption="Видно, где правило остановилось: оператор [break] в узле modem прервал выполнение"><img src="img/br02-break.jpg" alt="Оператор break прервал правило"></a>
+            <a href="img/br02-code.jpg" data-gallery="br02-applogic" data-caption="Код правила с подсветкой узлов и операторов"><img src="img/br02-code.jpg" alt="Код правила"></a>
+            <a href="img/br02-diff.jpg" data-gallery="br02-applogic" data-caption="Перед записью — разница с прежней версией; прибор проверяет правило, с ошибкой оно не запишется"><img src="img/br02-diff.jpg" alt="Проверка правки перед записью"></a>
+            <a href="img/br02-overview.jpg" data-gallery="br02-applogic" data-caption="Обзор ключевых узлов всех правил: норма, внимание, авария"><img src="img/br02-overview.jpg" alt="Обзор ключевых узлов"></a>
+            <a href="img/br02-perf.jpg" data-gallery="br02-applogic" data-caption="Расход процессора и памяти по правилам и операторам: около 5 % процессора на все правила"><img src="img/br02-perf.jpg" alt="Расход процессора и памяти"></a>
+            <a href="img/br02-help.jpg" data-gallery="br02-applogic" data-caption="Встроенная справка: как изменить правило и добавить своё"><img src="img/br02-help.jpg" alt="Справка по правилам"></a>
+          </div>
+
+          <h3>ИИ-ассистент и автотесты</h3>
+          <p>Вкладка «ИИ-ассистент» собирает архив для запроса: памятку по составлению правил, код Applogic и нужных сервисов, настройки прибора без паролей. Инженер описывает задачу словами, ИИ пишет правило, прибор проверяет его перед записью.</p>
+          <div class="story__shots story__shots--two">
+            <a href="img/br02-ai-prompt.jpg" data-gallery="br02-ai" data-caption="Промпт для ИИ-ассистента: задача словами и архив с памяткой, кодом и настройками"><img src="img/br02-ai-prompt.jpg" alt="Промпт для ИИ-ассистента"></a>
+            <a href="img/br02-ai-rule.jpg" data-gallery="br02-ai" data-caption="Правило 16_rule, написанное ИИ-ассистентом по описанию задачи, на приборе — с пометкой «своё правило»"><img src="img/br02-ai-rule.jpg" alt="Правило, написанное ИИ-ассистентом"></a>
+          </div>
+          <p>Переключение SIM-карт проверяется автотестами: 11 сценариев по 30 кругов за ночной прогон.</p>
+          <figure>
+            <a href="img/br02-autotest.jpg" data-gallery="br02-ai" data-caption="Отчёт автотестов переключения SIM: 330 прогонов, 330 успешных"><img src="img/br02-autotest.jpg" alt="Отчёт автотестов"></a>
+            <figcaption>Отчёт ночного прогона: 330 проверок, все успешны.</figcaption>
+          </figure>
+
+          <h3>Обновление без риска</h3>
+          <p>Во флеш-памяти две прошивки — в слотах A и B. Обновление пишется в запасной слот; не подтвердили за 15 минут — прибор сам возвращается на прежнюю.</p>
+          <figure>
+            <a href="img/br02-slots.jpg" data-gallery="br02-slots" data-caption="Страница «Статус»: два слота прошивки, их версии и состояние, кнопка «Откатить на запасной»"><img src="img/br02-slots.jpg" alt="Страница Статус: два слота прошивки"></a>
+            <figcaption>Страница «Статус»: какой слот работает, версии и целостность обоих, кнопка отката на запасной.</figcaption>
+          </figure>
+
+          <h3>Документация</h3>
+          <ul>
+            <li><a href="https://antoncom.github.io/rosze/firmware-overview.html" target="_blank" rel="noopener">Обзор прошивки и состав ПО ↗</a></li>
+            <li><a href="https://antoncom.github.io/rosze/rollback.html" target="_blank" rel="noopener">Откат и безопасное обновление прошивки ↗</a></li>
+          </ul>
         </article>
       </section>
     </div>

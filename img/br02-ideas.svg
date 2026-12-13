@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 236" role="img" aria-label="Одна идея — четыре проекта" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><linearGradient id="gi" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c5cff"/></marker></defs>
+<text x="0" y="18" font-size="15" font-weight="bold" fill="#2b0a6e">Одна идея — четыре проекта</text>
+<rect x="0.0" y="34" width="176" height="140" rx="10" fill="#f4f2fa" stroke="#d7d0ec"/>
+<text x="88.0" y="62" font-size="12" text-anchor="middle" fill="#6a5a9e">2020</text>
+<text x="88.0" y="90" font-size="19" text-anchor="middle" font-weight="bold" fill="#2b0a6e">NetPing</text>
+<text x="88.0" y="110" font-size="11" text-anchor="middle" fill="#6a5a9e">Тайбэй</text>
+<line x1="20.0" x2="156.0" y1="124" y2="124" stroke="#d7d0ec"/>
+<text x="88.0" y="143" font-size="11.5" text-anchor="middle" fill="#2b0a6e">Идея и визуальная</text>
+<text x="88.0" y="160" font-size="11.5" text-anchor="middle" fill="#2b0a6e">модель правил</text>
+<path d="M180.0 104 H204.0" stroke="#7c5cff" stroke-width="2" marker-end="url(#ai)"/>
+<rect x="208.0" y="34" width="176" height="140" rx="10" fill="#f4f2fa" stroke="#d7d0ec"/>
+<text x="296.0" y="62" font-size="12" text-anchor="middle" fill="#6a5a9e">2021</text>
+<text x="296.0" y="90" font-size="19" text-anchor="middle" font-weight="bold" fill="#2b0a6e">RTR-1</text>
+<text x="296.0" y="110" font-size="11" text-anchor="middle" fill="#6a5a9e">Ростов-на-Дону</text>
+<line x1="228.0" x2="364.0" y1="124" y2="124" stroke="#d7d0ec"/>
+<text x="296.0" y="143" font-size="11.5" text-anchor="middle" fill="#2b0a6e">Первый сервис</text>
+<text x="296.0" y="160" font-size="11.5" text-anchor="middle" fill="#2b0a6e">Tsmodem</text>
+<path d="M388.0 104 H412.0" stroke="#7c5cff" stroke-width="2" marker-end="url(#ai)"/>
+<rect x="416.0" y="34" width="176" height="140" rx="10" fill="#f4f2fa" stroke="#d7d0ec"/>
+<text x="504.0" y="62" font-size="12" text-anchor="middle" fill="#6a5a9e">2021–2022</text>
+<text x="504.0" y="90" font-size="19" text-anchor="middle" font-weight="bold" fill="#2b0a6e">FireBall</text>
+<text x="504.0" y="110" font-size="11" text-anchor="middle" fill="#6a5a9e">Phoenix, США</text>
+<line x1="436.0" x2="572.0" y1="124" y2="124" stroke="#d7d0ec"/>
+<text x="504.0" y="143" font-size="11.5" text-anchor="middle" fill="#2b0a6e">Архитектура ПО</text>
+<text x="504.0" y="160" font-size="11.5" text-anchor="middle" fill="#2b0a6e">и движок правил на C</text>
+<path d="M596.0 104 H620.0" stroke="#7c5cff" stroke-width="2" marker-end="url(#ai)"/>
+<rect x="624.0" y="34" width="176" height="140" rx="10" fill="url(#gi)" stroke="none"/>
+<text x="712.0" y="62" font-size="12" text-anchor="middle" fill="#e9e3ff">2022–2026</text>
+<text x="712.0" y="90" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">БР-02</text>
+<text x="712.0" y="110" font-size="11" text-anchor="middle" fill="#e9e3ff">Ростов-на-Дону</text>
+<line x1="644.0" x2="780.0" y1="124" y2="124" stroke="rgba(255,255,255,.4)"/>
+<text x="712.0" y="143" font-size="11.5" text-anchor="middle" fill="#fff">Applogic: до 20–25</text>
+<text x="712.0" y="160" font-size="11.5" text-anchor="middle" fill="#fff">правил на приборе</text>
+<rect x="0" y="190" width="800" height="40" rx="8" fill="#e8f5ec" stroke="#8fcca3"/>
+<text x="400.0" y="215" font-size="12.5" text-anchor="middle" fill="#1b5e20">Общая идея: поведение прибора задают правила, а не отдельная прошивка для каждой модели</text>
+</svg>
