@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="800" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: the SIM card lost the network; an Applogic rule switches the slot, writes to the log and sends an SMS" font-family="DejaVu Sans, Arial, sans-serif">
+<svg width="856" viewBox="-28 -28 856 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: the SIM card lost the network; an Applogic rule switches the slot, writes to the log and sends an SMS" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-28" y="-28" width="856" height="266" fill="#fff"/>
   <defs>
     <linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c5cff"/></marker>

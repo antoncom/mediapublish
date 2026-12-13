@@ -224,6 +224,26 @@
   .story__quotes li { border-left: 3px solid #f5b800; padding: 4px 0 4px 14px; margin: 10px 0; font-style: italic; }
   .story__quotes small { display: block; font-style: normal; color: #6b7280; margin-top: 2px; }
   .story figure { margin: 18px 0 22px; }
+  .story__shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 10px; }
+  .story__shots a { display: block; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid #ccc; cursor: zoom-in; background: #fff; }
+  .story__shots img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .story__shots--two { grid-template-columns: 1fr 1fr; }
+  .story__shots--two a { aspect-ratio: 4 / 3; }
+  @media (max-width: 760px) { .story__shots { grid-template-columns: 1fr 1fr; } }
+  .story__feats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 8px; }
+  .story__feats .feat { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 12px 14px; border: 1px solid #dfe3ee; border-radius: 8px; background: linear-gradient(#fbfbfe, #f3f4fa); }
+  .story__feats .ic { grid-row: span 2; width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(#7c5cff, #4b1fb0); color: #fff; font: bold 13px/40px Arial, sans-serif; text-align: center; }
+  .story__feats b { color: #2b0a6e; font-size: 14px; line-height: 1.3; }
+  .story__feats span:not(.ic) { font-size: 12.5px; color: #555; line-height: 1.45; }
+  .story ul.story__years { list-style: none; padding: 0; margin: 6px 0 12px; border-left: 3px solid #d7d0ec; }
+  .story__years li { margin: 0; padding: 6px 0 10px 18px; position: relative; }
+  .story__years li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: #7c5cff; border: 2px solid #fff; }
+  .story__years b { display: block; color: #2b0a6e; }
+  .story__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 14px; }
+  .story__stats div { border: 1px solid #dfe3ee; border-radius: 8px; padding: 12px 10px; text-align: center; background: #fbfbfe; }
+  .story__stats b { display: block; font-size: 24px; color: #4b1fb0; line-height: 1.2; }
+  .story__stats span { display: block; font-size: 12px; color: #555; line-height: 1.35; margin-top: 4px; }
+  @media (max-width: 760px) { .story__feats { grid-template-columns: 1fr; } .story__stats { grid-template-columns: 1fr 1fr; } }
   .story figure a { display: block; cursor: zoom-in; border: 1px solid #ccc; background: #fff; }
   .story figure img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
   .story figcaption { font-size: 12px; color: #666; margin-top: 6px; }
@@ -343,16 +363,15 @@
 <hr class="rule"/>
 <div class="featured">
 <div class="featured__item featured__item--right-aligned" id="router">
-<div class="featured__pic featured__pic--framed">
+<a aria-label="Wireless router firmware: task, solution, course of work" class="featured__pic featured__pic--framed" data-modal-open="router-story" href="#">
 <img alt="LTE/4G router with antennas" src="../img/router.jpg"/>
-</div>
+</a>
 <h3>Firmware for a wireless router</h3>
 <p class="meta">Original firmware for an LTE/4G router<br/>based on Linux / OpenWrt<br/>
           for Rostov Electronic Plant LLC<br/>
-<a href="https://antoncom.github.io/rosze/certificate_2025664780_en.pdf" rel="noopener" target="_blank">Rospatent software registration certificate<br/>No. 2025664780 of 05.06.2025</a></p>
+          Rospatent software registration certificate<br/>No. 2025664780 of 05.06.2025</p>
 <ul class="links">
-<li><a href="https://antoncom.github.io/rosze/firmware-overview-en.html" rel="noopener" target="_blank">Firmware overview ↗</a></li>
-<li><a href="https://antoncom.github.io/rosze/rollback-en.html" rel="noopener" target="_blank">Rollback and safe update ↗</a></li>
+<li><a data-modal-open="router-story" href="#">Task, solution, course of work →</a></li>
 </ul>
 </div>
 <div class="featured__item" id="teamtime">
@@ -990,6 +1009,104 @@
 </figure>
 <h3>How the work was run</h3>
 <p>Every task was kept in <a href="https://antoncom.github.io/teamtime-bpm/en/" rel="noopener" target="_blank">TeamTime BPM ↗</a>, with time tracking, screenshots and links to code. Once a week, and after launch once a month, the client received a report — what was done, how much time it took and what comes next. Technical details stayed in the report; the email carried only the essence.</p>
+</article>
+</section>
+</div>
+</div>
+</div>
+<!-- ===== ПОДСТРАНИЦА «ПОДРОБНЕЕ»: ПРОШИВКА БР-02 ===== -->
+<div aria-labelledby="modal-router-story-title" aria-modal="true" class="mp-modal" id="modal-router-story" role="dialog">
+<div class="mp-modal__backdrop" data-modal-close=""></div>
+<div class="mp-modal__box">
+<div class="mp-modal__head">
+<h2 class="mp-modal__title" id="modal-router-story-title">Wireless router firmware: task, solution, course of work</h2>
+<button aria-label="Close" class="mp-modal__close" data-modal-close="">×</button>
+</div>
+<div class="mp-panels">
+<section class="mp-panel mp-panel--story is-active" data-panel="story">
+<article class="story">
+<p class="story__lead">Five years of developing one architectural idea: from a sketch of rules for NetPing devices to firmware for BR-02 LTE/4G routers with its own rule engine, safe updates and a technical support team.</p>
+<p class="story__meta">Rostov Electronic Plant LLC, Rostov-on-Don · 2021–2026 · architecture, development, documentation, team</p>
+<div class="story__feats">
+<div class="feat"><span class="ic">LTE</span><b>Cellular network status</b><span>SIM card, registration, signal, 2G/3G/4G, provider, balance.</span></div>
+<div class="feat"><span class="ic">1|2</span><b>Two SIM cards</b><span>Switch to the second card when network, signal or Internet is lost.</span></div>
+<div class="feat"><span class="ic">✉</span><b>SMS and address book</b><span>Alerts to groups, device control by SMS commands.</span></div>
+<div class="feat"><span class="ic">I/O</span><b>XP2 ports</b><span>Seven channels: sensors and dry contacts, relays and +12 V.</span></div>
+<div class="feat"><span class="ic">A|B</span><b>Risk-free updates</b><span>Two firmware images on the device, one-click rollback, automatic return.</span></div>
+<div class="feat"><span class="ic">{ }</span><b>Applogic rules</b><span>Device behaviour changes through rules, without releasing new firmware.</span></div>
+</div>
+<h3>Task</h3>
+<p>The plant needed its own firmware for a line of industrial LTE/4G routers: connection redundancy with two SIM cards, remote management, integration with monitoring systems.</p>
+<p>The key requirement was flexibility. Different customers need different device behaviour, and releasing separate firmware for each of them is too expensive.</p>
+<h3>Solution</h3>
+<p>The firmware is built on OpenWrt 22.03 from independent services. Each is responsible for its own hardware — the modem, SIM slots, SMS, I/O ports — and reports on it via the UBUS system bus.</p>
+<p>Decisions — when to switch the SIM card, whom to send an SMS, what to write to the log — are made by Applogic rules. A field engineer changes or adds a rule, and the device starts behaving differently.</p>
+<figure>
+<a data-caption="Device software layers: hardware, OpenWrt, firmware services, Applogic rules" data-gallery="br02-story" href="../img/br02-layers-en.svg"><img alt="Device software layers" src="../img/br02-layers-en.svg"/></a>
+<figcaption>Device software layers: firmware services run on top of OpenWrt, Applogic rules control them.</figcaption>
+</figure>
+<figure>
+<a data-caption="Rule example: the SIM card lost the network — slot switch, log entry, SMS to the duty officer" data-gallery="br02-story" href="../img/br02-rule-en.svg"><img alt="How an Applogic rule works" src="../img/br02-rule-en.svg"/></a>
+<figcaption>Services report status and execute commands; the rule decides what to do and when.</figcaption>
+</figure>
+<h3>One idea — four projects</h3>
+<p>The idea of rules instead of separate firmware appeared before the router and went through several projects before becoming Applogic.</p>
+<figure>
+<a data-caption="One idea — four projects: NetPing, RTR-1, FireBall, BR-02" data-gallery="br02-story" href="../img/br02-ideas-en.svg"><img alt="One idea — four projects" src="../img/br02-ideas-en.svg"/></a>
+</figure>
+<h3>Course of work</h3>
+<ul class="story__years">
+<li><b>2020</b> The idea of a universal software module: the device is controlled by rules that a field engineer writes himself, without building separate firmware. Proposed at NetPing; it did not reach development then, but a <a href="https://antoncom.github.io/netping_logic_rules_EN/" rel="noopener" target="_blank">visual model of rules ↗</a> appeared.</li>
+<li><b>2021</b> The RTR-1 project at the plant: the first service, Tsmodem (<a href="https://github.com/antoncom/tsmodem/blob/278b895603a1be823ac4a7cbbd0f9b9caec5e9a3/lua/tsmodem/rule.lua#L10" rel="noopener" target="_blank">first commit ↗</a> — 16 July 2021), and a <a href="https://antoncom.github.io/rosze/tsmodem_1.6.pdf" rel="noopener" target="_blank">reference guide to SIM switching rules ↗</a> (in Russian).</li>
+<li><b>2021–2022</b> The architecture was tested in the American startup Phoenix Baseball Systems: an architecture document and a <a href="https://github.com/antoncom/n8mbb" rel="noopener" target="_blank">rule engine in C ↗</a> for the FireBall machine prototype. The project was suspended due to international restrictions.</li>
+<li><b>2022–2023</b> New models RTR-2 and RTR-3; the firmware gains services. Applogic goes through several cycles of simplification for the field engineer; <code>applogic debug</code> tables appear.</li>
+<li><b>2024</b> A development team takes shape. CPU and memory optimisation lets the device run 20–25 rules without noticeable slowdown. An internship programme is launched.</li>
+<li><b>2025</b> The firmware is registered in the Russian Register of Computer Programs — <a href="https://antoncom.github.io/rosze/certificate_2025664780_en.pdf" rel="noopener" target="_blank">certificate No. 2025664780 ↗</a>. A technical support team is prepared before sales start. After four years of work under a contract between the sole proprietorship and the company — a staff position as head of the software department.</li>
+<li><b>2026</b> The first devices are in pilot operation with customers. Firmware update with A/B rollback, microSD support, automated tests, a rule-writing guide for engineers and AI assistants, a technical support portal. From September — the role of lead developer: department management handed over to a colleague; in four months all technical debt from pilot-operation requests was closed.</li>
+</ul>
+<h3>Team</h3>
+<div class="story__stats">
+<div><b>550+</b><span>job applications reviewed</span></div>
+<div><b>~30</b><span>interviews held</span></div>
+<div><b>10–15</b><span>took part in the internship</span></div>
+<div><b>5</b><span>engineers selected for the team</span></div>
+</div>
+<p>The department now has seven people: the head, a lead programmer, two embedded programmers and three network engineers. All five engineers were selected competitively and completed the “Internship 2025” programme — each from their own level, from junior to senior.</p>
+<p>The team works remotely in TeamTime BPM: individual plans, daily reports, exams at the end of the internship.</p>
+<h3>Applogic in the web interface</h3>
+<p>Rules are visible and editable right in the device web interface: node values at every iteration, code checked before saving, a summary of key nodes, CPU and memory usage.</p>
+<div class="story__shots">
+<a data-caption="Applogic rules: number, purpose, number of nodes and operators, result of the last iteration" data-gallery="br02-applogic" href="../img/br02-rules.jpg"><img alt="List of Applogic rules" src="../img/br02-rules.jpg"/></a>
+<a data-caption="Rule nodes at the current iteration: description, operators and values" data-gallery="br02-applogic" href="../img/br02-nodes.jpg"><img alt="Rule nodes" src="../img/br02-nodes.jpg"/></a>
+<a data-caption="You can see where the rule stopped: the [break] operator in the modem node interrupted it" data-gallery="br02-applogic" href="../img/br02-break.jpg"><img alt="The break operator interrupted the rule" src="../img/br02-break.jpg"/></a>
+<a data-caption="Rule code with nodes and operators highlighted" data-gallery="br02-applogic" href="../img/br02-code.jpg"><img alt="Rule code" src="../img/br02-code.jpg"/></a>
+<a data-caption="Before saving — the diff against the previous version; the device checks the rule, and one with an error is not saved" data-gallery="br02-applogic" href="../img/br02-diff.jpg"><img alt="Checking an edit before saving" src="../img/br02-diff.jpg"/></a>
+<a data-caption="Overview of key nodes of all rules: normal, warning, alarm" data-gallery="br02-applogic" href="../img/br02-overview.jpg"><img alt="Key nodes overview" src="../img/br02-overview.jpg"/></a>
+<a data-caption="CPU and memory usage by rule and operator: about 5% CPU for all rules" data-gallery="br02-applogic" href="../img/br02-perf.jpg"><img alt="CPU and memory usage" src="../img/br02-perf.jpg"/></a>
+<a data-caption="Built-in help: how to change a rule and add your own" data-gallery="br02-applogic" href="../img/br02-help.jpg"><img alt="Rules help" src="../img/br02-help.jpg"/></a>
+</div>
+<h3>AI assistant and automated tests</h3>
+<p>The “AI assistant” tab builds an archive for the request: the rule-writing guide, the code of Applogic and the services involved, device settings without passwords. The engineer describes the task in words, the AI writes the rule, the device checks it before saving.</p>
+<div class="story__shots story__shots--two">
+<a data-caption="Prompt for the AI assistant: the task in words and an archive with the guide, code and settings" data-gallery="br02-ai" href="../img/br02-ai-prompt.jpg"><img alt="Prompt for the AI assistant" src="../img/br02-ai-prompt.jpg"/></a>
+<a data-caption="Rule 16_rule, written by the AI assistant from a task description, on the device — marked “own rule”" data-gallery="br02-ai" href="../img/br02-ai-rule.jpg"><img alt="Rule written by the AI assistant" src="../img/br02-ai-rule.jpg"/></a>
+</div>
+<p>SIM switching is covered by automated tests: 11 scenarios, 30 rounds each, in a nightly run.</p>
+<figure>
+<a data-caption="SIM switching automated test report: 330 runs, 330 passed" data-gallery="br02-ai" href="../img/br02-autotest.jpg"><img alt="Automated test report" src="../img/br02-autotest.jpg"/></a>
+<figcaption>Nightly run report: 330 checks, all passed.</figcaption>
+</figure>
+<h3>Risk-free updates</h3>
+<p>The flash memory holds two firmware images, in slots A and B. An update is written to the standby slot; if not confirmed within 15 minutes, the device returns to the previous one by itself.</p>
+<figure>
+<a data-caption="The “Status” page: two firmware slots, their versions and state, the “Roll back to standby” button" data-gallery="br02-slots" href="../img/br02-slots.jpg"><img alt="Status page: two firmware slots" src="../img/br02-slots.jpg"/></a>
+<figcaption>The “Status” page: which slot is running, versions and integrity of both, the rollback button.</figcaption>
+</figure>
+<h3>Documentation</h3>
+<ul>
+<li><a href="https://antoncom.github.io/rosze/firmware-overview-en.html" rel="noopener" target="_blank">Firmware overview and software components ↗</a></li>
+<li><a href="https://antoncom.github.io/rosze/rollback-en.html" rel="noopener" target="_blank">Firmware rollback and safe update ↗</a></li>
+</ul>
 </article>
 </section>
 </div>

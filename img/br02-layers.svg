@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="800" viewBox="0 0 800 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Уровни программного обеспечения прибора: оборудование, OpenWrt, сервисы прошивки, правила Applogic" font-family="DejaVu Sans, Arial, sans-serif">
+<svg width="856" viewBox="-28 -28 856 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Уровни программного обеспечения прибора: оборудование, OpenWrt, сервисы прошивки, правила Applogic" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-28" y="-28" width="856" height="348" fill="#fff"/>
   <defs>
     <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
     <linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a48cff"/><stop offset="1" stop-color="#7a5ad6"/></linearGradient>

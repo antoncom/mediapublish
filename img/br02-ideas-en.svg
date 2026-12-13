@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 236" role="img" aria-label="One idea — four projects" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="856" viewBox="-28 2 856 262" role="img" aria-label="One idea — four projects" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-28" y="2" width="856" height="262" fill="#fff"/>
 <defs><linearGradient id="gi" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
 <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c5cff"/></marker></defs>
-<text x="0" y="18" font-size="15" font-weight="bold" fill="#2b0a6e">One idea — four projects</text>
 <rect x="0.0" y="34" width="176" height="140" rx="10" fill="#f4f2fa" stroke="#d7d0ec"/>
 <text x="88.0" y="62" font-size="12" text-anchor="middle" fill="#6a5a9e">2020</text>
 <text x="88.0" y="90" font-size="19" text-anchor="middle" font-weight="bold" fill="#2b0a6e">NetPing</text>
